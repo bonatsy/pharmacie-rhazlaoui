@@ -129,3 +129,12 @@ recherches désignaient comme vide.
 **Règle** : avant de concevoir quoi que ce soit de neuf pour Baounna, lister ses
 sessions et chercher si le projet existe déjà. Il mène beaucoup de chantiers en
 parallèle et ne pense pas toujours à le dire.
+
+## 12/12/2026 — pastille rouge mal interprétée
+J'ai lu « 🔴 » comme « bloquée » dans mes préférences et j'ai conclu que le
+projet Zaki était à l'arrêt. Il est en réalité **à cinq points de la mise en
+ligne**. Plusieurs résumés de sessions montrent l'usage réel : « titre laissé en
+🔴 selon l'instruction IMPORT ».
+**Règle** : chez Baounna, 🔴 marque une discussion **importante, à ne pas
+renommer**, jamais un blocage. Ne jamais déduire l'état d'avancement d'un projet
+depuis la couleur de sa pastille : demander, ou lire le résumé de la session.

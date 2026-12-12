@@ -50,7 +50,8 @@ travail non trivial d'une session. Ce qui s'applique **ici** :
   prioritaire est près d'aboutir, le signaler en deux lignes, puis exécuter.
 - **Titres de discussion : TOUJOURS la date du jour**, au format JJ/MM/AAAA,
   précédée de la pastille de statut (🟡 active, 🔵 terminée ou en pause,
-  🔴 bloquée). À chaque intervention sur un fil, la date est remise à celle
+  🔴 **importante** — le rouge marque une discussion à ne pas renommer, PAS
+  un blocage ; ne jamais toucher au titre d'un fil rouge sans ordre explicite). À chaque intervention sur un fil, la date est remise à celle
   du jour, même sur un fil ancien. Ne jamais conserver une date passée.
 
 ### Ce que cet environnement ne permet pas (à dire, jamais à contourner en silence)
