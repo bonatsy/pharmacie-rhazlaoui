@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction de l'orbe</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1280px;height:720px;overflow:hidden}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef1f8;background:#0c0e16;
+       display:grid;grid-template-columns:560px 1fr;align-items:center;padding:0 70px;gap:40px}
+  :root{--c1:#E9F2FF;--c2:#7FA6FF;--c3:#2F5EF5;--c4:#F2F7FF;--lueur:rgba(120,170,255,.55)}
+  .scene{position:relative;width:420px;height:420px;justify-self:center}
+  .couche{position:absolute;inset:0;border-radius:50%;transition:opacity .8s,background .8s,box-shadow .8s}
+  .disque{background:var(--c3);opacity:0}
+  .reflet{opacity:0;mix-blend-mode:screen;
+          background:radial-gradient(55% 45% at 32% 26%,rgba(255,255,255,.75),transparent 60%),
+                     radial-gradient(70% 70% at 70% 80%,rgba(10,30,140,.35),transparent 70%)}
+  .onde{inset:-14px;border:3px solid rgba(255,255,255,.75);opacity:0}
+  /* états ajoutés un par un */
+  .s1 .disque{opacity:1}
+  .s2 .disque{background:conic-gradient(from 0deg,var(--c1),var(--c2) 12%,var(--c3) 22%,var(--c1) 34%,
+              var(--c2) 46%,var(--c4) 58%,var(--c2) 70%,var(--c3) 80%,var(--c1) 92%,var(--c1))}
+  .s3 .disque{animation:tourne 9s linear infinite}
+  .s4 .reflet{opacity:1}
+  .s5 .disque{box-shadow:0 0 0 3px rgba(255,255,255,.4),0 24px 70px rgba(0,0,0,.5),0 0 120px var(--lueur)}
+  .s6 .disque{animation-duration:2.2s}
+  .s6 .onde{animation:onde 1.6s ease-out infinite}
+  .num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#2f5ef5;
+       font-weight:700;font-size:22px;margin-bottom:18px;transition:background .8s}
+  h1{font-size:40px;line-height:1.15;margin-bottom:14px}
+  p{font-size:21px;line-height:1.5;opacity:.82;margin-bottom:22px;max-width:560px}
+  code{display:block;font:20px/1.5 ui-monospace,Menlo,monospace;background:#151826;border-radius:14px;
+       padding:16px 20px;color:#9fc1ff;white-space:pre;min-height:64px}
+  .barre{position:fixed;left:0;bottom:0;height:6px;background:#2f5ef5;width:0;transition:width .4s linear}
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  @keyframes onde{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+</style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="couche disque"></div>
+    <div class="couche reflet"></div>
+    <div class="couche onde"></div>
+  </div>
+  <div>
+    <div class="num" id="num">1</div>
+    <h1 id="titre"></h1>
+    <p id="texte"></p>
+    <code id="code"></code>
+  </div>
+  <div class="barre" id="barre"></div>
+
+<script>
+  const etapes=[
+    {t:'Un cercle', x:"On part d'un carré, et on arrondit ses coins au maximum.", c:'border-radius: 50%;', cls:'s1'},
+    {t:'Les couleurs en parts', x:'Un dégradé conique : 4 couleurs disposées autour du centre, comme les parts d\'une pizza.', c:'background: conic-gradient(\n  clair, bleu, foncé, clair …);', cls:'s2'},
+    {t:'On le fait tourner', x:'Un tour complet toutes les 9 secondes, sans jamais s\'arrêter.', c:'animation: tourne 9s\n  linear infinite;', cls:'s3'},
+    {t:'On pose le reflet', x:'Une tache de lumière fixe en haut à gauche. Le disque tourne dessous : on dirait une sphère.', c:'background: radial-gradient(\n  at 32% 26%, blanc, transparent);', cls:'s4'},
+    {t:'Liseré et halo', x:'Un fin contour blanc et une lueur autour, pour qu\'il brille sur le fond.', c:'box-shadow: 0 0 0 3px blanc,\n  0 0 120px bleu;', cls:'s5'},
+    {t:'Quand on le touche', x:'Il accélère, et un anneau de lumière s\'échappe en boucle.', c:'.actif { animation-duration: 2.2s }', cls:'s6'},
+    {t:'On change la couleur', x:'Il suffit de remplacer 4 codes couleur. Tout le reste ne bouge pas.', c:'', cls:'couleurs'}
+  ];
+  const palettes=[
+    ['P1 Nuit et cuivre','#F4D6B0','#D97706','#3A506B','#5BC0DE','rgba(217,119,6,.55)'],
+    ['P2 Violet profond','#C9C2E3','#8B7CC7','#5A3B8C','#F1EDFB','rgba(139,124,199,.6)'],
+    ['Or','#FFF4D6','#E3B54A','#9A6B12','#FFFBEF','rgba(227,181,74,.55)'],
+    ['Émeraude','#D8FFF0','#2FC59A','#0B6B52','#F0FFF9','rgba(47,197,154,.55)'],
+    ['Rose','#FFE3F0','#F06AA8','#9C1F5E','#FFF3F9','rgba(240,106,168,.55)']
+  ];
+  const DUREE=4200, scene=document.getElementById('scene'), root=document.documentElement;
+  const $=id=>document.getElementById(id);
+  const total=etapes.length-1+palettes.length;
+  let pas=0;
+  function majBarre(){ $('barre').style.width=(100*pas/total)+'%'; }
+
+  // Écrit le code lettre par lettre, comme s'il était tapé
+  function taper(txt){ const el=$('code'); el.textContent=''; let i=0;
+    const id=setInterval(()=>{ el.textContent=txt.slice(0,++i); if(i>=txt.length) clearInterval(id); },28); }
+
+  function montrer(i){
+    const e=etapes[i];
+    $('num').textContent=i+1; $('titre').textContent=e.t; $('texte').textContent=e.x;
+    if(e.cls!=='couleurs'){ scene.classList.add(e.cls); taper(e.c); }
+  }
+
+  async function jouer(){
+    const att=ms=>new Promise(r=>setTimeout(r,ms));
+    await att(500);
+    for(let i=0;i<etapes.length-1;i++){ montrer(i); pas=i; majBarre(); await att(DUREE); }
+    montrer(etapes.length-1);
+    for(const [nom,c1,c2,c3,c4,l] of palettes){
+      root.style.setProperty('--c1',c1); root.style.setProperty('--c2',c2);
+      root.style.setProperty('--c3',c3); root.style.setProperty('--c4',c4); root.style.setProperty('--lueur',l);
+      $('num').style.background=c2;
+      taper(`--c1: ${c1};\n--c2: ${c2};  /* ${nom} */\n--c3: ${c3};\n--c4: ${c4};`);
+      pas++; majBarre(); await att(2600);
+    }
+    document.title='fini';
+  }
+  jouer();
+</script>
+</body>
+</html>
