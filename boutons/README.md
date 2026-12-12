@@ -47,7 +47,7 @@ Fichier : `boutons-au-clic.html`. Page en ligne : https://claude.ai/artifact/Wxp
 Aucune forme d'étoile : les éclats sont des bulles rondes.
 
 ## Adultes et enfants (créés le 13/12/2026)
-Fichier : `boutons-adultes-enfants.html`.
+Fichier : `boutons-adultes-enfants.html`. En ligne : https://claude.ai/artifact/Au4ieybyjJCx6UHr5Zgt6k
 - **Adultes** (fond nuit, or, Fraunces + Inter) : reflet doré, remplissage d'encre, maintenir pour confirmer,
   flèche qui file, lumière qui suit le doigt, tube néon.
 - **Enfants** (fond crème, couleurs bonbon, Baloo 2) : ballon qui éclate en confettis ronds avec un son,
