@@ -40,6 +40,7 @@ YouTube (choix de l'usage), Zaki (modèle de vente).
 | **Crédits Netlify épuisés** | signalé urgent, avec un dossier CNSS rejeté | Reprise projets du 10 au 12/12 |
 | **Paiements refusés, ~1 121 MAD dus** | seul Suno Premier est payé ; Kling, ElevenLabs et Adobe ont été refusés | Tableau abonnements, 09/12 |
 | **Higgsfield à 0 crédit** | vérifié par moi aujourd'hui, inutilisable | cette session |
+| **Sauvegarde Zaki introuvable** | `Zaki_site_avant_chene.zip` affiche « Ce fichier est introuvable » dans l'app Claude. Sauvegarde du site d'avant la correction du chêne. À retrouver **avant** de republier la page privée | capture du 12/12, session Zaki |
 
 ## À un pas de la sortie
 

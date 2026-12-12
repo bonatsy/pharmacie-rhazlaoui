@@ -176,3 +176,26 @@ projets de Baounna étant sur iCloud, ils sont structurellement hors de portée.
 **Ce qui lèverait le blocage** : un dossier de travail hors iCloud (`~/Projets`,
 `~/Documents`), ajouté dans l'app Claude → Réglages → Claude Code → Remote
 Control. Une fois attaché, j'exécute REA moi-même.
+
+### REA — état réel du parc (relevé le 12/12/2026, source : session Claude du M5)
+Confirmé par une session tournant **sur le Mac M5**, qui voit le système entier :
+
+- **Sur le M5 : REA 6.7.0 est déjà branché à TOUTES les sessions Claude Code**,
+  quel que soit le projet. Rien à faire sur cette machine.
+- **Ghidra**, le moteur que REA utilise, est rangé sur iCloud (841 Mo), donc
+  accessible aux autres Macs.
+- **Manque sur les trois autres Macs** (Air M4, Pro M1, Pro M1 Max) : REA
+  s'installe par machine, et le réglage qui le branche à Claude est **propre à
+  chaque Mac, non synchronisé par iCloud**. Le script d'installation d'un
+  nouveau Mac ne pose pas REA.
+- **Depuis claude.ai, navigateur ou téléphone : impossible.** Ce n'est pas une
+  limite de permissions, c'est que REA tourne sur le Mac et qu'une conversation
+  web ne l'atteint pas. Conclusion identique à la mienne, obtenue
+  indépendamment.
+
+**Règle de répartition, définitive** : tout travail nécessitant REA se fait dans
+une **session Claude Code sur le M5**. Depuis le nuage, je fais tout le reste —
+sources publiques, recoupement, mémoire, tableau de bord — et je le dis en une
+ligne sans en refaire une discussion.
+
+**Parc de Macs** : M5 (REA prêt), Air M4, Pro M1, Pro M1 Max.
