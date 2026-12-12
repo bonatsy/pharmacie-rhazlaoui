@@ -165,3 +165,10 @@ garde-fou. Si la règle est vraiment trop large, je le signale à Baounna et c'e
 lui qui tranche. Ne jamais contourner par un autre outil, un script ou des
 étapes plus petites. Ici : le script de veille n'efface plus rien, il écrase un
 fichier de travail fixe.
+
+## 12/12/2026 — une capture montrée n'est pas une commande
+Baounna a montré l'orbe d'une publicité ElevenLabs : je l'ai faite, c'était voulu. Il a ensuite montré une
+deuxième capture de la même publicité, et j'ai construit d'office les bulles et le schéma. Réponse :
+« seulement le bouton m'intéresse ».
+**Règle :** une capture envoyée sans consigne se commente en une ligne, puis j'attends. Je ne produis que
+l'élément explicitement demandé ; pour le reste, une question d'une ligne suffit.
