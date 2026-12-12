@@ -43,6 +43,20 @@ Quatre de ces dossiers attendent **une réponse de toi**, pas un travail de moi 
 Free Fire (date de naissance), IMANE MUSIC (ordre sur le titre), Playlist
 YouTube (choix de l'usage), Zaki (modèle de vente).
 
+## Contrainte budgétaire — en vigueur depuis le 12/12/2026
+
+**Baounna n'a pas les moyens de régler les paiements refusés pour l'instant.**
+Conséquences pour tout conseil que je donne :
+
+- **Aucune dépense nouvelle** : ni abonnement, ni montée de forfait, ni achat de
+  crédits, ni essai qui se transforme en paiement. Même si c'est « un petit montant ».
+- **Travailler avec ce qui est déjà payé** : vidIQ (150 crédits par mois, recharge
+  le 7 janvier 2027), Suno Premier (seul abonnement réglé au 09/12), les outils gratuits.
+- **Priorité absolue : ce qui rapporte.** Le chemin le plus court vers un revenu
+  passe avant tout nouveau projet.
+
+Lever cette contrainte uniquement sur ordre explicite de Baounna.
+
 ## Alertes — à traiter en premier
 
 | Sujet | Ce que dit la session | Source |

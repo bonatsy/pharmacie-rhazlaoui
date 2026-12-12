@@ -80,6 +80,12 @@ titre ne dit rien m'est invisible. Quand un détail compte, il faut me le coller
 **Signaler sans attendre qu'on me le demande** : paiement refusé, crédit épuisé,
 dossier rejeté, projet à un pas de la sortie qui ne bouge plus.
 
+**Contrainte budgétaire (12/12/2026)** : Baounna ne peut pas régler ses paiements
+refusés pour l'instant. **Aucune dépense nouvelle**, sous aucune forme, jusqu'à son
+ordre contraire. Travailler avec ce qui est déjà payé, et **faire passer en tête
+tout ce qui rapporte de l'argent** avant tout nouveau projet. Détail dans
+`tasks/tableau-de-bord.md`, section « Contrainte budgétaire ».
+
 **Veille permanente (ordre du 12/12/2026)** : « quand j'ouvre mes Macs, apporte-moi
 toujours les nouveautés des IA et des skills, sur GitHub et ailleurs, pour que mes
 projets restent à jour et performants. »
