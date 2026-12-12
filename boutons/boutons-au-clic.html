@@ -1,0 +1,173 @@
+<title>Boutons au clic</title>
+<meta name="claude:search" content="Planche de neuf boutons interactifs à essayer : verre liquide, onde au clic, bouton magnétique qui suit le doigt, relief 3D qui s'enfonce, éclat de bulles rondes, chargement puis validation, bordure lumineuse qui tourne, bouton qui se déforme comme une gelée, interrupteur. Galerie d'effets de clic pour sites web.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday : un banc d'essai de boutons à toucher
+   IDEA la vitrine d'un fabricant d'interrupteurs, chaque modèle sur son socle
+   PICTURE les neuf boutons eux-mêmes, grands, chacun dans sa case
+   COLOUR fond nuit #0d0f17, encre claire, chaque case garde sa propre couleur
+   TYPE Inter
+   LAYOUT 3 colonnes en large, 2 à 720px, 1 sur téléphone */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:#0d0f17;color:#eef1f8;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-block:36px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 auto 6px;max-width:1240px}
+.aide{margin:0 auto 28px;max-width:1240px;opacity:.72}
+.grille{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grille{grid-template-columns:minmax(0,1fr)}}
+.case{border-radius:22px;border:1px solid rgba(255,255,255,.08);background:#151827;padding:26px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.socle{height:150px;width:100%;display:grid;place-items:center;position:relative}
+.nom{margin:0;font-weight:600;font-size:17px}
+.desc{margin:0;font-size:14px;opacity:.72;max-width:30em}
+button{font:600 16px/1 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;color:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* 1. Verre liquide */
+.c1 .socle{background:radial-gradient(circle at 30% 40%,#ff7a59,transparent 45%),radial-gradient(circle at 75% 60%,#6a5cff,transparent 45%),#1b1e30;border-radius:16px}
+.verre{padding:18px 34px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.verre:active{transform:scale(.9)}
+
+/* 2. Onde */
+.onde{position:relative;overflow:hidden;padding:18px 36px;border-radius:14px;background:#2f6bff}
+.onde span.r{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple .6s ease-out forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+/* 3. Magnétique */
+.aimant{padding:18px 34px;border-radius:999px;background:#12b886;transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+
+/* 4. Relief 3D */
+.relief{padding:18px 34px;border-radius:14px;background:#e8590c;box-shadow:0 8px 0 #a33a05,0 14px 22px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+.relief:active{transform:translateY(8px);box-shadow:0 0 0 #a33a05,0 4px 8px rgba(0,0,0,.4)}
+
+/* 5. Éclat de bulles (rondes uniquement) */
+.eclat{position:relative;padding:18px 34px;border-radius:999px;background:#d6336c;transition:transform .2s}
+.eclat:active{transform:scale(.92)}
+.bulle{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:vole .7s ease-out forwards}
+@keyframes vole{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+/* 6. Chargement puis validation */
+.etat{width:190px;height:56px;border-radius:999px;background:#5f3dc4;position:relative;transition:width .35s,background .35s}
+.etat.charge{width:56px}
+.etat.ok{width:56px;background:#2f9e44}
+.etat .t{transition:opacity .2s}
+.etat.charge .t,.etat.ok .t{opacity:0}
+.etat .rond{position:absolute;inset:14px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;opacity:0;animation:tourne .8s linear infinite}
+.etat.charge .rond{opacity:1}
+.etat svg{position:absolute;inset:16px;opacity:0}
+.etat.ok svg{opacity:1}
+.etat svg path{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .4s .1s}
+.etat.ok svg path{stroke-dashoffset:0}
+@keyframes tourne{to{transform:rotate(360deg)}}
+
+/* 7. Bordure lumineuse qui tourne */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.cadre{padding:3px;border-radius:16px;background:conic-gradient(from var(--a),#00d4ff,#7c3aed,#ff3d81,#00d4ff);animation:cadre 3s linear infinite}
+.cadre button{padding:16px 32px;border-radius:13px;background:#0d0f17;transition:background .3s}
+.cadre button:active{background:#1d2140}
+.cadre.vite{animation-duration:.8s}
+@keyframes cadre{to{--a:360deg}}
+
+/* 8. Gelée */
+.gelee{padding:18px 34px;border-radius:18px;background:#f59f00;color:#1a1200}
+.gelee.saute{animation:gelee .6s}
+@keyframes gelee{0%{transform:scale(1,1)}30%{transform:scale(1.25,.75)}40%{transform:scale(.75,1.25)}55%{transform:scale(1.12,.88)}70%{transform:scale(.95,1.05)}100%{transform:scale(1,1)}}
+
+/* 9. Interrupteur */
+.inter{width:96px;height:54px;border-radius:999px;background:#3a3f55;position:relative;transition:background .3s}
+.inter::after{content:"";position:absolute;top:5px;left:5px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.inter[aria-checked=true]{background:#2f9e44}
+.inter[aria-checked=true]::after{transform:translateX(42px)}
+.inter:active::after{width:52px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<h1>Boutons au clic</h1>
+<p class="aide">Neuf effets différents. Touche chacun pour sentir sa réaction.</p>
+
+<main class="grille">
+  <section class="case c1"><div class="socle"><button class="verre" type="button">Verre liquide</button></div>
+    <p class="nom">1. Verre liquide</p><p class="desc">Transparent et flou, il laisse voir les couleurs derrière lui. Il s'écrase et rebondit au toucher.</p></section>
+
+  <section class="case"><div class="socle"><button class="onde" id="onde" type="button">Onde au clic</button></div>
+    <p class="nom">2. Onde</p><p class="desc">Un cercle de lumière part exactement de l'endroit où ton doigt touche.</p></section>
+
+  <section class="case"><div class="socle" id="zone-aimant"><button class="aimant" id="aimant" type="button">Magnétique</button></div>
+    <p class="nom">3. Magnétique</p><p class="desc">Il suit la souris quand elle approche, comme attiré par un aimant. Sur téléphone, il suit le doigt.</p></section>
+
+  <section class="case"><div class="socle"><button class="relief" type="button">Relief 3D</button></div>
+    <p class="nom">4. Relief 3D</p><p class="desc">Une vraie touche épaisse qui s'enfonce dans son socle, comme un bouton d'arcade.</p></section>
+
+  <section class="case"><div class="socle"><button class="eclat" id="eclat" type="button">Éclat de bulles</button></div>
+    <p class="nom">5. Éclat de bulles</p><p class="desc">Des petites bulles rondes jaillissent tout autour. Parfait pour « J'aime » ou « Ajouter au panier ».</p></section>
+
+  <section class="case"><div class="socle"><button class="etat" id="etat" type="button"><span class="t">Envoyer</span><span class="rond"></span>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <p class="nom">6. Chargement puis validation</p><p class="desc">Il se rétrécit en cercle qui tourne, puis devient vert avec une coche. Idéal pour une commande.</p></section>
+
+  <section class="case"><div class="socle"><div class="cadre" id="cadre"><button type="button" id="cadre-b">Bordure lumineuse</button></div></div>
+    <p class="nom">7. Bordure lumineuse</p><p class="desc">Un contour de couleurs qui tourne en permanence, et accélère quand on appuie.</p></section>
+
+  <section class="case"><div class="socle"><button class="gelee" id="gelee" type="button">Gelée</button></div>
+    <p class="nom">8. Gelée</p><p class="desc">Il s'écrase et tremble comme de la gelée. Ludique, parfait pour un site pour enfants comme Zaki.</p></section>
+
+  <section class="case"><div class="socle"><button class="inter" id="inter" type="button" role="switch" aria-checked="false" aria-label="Interrupteur"></button></div>
+    <p class="nom">9. Interrupteur</p><p class="desc">Oui ou non, avec une bille qui glisse et s'étire pendant l'appui. Pour un réglage ou un mode sombre.</p></section>
+</main>
+
+<script>{
+  const $ = id => document.getElementById(id);
+
+  // 2. Onde depuis le point touché
+  $('onde').addEventListener('pointerdown', e => {
+    const b = e.currentTarget, r = b.getBoundingClientRect(), s = document.createElement('span');
+    const d = Math.max(r.width, r.height);
+    s.className = 'r'; s.style.width = s.style.height = d + 'px';
+    s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+    b.appendChild(s); setTimeout(() => s.remove(), 650);
+  });
+
+  // 3. Magnétique
+  const zone = $('zone-aimant'), aimant = $('aimant');
+  zone.addEventListener('pointermove', e => {
+    const r = aimant.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    aimant.style.transform = `translate(${dx * .35}px, ${dy * .35}px)`;
+  });
+  zone.addEventListener('pointerleave', () => { aimant.style.transform = ''; });
+
+  // 5. Bulles rondes
+  const teintes = ['#ffd43b', '#ff8787', '#74c0fc', '#8ce99a', '#fff'];
+  $('eclat').addEventListener('click', e => {
+    const b = e.currentTarget;
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('span'), a = (i / 14) * Math.PI * 2, d = 55 + Math.random() * 35;
+      p.className = 'bulle'; p.style.background = teintes[i % teintes.length];
+      p.style.setProperty('--x', Math.cos(a) * d + 'px'); p.style.setProperty('--y', Math.sin(a) * d + 'px');
+      b.appendChild(p); setTimeout(() => p.remove(), 750);
+    }
+  });
+
+  // 6. Chargement puis validation, puis retour
+  const etat = $('etat');
+  etat.addEventListener('click', () => {
+    if (etat.classList.contains('charge') || etat.classList.contains('ok')) return;
+    etat.classList.add('charge');
+    setTimeout(() => { etat.classList.replace('charge', 'ok'); }, 1300);
+    setTimeout(() => { etat.classList.remove('ok'); }, 3200);
+  });
+
+  // 7. Bordure qui accélère pendant l'appui
+  const cadre = $('cadre');
+  $('cadre-b').addEventListener('pointerdown', () => cadre.classList.add('vite'));
+  for (const ev of ['pointerup', 'pointerleave']) $('cadre-b').addEventListener(ev, () => cadre.classList.remove('vite'));
+
+  // 8. Gelée
+  const gelee = $('gelee');
+  gelee.addEventListener('click', () => { gelee.classList.remove('saute'); void gelee.offsetWidth; gelee.classList.add('saute'); });
+
+  // 9. Interrupteur
+  const inter = $('inter');
+  inter.addEventListener('click', () => inter.setAttribute('aria-checked', String(inter.getAttribute('aria-checked') !== 'true')));
+}</script>

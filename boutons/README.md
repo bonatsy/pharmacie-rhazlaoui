@@ -32,3 +32,16 @@ Inspiré du principe de l'orbe des publicités ElevenLabs (principe repris, pas 
 2. Mettre les 4 couleurs choisies sur le bouton : `style="--c1:…;--c2:…;--c3:…;--c4:…;--lueur:…"`.
 3. Garder le petit script qui ajoute la classe `actif` au clic, ou le remplacer par l'action voulue
    (ouvrir WhatsApp, un lien, un assistant vocal).
+
+## Neuf effets de clic (créés le 13/12/2026)
+Fichier : `boutons-au-clic.html`. Page en ligne : voir le lien noté dans CLAUDE.md.
+1. Verre liquide (transparent, flou, rebond)
+2. Onde (cercle qui part du point touché)
+3. Magnétique (suit la souris ou le doigt)
+4. Relief 3D (touche d'arcade qui s'enfonce)
+5. Éclat de bulles rondes (pour « J'aime », « Ajouter au panier »)
+6. Chargement puis validation (cercle qui tourne puis coche verte)
+7. Bordure lumineuse qui tourne (accélère à l'appui)
+8. Gelée (s'écrase et tremble, pour Zaki)
+9. Interrupteur oui / non
+Aucune forme d'étoile : les éclats sont des bulles rondes.
