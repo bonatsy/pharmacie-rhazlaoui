@@ -79,6 +79,18 @@ titre ne dit rien m'est invisible. Quand un détail compte, il faut me le coller
 
 **Signaler sans attendre qu'on me le demande** : paiement refusé, crédit épuisé,
 dossier rejeté, projet à un pas de la sortie qui ne bouge plus.
+
+**Veille permanente (ordre du 12/12/2026)** : « quand j'ouvre mes Macs, apporte-moi
+toujours les nouveautés des IA et des skills, sur GitHub et ailleurs, pour que mes
+projets restent à jour et performants. »
+Outil : `bash tasks/veille.sh` — compare les versions surveillées à l'état gardé
+dans `tasks/veille-etat.txt` et n'annonce que ce qui a bougé. `--tout` montre
+l'état complet. Surveillé aujourd'hui : le paquet `rea-agents`, et les dépôts
+`morluto/rea`, `anthropics/skills`, `obra/superpowers`, `mattpocock/skills`,
+`ComposioHQ/awesome-claude-skills`. Ajouter une source = une ligne dans le script.
+**À lancer au début de chaque session**, juste après le relevé des fils rouges,
+et à annoncer dans le point de situation. Pour `morluto/rea`, c'est **npm** qui
+fait foi : ses étiquettes git ne portent pas le numéro de version.
 - **Titres de discussion : TOUJOURS la date du jour**, au format JJ/MM/AAAA,
   précédée de la pastille de statut (🟡 active, 🔵 terminée ou en pause,
   🔴 **importante** — le rouge marque une discussion à ne pas renommer, PAS

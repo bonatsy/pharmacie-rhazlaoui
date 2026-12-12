@@ -7,6 +7,16 @@ Construit le **12/12/2026** à partir de **110 sessions** listées page par page
 > dont le titre ne dit rien n'y figure pas. À corriger par Baounna quand c'est faux.
 
 
+## Veille outils — relevé du 12/12/2026
+
+| Outil | Version publiée | Chez Baounna | Écart |
+|---|---|---|---|
+| **rea-agents** | **7.1.0** (npm) | **6.7.0** | une version majeure et une mineure |
+| obra/superpowers | v7.1.0 | — | — |
+| mattpocock/skills | v1.3.2 | — | — |
+
+Relancer avec `bash tasks/veille.sh`.
+
 ## Dossiers rouges — les dossiers importants de Baounna
 
 **À lire avant tout travail. Ne jamais renommer un fil rouge.**
