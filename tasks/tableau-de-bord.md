@@ -115,3 +115,6 @@ ne sont **pas** concernés tant qu'il ne le dit pas.
 - **13/12/2026 — photone retrouvé** : le site existe sur Netlify, `photone-site-archive.netlify.app`
   (« Marché de la photographie premium », logo PHOTONE.art). Le domaine `photone.art` ne pointe plus vers
   lui depuis l'expiration de l'hébergement Hostinger (26/05/2026). Netlify toujours non branché.
+- **13/12/2026 — deuxième site retrouvé sur Netlify** : `averone2-site-archive.netlify.app`, boutique
+  « AVERONE.ma » (place de marché marocaine multi-catégories : électronique, mode, maison, beauté).
+  Le « 2 » laisse supposer une première version `averone` : non vérifié. Décision garder / supprimer : Baounna.
