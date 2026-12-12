@@ -34,7 +34,7 @@ Inspiré du principe de l'orbe des publicités ElevenLabs (principe repris, pas 
    (ouvrir WhatsApp, un lien, un assistant vocal).
 
 ## Neuf effets de clic (créés le 13/12/2026)
-Fichier : `boutons-au-clic.html`. Page en ligne : voir le lien noté dans CLAUDE.md.
+Fichier : `boutons-au-clic.html`. Page en ligne : https://claude.ai/artifact/Wxpfn4jjUmH4qE9MtW7LDQ
 1. Verre liquide (transparent, flou, rebond)
 2. Onde (cercle qui part du point touché)
 3. Magnétique (suit la souris ou le doigt)
