@@ -107,3 +107,25 @@ JJ/MM/AAAA, précédée de la pastille de statut. On remet la date du jour à ch
 intervention, même sur un fil ouvert il y a des mois. Seul le texte descriptif
 du titre est conservé. Écrit dans `CLAUDE.md`, section des préférences, et dans
 `.claude/AGENTS-baounna.md`, rubrique Communication.
+
+## 12/12/2026 — « non » répondu sur une liste paginée incomplète
+Baounna a demandé si nous avions déjà travaillé avec REA sur Duolingo. J'ai
+listé 50 sessions, vu la mention « d'autres lignes existent », signalé la limite,
+puis répondu « non » quand même. La session qu'il visait était en page 2, et son
+titre venait de changer pendant l'échange.
+**Règle** : ne jamais répondre « non » sur l'existence d'une session à partir
+d'une seule page de liste. Parcourir toutes les pages avec `after_id` jusqu'à
+`has_more: false`, chercher sur plusieurs mots-clés, et vérifier d'abord si le
+titre montré est celui de la session en cours. Tant que la liste n'est pas
+épuisée, la réponse est « je n'ai pas trouvé », jamais « ça n'existe pas ».
+Rappel permanent : je ne vois que les titres et un résumé d'une ligne, jamais le
+contenu des autres conversations.
+
+## 12/12/2026 — projet existant ignoré faute d'avoir regardé
+En listant les sessions j'ai découvert **Zaki**, une application d'arabe pour
+enfants déjà en ligne avec liste d'attente, alors que je préparais depuis des
+heures un projet de langues « neuf ». Elle occupe exactement la niche que mes
+recherches désignaient comme vide.
+**Règle** : avant de concevoir quoi que ce soit de neuf pour Baounna, lister ses
+sessions et chercher si le projet existe déjà. Il mène beaucoup de chantiers en
+parallèle et ne pense pas toujours à le dire.
