@@ -132,3 +132,27 @@ serait écrasé. Lire la sortie de l'essai à blanc avant la seconde ligne.
 
 **Cette fusion ne peut pas être lancée depuis une session cloud** : iCloud y est
 hors de portée. Elle se lance depuis le Mac (Claude Desktop ou `claude remote-control`).
+
+## REA — outil central de création de Baounna (relevé le 12/12/2026)
+REA (`rea.tools`) fait de la **rétro-ingénierie** : comprendre comment marche une
+application, un jeu ou un site sans en avoir le code source. Baounna le dit
+important pour son travail de création.
+
+**Où il tourne** : sur ses Macs, en local, sous Node (constaté le 12/12/2026 dans
+sa session Zaki : « REA réparé, Node v22.24.0 tourne, REA 6.7.0 répond », et
+« relancer l'app Claude pour que REA se reconnecte »). C'est donc un serveur
+branché à son application Claude, pas un service distant que j'appellerais.
+
+**Ce qui est possible, par ordre de préférence :**
+1. **Session lancée depuis le Mac** (Claude Desktop, ou `claude remote-control`
+   dans le dossier du projet) : les outils de REA sont disponibles directement.
+   C'est la seule façon de travailler avec REA pour de vrai.
+2. **En relais depuis le nuage** : Baounna lance REA, colle la sortie, je
+   l'intègre et je recoupe.
+3. **Depuis une session cloud, en direct : impossible.** Vérifié le 12/12/2026 —
+   aucun connecteur REA dans le registre, et les quatre hôtes `rea.tools`,
+   `www.`, `app.`, `api.` sont refusés par le proxy (403).
+
+**Partage du travail** : REA démonte ce qui est fermé (code compilé, intérieur
+des applications) ; moi ce qui est ouvert (sites, sources publiques, recoupement,
+mémoire, tableau de bord).
