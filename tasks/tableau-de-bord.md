@@ -98,3 +98,11 @@ d'officine, concours photo Sony, récupération d'un compte de jeu.
 - 🟡 active
 - 🔵 terminée ou en pause
 - 🔴 **importante, à ne pas renommer** — ce n'est pas un blocage
+
+## Ordre en attente (12/12/2026) — retirer la pharmacie de Hostinger et Netlify
+Baounna dit avoir déjà demandé de supprimer le site pharmacie / La Para Rhazlaoui de **Hostinger** et de
+**Netlify**. Cette demande n'apparaît dans aucun titre ni résumé de session visible (contenu des autres
+fils illisible d'ici). Bloquant : connecteur Hostinger installé mais connexion incomplète, connecteur
+Netlify non installé. Marche à suivre : Baounna connecte les deux, je liste les sites trouvés, il confirme
+par écrit lesquels supprimer, puis je supprime. Le dépôt GitHub, le dossier Drive et les 6 pages Claude
+ne sont **pas** concernés tant qu'il ne le dit pas.
