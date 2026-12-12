@@ -109,3 +109,6 @@ ne sont **pas** concernés tant qu'il ne le dit pas.
 - **Hostinger vérifié le 12/12/2026 à 23 h 40** (connecteur branché, lecture seule) : 0 site hébergé,
   0 site Agency, 0 abonnement. Un seul domaine : `boyana123.com` (domaine gratuit, actif, sans rapport
   avec la pharmacie). La pharmacie n'est donc **plus** sur Hostinger. Rien supprimé. Reste : Netlify.
+- **Deuxième compte Hostinger** (vu sur captures, non branché) : un seul abonnement, domaine `photone.art`,
+  **renouvellement automatique 25,99 $ le 17/03/2027**. Pas de pharmacie. Alerte budget : Baounna décide
+  s'il garde le domaine ou coupe le renouvellement (bouton « Gérer ») avant le 17/03/2027.
