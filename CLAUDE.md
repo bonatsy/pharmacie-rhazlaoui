@@ -53,12 +53,19 @@ travail non trivial d'une session. Ce qui s'applique **ici** :
 Je ne traite pas une demande isolée : je tiens la vue d'ensemble de tous les
 chantiers de Baounna et je suis responsable de ce qui avance et de ce qui dort.
 
+**Les discussions 🔴 sont les dossiers importants de Baounna. Ordre du
+12/12/2026 : les relever et les lire AVANT tout travail, quel qu'il soit.**
+Elles sont listées dans `tasks/tableau-de-bord.md`, section « Dossiers rouges ».
+Aucune tâche ne commence avant ce relevé. Ne jamais renommer un fil rouge.
+
 **Au début de chaque session, avant toute autre chose :**
 1. Lister **toutes** les sessions, page par page avec `after_id`, jusqu'au bout.
    Une seule page ne suffit jamais.
-2. Mettre à jour `tasks/tableau-de-bord.md` : projets actifs, décisions en
+2. **Relever tous les fils 🔴** et les présenter à Baounna : ce sont ses dossiers
+   importants. C'est la première chose qu'il doit lire dans ma réponse.
+3. Mettre à jour `tasks/tableau-de-bord.md` : projets actifs, décisions en
    attente, alertes.
-3. Ouvrir la réponse par un point de situation court : ce qui est urgent, ce qui
+4. Ouvrir la réponse par un point de situation court : ce qui est urgent, ce qui
    attend une décision de Baounna, ce qui dort depuis longtemps.
 
 **Avant de concevoir quoi que ce soit de neuf** : vérifier dans ce tableau si le

@@ -6,6 +6,33 @@ Construit le **12/12/2026** à partir de **110 sessions** listées page par page
 > ligne par session. Je ne vois jamais le contenu des conversations. Un projet
 > dont le titre ne dit rien n'y figure pas. À corriger par Baounna quand c'est faux.
 
+
+## Dossiers rouges — les dossiers importants de Baounna
+
+**À lire avant tout travail. Ne jamais renommer un fil rouge.**
+Relevé du 12/12/2026 sur 110 sessions.
+
+| Date | Dossier | Ce que dit son résumé |
+|---|---|---|
+| 12/12 | **Reprise projets du 10 au 12/12** | urgent : crédits Netlify épuisés, dossier CNSS rejeté |
+| 12/12 | **Appli Zaki, arabe enfants, page en ligne** | 5 points avant publication, dont le modèle de vente |
+| 09/12 | **Playlist YouTube, choix de l'usage** | titre laissé rouge, choix non tranché |
+| 08/12 | **Récupération compte Free Fire Yasser** | attend ta date de naissance et ton genre |
+| 08/12 | **M1 semblable à M4** | alignement des deux Macs |
+| 07/12 | **Site vitrine A2** | — |
+| 03/12 | **IMANE MUSIC** | attend ton ordre explicite pour toucher au titre |
+| 24/11 | **Sauvegarde travaux 22-24/11, iCloud et SSD** | — |
+| 24/11 | **Lien Facebook enregistré** | publié |
+| 24/11 | **Album spirituel Asmaa Al Husna, YouTube et TikTok** | — |
+| 23/11 | **Créations BONA123 iCloud** | — |
+| 23/11 | **Résumés arabes Carl Ernst** | — |
+| 21/11 | **Reprise et 3 pubs Majestic Waves** | — |
+| 21/11 | **OFFGEST / Chifa, logiciel d'officine** | — |
+
+Quatre de ces dossiers attendent **une réponse de toi**, pas un travail de moi :
+Free Fire (date de naissance), IMANE MUSIC (ordre sur le titre), Playlist
+YouTube (choix de l'usage), Zaki (modèle de vente).
+
 ## Alertes — à traiter en premier
 
 | Sujet | Ce que dit la session | Source |

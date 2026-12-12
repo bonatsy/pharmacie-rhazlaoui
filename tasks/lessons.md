@@ -138,3 +138,11 @@ ligne**. Plusieurs résumés de sessions montrent l'usage réel : « titre laiss
 **Règle** : chez Baounna, 🔴 marque une discussion **importante, à ne pas
 renommer**, jamais un blocage. Ne jamais déduire l'état d'avancement d'un projet
 depuis la couleur de sa pastille : demander, ou lire le résumé de la session.
+
+## 12/12/2026 — les fils rouges sont les dossiers importants
+Baounna : « les boules rouges aux discussions, ce sont mes dossiers importants,
+tu dois les voir toujours avant tout travail ».
+**Règle** : relever tous les fils 🔴 au début de chaque session et les présenter
+en tête de réponse, avant d'entreprendre quoi que ce soit. Liste tenue dans
+`tasks/tableau-de-bord.md`, section « Dossiers rouges ». Ne jamais renommer un
+fil rouge.
