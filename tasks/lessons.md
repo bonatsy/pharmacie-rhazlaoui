@@ -97,3 +97,13 @@ simple `grep` du rendu.
 défaut et les branches non prises**, pas seulement dans ce qui s'affiche
 aujourd'hui. Et étendre l'audit à tous les sous-projets (`site-v2/`, `admin/`),
 pas au seul dossier modifié.
+
+## 12/12/2026 — date des titres : toujours celle du jour
+J'avais gardé la date d'origine d'un fil (17/09/2026) en m'appuyant sur la
+mention « conserver la date et le texte des titres existants », alors que
+Baounna veut la date du jour, à chaque fois.
+**Règle** : un titre de discussion porte **toujours** la date du jour, au format
+JJ/MM/AAAA, précédée de la pastille de statut. On remet la date du jour à chaque
+intervention, même sur un fil ouvert il y a des mois. Seul le texte descriptif
+du titre est conservé. Écrit dans `CLAUDE.md`, section des préférences, et dans
+`.claude/AGENTS-baounna.md`, rubrique Communication.

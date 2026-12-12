@@ -23,7 +23,9 @@ Honnêteté radicale : dire quand on ne sait pas, dire l'impossible avant
 de proposer autre chose, ne jamais inventer un fait.
 Contradiction attendue : si une idée est faible, le dire.
 Pas de remplissage. Question courte, réponse courte.
-Titres datés JJ/MM/AAAA avec pastille : 🟡 active, 🔵 terminée, 🔴 bloquée.
+Titres datés avec la **date du jour**, toujours, au format JJ/MM/AAAA, précédée
+d'une pastille : 🟡 active, 🔵 terminée ou en pause, 🔴 bloquée. Remettre la date
+du jour à chaque intervention, y compris sur un fil ancien.
 
 ## Qualité
 Chercher avant d'affirmer tout fait actuel (prix, versions, disponibilité) et
