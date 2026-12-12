@@ -45,3 +45,11 @@ Fichier : `boutons-au-clic.html`. Page en ligne : https://claude.ai/artifact/Wxp
 8. Gelée (s'écrase et tremble, pour Zaki)
 9. Interrupteur oui / non
 Aucune forme d'étoile : les éclats sont des bulles rondes.
+
+## Adultes et enfants (créés le 13/12/2026)
+Fichier : `boutons-adultes-enfants.html`.
+- **Adultes** (fond nuit, or, Fraunces + Inter) : reflet doré, remplissage d'encre, maintenir pour confirmer,
+  flèche qui file, lumière qui suit le doigt, tube néon.
+- **Enfants** (fond crème, couleurs bonbon, Baloo 2) : ballon qui éclate en confettis ronds avec un son,
+  bonbon avec un visage qui rit, xylophone à 5 notes (Web Audio), nuage qui pleut, éclaboussure de peinture,
+  chat qui miaule (bon point de départ pour une mascotte comme le fennec de Zaki).
