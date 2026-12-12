@@ -1,0 +1,75 @@
+<title>Orbes à cliquer</title>
+<meta name="claude:search" content="Huit boutons ronds animés, chacun dans une couleur différente : bleu, nuit et cuivre, violet, or, émeraude, rose, rouge, argent. Un disque métallique tourne sous un reflet ; un clic le fait accélérer et libère un anneau de lumière. Galerie de boutons orbes, style interface vocale.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday : une planche d'échantillons à toucher
+   IDEA un nuancier de boutons, comme une boîte de billes de verre
+   PICTURE les huit orbes eux-mêmes, grands, chacun sur son fond assorti
+   COLOUR fond nuit #0c0e16, encre claire, chaque carte porte sa palette
+   TYPE Inter
+   LAYOUT 4 colonnes en large, 2 à 720px, 1 à 390px ; titre sobre au-dessus */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:#0c0e16;color:#eef1f8;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-block:36px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 auto 6px;max-width:1240px}
+.aide{margin:0 auto 28px;max-width:1240px;opacity:.7}
+.grille{max-width:1240px;margin:0 auto;display:grid;gap:18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1000px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grille{grid-template-columns:minmax(0,1fr)}}
+.carte{border-radius:22px;padding:30px 14px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.08);background:radial-gradient(70% 60% at 20% 75%,var(--h2),transparent 70%),radial-gradient(70% 70% at 85% 25%,var(--h1),transparent 70%),var(--fond)}
+.orbe{position:relative;width:min(150px,44vw);aspect-ratio:1;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-bottom:8px;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 14px 40px rgba(0,0,0,.45),0 0 60px var(--lueur);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s}
+.orbe:hover{transform:scale(1.05)}
+.orbe:active{transform:scale(.95)}
+.orbe:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.disque{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--c1),var(--c2) 12%,var(--c3) 22%,var(--c1) 34%,var(--c2) 46%,var(--c4) 58%,var(--c2) 70%,var(--c3) 80%,var(--c1) 92%,var(--c1));animation:tourne 9s linear infinite}
+.reflet{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(55% 45% at 32% 26%,rgba(255,255,255,.7),transparent 60%),radial-gradient(70% 70% at 70% 80%,rgba(0,0,0,.28),transparent 70%)}
+.onde{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.75);opacity:0;pointer-events:none}
+.orbe.actif .disque{animation-duration:2.2s}
+.orbe.actif .onde{animation:onde 1.6s ease-out infinite}
+.orbe.actif{box-shadow:0 0 0 2px rgba(255,255,255,.65),0 14px 40px rgba(0,0,0,.45),0 0 110px var(--lueur)}
+.nom{margin:0;font-weight:600;font-size:17px}
+.etat{margin:0;font-size:13px;opacity:.7}
+.codes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.code{font:500 12px/1 ui-monospace,Menlo,monospace;padding:6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);white-space:nowrap}
+.code i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes onde{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.disque,.orbe.actif .onde{animation:none}}
+</style>
+<h1>Orbes à cliquer</h1>
+<p class="aide">Touche un orbe : il accélère et envoie des ondes de lumière. Touche-le encore pour l'arrêter.</p>
+<main class="grille">
+<section class="carte" style="--c1:#E9F2FF;--c2:#7FA6FF;--c3:#2F5EF5;--c4:#F2F7FF;--fond:#0B2A8F;--h1:#1D5BFF;--h2:rgba(255,59,79,.7);--lueur:rgba(120,170,255,.5)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Bleu"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Bleu</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#E9F2FF"></i>#E9F2FF</span><span class="code"><i style="background:#7FA6FF"></i>#7FA6FF</span><span class="code"><i style="background:#2F5EF5"></i>#2F5EF5</span><span class="code"><i style="background:#F2F7FF"></i>#F2F7FF</span></div></section>
+<section class="carte" style="--c1:#F4D6B0;--c2:#D97706;--c3:#3A506B;--c4:#5BC0DE;--fond:#0B132B;--h1:#1C2541;--h2:rgba(217,119,6,.55);--lueur:rgba(217,119,6,.5)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Nuit et cuivre"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Nuit et cuivre</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#F4D6B0"></i>#F4D6B0</span><span class="code"><i style="background:#D97706"></i>#D97706</span><span class="code"><i style="background:#3A506B"></i>#3A506B</span><span class="code"><i style="background:#5BC0DE"></i>#5BC0DE</span></div></section>
+<section class="carte" style="--c1:#C9C2E3;--c2:#8B7CC7;--c3:#5A3B8C;--c4:#F1EDFB;--fond:#0E0B1D;--h1:#2A1E4D;--h2:rgba(139,124,199,.45);--lueur:rgba(139,124,199,.55)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Violet profond"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Violet profond</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#C9C2E3"></i>#C9C2E3</span><span class="code"><i style="background:#8B7CC7"></i>#8B7CC7</span><span class="code"><i style="background:#5A3B8C"></i>#5A3B8C</span><span class="code"><i style="background:#F1EDFB"></i>#F1EDFB</span></div></section>
+<section class="carte" style="--c1:#FFF4D6;--c2:#E3B54A;--c3:#9A6B12;--c4:#FFFBEF;--fond:#1A1206;--h1:#4A3410;--h2:rgba(227,181,74,.4);--lueur:rgba(227,181,74,.5)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Or"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Or</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#FFF4D6"></i>#FFF4D6</span><span class="code"><i style="background:#E3B54A"></i>#E3B54A</span><span class="code"><i style="background:#9A6B12"></i>#9A6B12</span><span class="code"><i style="background:#FFFBEF"></i>#FFFBEF</span></div></section>
+<section class="carte" style="--c1:#D8FFF0;--c2:#2FC59A;--c3:#0B6B52;--c4:#F0FFF9;--fond:#05201A;--h1:#0D4A3B;--h2:rgba(47,197,154,.4);--lueur:rgba(47,197,154,.5)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Émeraude"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Émeraude</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#D8FFF0"></i>#D8FFF0</span><span class="code"><i style="background:#2FC59A"></i>#2FC59A</span><span class="code"><i style="background:#0B6B52"></i>#0B6B52</span><span class="code"><i style="background:#F0FFF9"></i>#F0FFF9</span></div></section>
+<section class="carte" style="--c1:#FFE3F0;--c2:#F06AA8;--c3:#9C1F5E;--c4:#FFF3F9;--fond:#22091A;--h1:#4E1438;--h2:rgba(240,106,168,.4);--lueur:rgba(240,106,168,.5)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Rose"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Rose</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#FFE3F0"></i>#FFE3F0</span><span class="code"><i style="background:#F06AA8"></i>#F06AA8</span><span class="code"><i style="background:#9C1F5E"></i>#9C1F5E</span><span class="code"><i style="background:#FFF3F9"></i>#FFF3F9</span></div></section>
+<section class="carte" style="--c1:#FFE1DE;--c2:#EF4A3C;--c3:#8E1610;--c4:#FFF2F0;--fond:#200807;--h1:#4A120E;--h2:rgba(239,74,60,.4);--lueur:rgba(239,74,60,.5)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Rouge"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Rouge</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#FFE1DE"></i>#FFE1DE</span><span class="code"><i style="background:#EF4A3C"></i>#EF4A3C</span><span class="code"><i style="background:#8E1610"></i>#8E1610</span><span class="code"><i style="background:#FFF2F0"></i>#FFF2F0</span></div></section>
+<section class="carte" style="--c1:#FFFFFF;--c2:#B9C2CF;--c3:#5D6878;--c4:#EEF2F7;--fond:#14171D;--h1:#2C323C;--h2:rgba(185,194,207,.3);--lueur:rgba(200,210,225,.45)">
+<button class="orbe" type="button" aria-pressed="false" aria-label="Orbe Argent"><span class="disque"></span><span class="reflet"></span><span class="onde"></span></button>
+<p class="nom">Argent</p><p class="etat">Touche pour l'activer</p><div class="codes"><span class="code"><i style="background:#FFFFFF"></i>#FFFFFF</span><span class="code"><i style="background:#B9C2CF"></i>#B9C2CF</span><span class="code"><i style="background:#5D6878"></i>#5D6878</span><span class="code"><i style="background:#EEF2F7"></i>#EEF2F7</span></div></section>
+</main>
+<script>{
+  for (const b of document.querySelectorAll('.orbe')) {
+    b.addEventListener('click', () => {
+      const actif = b.classList.toggle('actif');
+      b.setAttribute('aria-pressed', String(actif));
+      b.parentElement.querySelector('.etat').textContent = actif ? 'Actif : touche pour arrêter' : "Touche pour l'activer";
+    });
+  }
+}</script>

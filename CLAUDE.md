@@ -120,6 +120,9 @@ Avant tout travail web, vérifier si l'un de ces sites est concerné. Détail et
 Hébergement : Netlify (connecteur **non branché**), Hostinger (branché, 0 site actif). Code source de
 AVERONE et PHOTONE **pas dans ce dépôt** : à localiser (Mac, iCloud, ou Netlify).
 
+### Bibliothèque de boutons réutilisables (13/12/2026)
+`boutons/` : l'**orbe animé** en 8 couleurs (dont les palettes P1 et P2), cliquable, avec fabrication pas à pas et vidéo. Mode d'emploi et codes couleur : `boutons/README.md`. Page en ligne : https://claude.ai/artifact/KjyigoKp14GnosXqBmZf1a . Palettes reçues : `tasks/palettes.md`. Avant de créer un bouton neuf, regarder d'abord ici.
+
 ### Ce que cet environnement ne permet pas (à dire, jamais à contourner en silence)
 - **iCloud inaccessible depuis le nuage** : registre des connecteurs vérifié le
   24/09/2026 sur les mots-clés icloud, apple, icloud drive, apple notes/reminders —

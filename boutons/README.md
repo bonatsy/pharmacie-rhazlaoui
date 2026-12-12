@@ -1,0 +1,34 @@
+# Boutons réutilisables de Baounna
+
+Bibliothèque de boutons à reprendre sur n'importe quel site (averone.net, photone, Zaki, pharmacie…).
+Chaque bouton est en HTML + CSS pur, sans bibliothèque externe.
+
+## Orbe animé (créé le 12-13/12/2026)
+Disque métallique qui tourne sous un reflet fixe ; au toucher il accélère et libère des anneaux de lumière.
+Inspiré du principe de l'orbe des publicités ElevenLabs (principe repris, pas le visuel).
+
+| Fichier | À quoi il sert |
+|---|---|
+| `orbes-a-cliquer.html` | **Version de référence** : les 8 couleurs, cliquables. Page en ligne : https://claude.ai/artifact/KjyigoKp14GnosXqBmZf1a |
+| `orbe-couleurs.html` | Même chose, version autonome (page HTML complète), avec copie des codes au clic |
+| `orbe-etapes.html` / `.png` | Fabrication en 6 étapes, avec la ligne de code de chaque étape |
+| `orbe-construction.html` / `.mp4` | Vidéo de 40 s : l'orbe se construit puis change de couleur |
+| `orbe-couleurs.png` | Capture des 8 couleurs |
+
+### Les 8 couleurs (c1 clair, c2 principale, c3 foncée, c4 éclat)
+| Nom | c1 | c2 | c3 | c4 |
+|---|---|---|---|---|
+| Bleu | #E9F2FF | #7FA6FF | #2F5EF5 | #F2F7FF |
+| Nuit et cuivre (palette P1) | #F4D6B0 | #D97706 | #3A506B | #5BC0DE |
+| Violet profond (palette P2) | #C9C2E3 | #8B7CC7 | #5A3B8C | #F1EDFB |
+| Or | #FFF4D6 | #E3B54A | #9A6B12 | #FFFBEF |
+| Émeraude | #D8FFF0 | #2FC59A | #0B6B52 | #F0FFF9 |
+| Rose | #FFE3F0 | #F06AA8 | #9C1F5E | #FFF3F9 |
+| Rouge | #FFE1DE | #EF4A3C | #8E1610 | #FFF2F0 |
+| Argent | #FFFFFF | #B9C2CF | #5D6878 | #EEF2F7 |
+
+### Pour le poser sur un site
+1. Copier le bloc `<style>` et un `<button class="orbe">…</button>` de `orbes-a-cliquer.html`.
+2. Mettre les 4 couleurs choisies sur le bouton : `style="--c1:…;--c2:…;--c3:…;--c4:…;--lueur:…"`.
+3. Garder le petit script qui ajoute la classe `actif` au clic, ou le remplacer par l'action voulue
+   (ouvrir WhatsApp, un lien, un assistant vocal).
