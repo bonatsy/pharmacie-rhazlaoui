@@ -112,3 +112,6 @@ ne sont **pas** concernés tant qu'il ne le dit pas.
 - **Deuxième compte Hostinger** (vu sur captures, non branché) : un seul abonnement, domaine `photone.art`,
   **renouvellement automatique 25,99 $ le 17/03/2027**. Pas de pharmacie. Alerte budget : Baounna décide
   s'il garde le domaine ou coupe le renouvellement (bouton « Gérer ») avant le 17/03/2027.
+- **13/12/2026 — photone retrouvé** : le site existe sur Netlify, `photone-site-archive.netlify.app`
+  (« Marché de la photographie premium », logo PHOTONE.art). Le domaine `photone.art` ne pointe plus vers
+  lui depuis l'expiration de l'hébergement Hostinger (26/05/2026). Netlify toujours non branché.

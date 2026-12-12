@@ -172,3 +172,11 @@ deuxième capture de la même publicité, et j'ai construit d'office les bulles 
 « seulement le bouton m'intéresse ».
 **Règle :** une capture envoyée sans consigne se commente en une ligne, puis j'attends. Je ne produis que
 l'élément explicitement demandé ; pour le reste, une question d'une ligne suffit.
+
+## 13/12/2026 — « le site n'a sans doute jamais existé » : faux
+J'ai conclu, à partir d'un mail Horizons (« pas encore de projet ») et d'un domaine qui ne répond pas,
+que photone.art n'avait probablement jamais eu de site. Baounna l'a retrouvé en ligne sur Netlify :
+`photone-site-archive.netlify.app` (marché de la photographie premium).
+**Règle :** un domaine qui ne répond pas prouve seulement que le domaine ne pointe nulle part, pas que
+le site n'existe pas. Avant de dire « jamais existé », chercher aussi sur les autres hébergeurs
+(Netlify, GitHub Pages, Vercel) et dire « pas trouvé là où j'ai cherché », jamais « n'existe pas ».
