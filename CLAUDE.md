@@ -103,6 +103,23 @@ fait foi : ses étiquettes git ne portent pas le numéro de version.
   un blocage ; ne jamais toucher au titre d'un fil rouge sans ordre explicite). À chaque intervention sur un fil, la date est remise à celle
   du jour, même sur un fil ancien. Ne jamais conserver une date passée.
 
+### Sites web de Baounna (ordre du 13/12/2026 : « ces sites sont les miens, mémorise-les pour y travailler »)
+Avant tout travail web, vérifier si l'un de ces sites est concerné. Détail et état dans
+`tasks/tableau-de-bord.md`, section « Sites web ».
+- **AVERONE** : `averone.net` (en ligne, domaine propre). Boutique de **produits numériques** :
+  templates, puzzles, coloriages, stickers, calendriers, carnets ; prix en USD. Le plus proche du revenu.
+  Défauts relevés le 13/12 : émojis au lieu d'aperçus produits, palette « COULEUR » de réglage visible en
+  ligne, compte à rebours « Offres Flash » à vérifier (fausse urgence ?), accents manquants.
+- **AVERONE.ma (v2)** : `averone2-site-archive.netlify.app` (Netlify). Place de marché marocaine
+  multi-catégories. Une v1 « averone » sur Netlify est possible, non vérifiée.
+- **PHOTONE** : `photone-site-archive.netlify.app` (Netlify). Marché de la photographie premium.
+  Domaine `photone.art` (Hostinger, renouvellement 25,99 $ le 17/03/2027) **ne pointe plus** vers le site
+  depuis l'expiration de l'hébergement Hostinger le 26/05/2026.
+- **Pharmacie / La Para Rhazlaoui** : ce dépôt. Ordre de retrait de Hostinger (fait : rien à retirer)
+  et de Netlify (en attente du connecteur).
+Hébergement : Netlify (connecteur **non branché**), Hostinger (branché, 0 site actif). Code source de
+AVERONE et PHOTONE **pas dans ce dépôt** : à localiser (Mac, iCloud, ou Netlify).
+
 ### Ce que cet environnement ne permet pas (à dire, jamais à contourner en silence)
 - **iCloud inaccessible depuis le nuage** : registre des connecteurs vérifié le
   24/09/2026 sur les mots-clés icloud, apple, icloud drive, apple notes/reminders —

@@ -118,3 +118,12 @@ ne sont **pas** concernés tant qu'il ne le dit pas.
 - **13/12/2026 — deuxième site retrouvé sur Netlify** : `averone2-site-archive.netlify.app`, boutique
   « AVERONE.ma » (place de marché marocaine multi-catégories : électronique, mode, maison, beauté).
   Le « 2 » laisse supposer une première version `averone` : non vérifié. Décision garder / supprimer : Baounna.
+
+## Sites web (mémorisés le 13/12/2026 sur ordre de Baounna)
+| Site | Adresse | Hébergement | Contenu | État |
+|---|---|---|---|---|
+| AVERONE | averone.net | à confirmer | produits numériques (coloriages, puzzles, calendriers, carnets) | en ligne |
+| AVERONE.ma v2 | averone2-site-archive.netlify.app | Netlify | place de marché marocaine | en ligne |
+| PHOTONE | photone-site-archive.netlify.app | Netlify | marché de la photographie premium | en ligne ; photone.art ne pointe plus dessus |
+| Pharmacie | dépôt pharmacie-rhazlaoui | Netlify (à vérifier) | site pharmacie | retrait demandé |
+Code source d'AVERONE et PHOTONE : non localisé. Prochaine étape : brancher Netlify pour lister tous les sites.
