@@ -156,3 +156,23 @@ branché à son application Claude, pas un service distant que j'appellerais.
 **Partage du travail** : REA démonte ce qui est fermé (code compilé, intérieur
 des applications) ; moi ce qui est ouvert (sites, sources publiques, recoupement,
 mémoire, tableau de bord).
+
+### Consigne permanente du 12/12/2026
+« Occupe-toi de REA, et travaille toujours avec elle sur les projets qui la
+nécessitent. » Baounna ne veut plus relayer la manœuvre à chaque fois.
+
+**Donc, sur tout projet de rétro-ingénierie** (comprendre une application, un
+jeu, un site fermé) : utiliser REA, sans attendre qu'on me le demande.
+Si je suis dans une session cloud, le dire **en une ligne** et proposer la seule
+voie qui marche, sans transformer ça en discussion.
+
+**Pourquoi le nuage n'y arrive pas — diagnostic du 12/12/2026.** Remote Control
+liste trois dossiers sur l'ordinateur `192.168.1.4`, tous refusés aux sessions
+cloud. Un dossier sous `~/Library` ne peut pas être servi, **or iCloud Drive est
+exactement là** : `~/Library/Mobile Documents/com~apple~CloudDocs/`. Tous les
+projets de Baounna étant sur iCloud, ils sont structurellement hors de portée.
+*Cause probable, non certaine : le système donne trois causes possibles.*
+
+**Ce qui lèverait le blocage** : un dossier de travail hors iCloud (`~/Projets`,
+`~/Documents`), ajouté dans l'app Claude → Réglages → Claude Code → Remote
+Control. Une fois attaché, j'exécute REA moi-même.

@@ -146,3 +146,11 @@ tu dois les voir toujours avant tout travail ».
 en tête de réponse, avant d'entreprendre quoi que ce soit. Liste tenue dans
 `tasks/tableau-de-bord.md`, section « Dossiers rouges ». Ne jamais renommer un
 fil rouge.
+
+## 12/12/2026 — ne pas renvoyer la manœuvre à Baounna
+Il m'a repris : « fais ce travail toi, je ne peux pas le faire chaque fois ».
+Je lui redemandais de lancer REA et de me coller la sortie, à chaque tour.
+**Règle** : quand un outil m'est inaccessible, je le dis **une fois, en une
+ligne**, avec la seule action qui le débloque durablement — pas une manœuvre à
+répéter à chaque demande. Si aucune action durable n'existe, je le dis et je
+fais le reste du travail sans y revenir.
