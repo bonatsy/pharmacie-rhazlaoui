@@ -62,3 +62,11 @@ Fichier : `boutons-transformation.html`. En ligne : https://claude.ai/artifact/E
 4. Devient sable (s'effrite grain par grain)
 5. Gèle puis se brise (deux touchers ; éclats triangulaires)
 6. Bulle de savon (éclate puis renaît)
+
+## Boutons magiques pour enfants (créés le 13/12/2026)
+Fichier : `boutons-enfants-magiques.html`. Principes tirés de la recherche (Google « Designing engaging apps »,
+Toptal, Smashing Magazine) : gros boutons, couleurs vives, son amusant, animation qui s'écrase et rebondit,
+image + mot. Huit boutons avec son (Web Audio, sans fichier) :
+gros bouton « Jouer ! » avec étincelles à 5 branches, fusée qui décolle, cadeau qui s'ouvre en confettis,
+monstre gourmand qui croque un biscuit, soleil qui fait un clin d'œil, grenouille qui saute,
+arc-en-ciel qui se dessine en musique, poisson dans un bocal qui souffle des bulles.
