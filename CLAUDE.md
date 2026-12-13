@@ -138,6 +138,8 @@ il n'apparaît pas dans les dossiers Remote Control (vérifié le 13/12/2026 : a
 Levier durable : dans l'app Claude du Mac, Réglages > Claude Code > Remote Control, ajouter un dossier du SSD
 (ex. /Volumes/sumsung 4T/Claude) ; non garanti depuis le nuage. Sinon, à chaque fin de travail : donner
 à Baounna la liste des fichiers à copier sur le SSD, ou faire la copie depuis une session sur le Mac.
+Dossier donné par Baounna le 13/12/2026 pour les livres de Noël : `/Volumes/sumsung 4T/Noel_7_livres/V5_Claude/`
+(toujours hors de portée depuis le nuage, vérifié le même jour : seuls « ETEINCELL LG WEBOS » et « Developer » sont listés, et inutilisables).
 
 ### Ce que cet environnement ne permet pas (à dire, jamais à contourner en silence)
 - **iCloud inaccessible depuis le nuage** : registre des connecteurs vérifié le
