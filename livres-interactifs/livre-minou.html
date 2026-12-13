@@ -1,5 +1,5 @@
 <title>Minou et la balle rouge</title>
-<meta name="claude:search" content="Livre interactif pour enfants en cinq pages : le chat Minou cherche sa balle rouge. À chaque page, on touche les objets du dessin (porte, panier, buisson, grenouille, arbre) qui s’ouvrent et révèlent le texte de l’histoire ; quand tout est trouvé, la page se tourne. Album jeunesse animé, histoire à toucher.">
+<meta name="claude:search" content="Livre interactif pour enfants en cinq pages : le chat Minou cherche sa balle rouge. À chaque page, on touche les objets du dessin (porte, panier, buisson, grenouille, arbre) qui s’ouvrent et révèlent le texte de l’histoire ; quand tout est trouvé, la page se tourne. Les personnages parlent avec des voix d'enfants fabriquées par l'appareil. Album jeunesse animé, histoire à toucher.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
@@ -33,7 +33,8 @@ h1{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif;margin:0}
 .recit p{margin:0 0 6px}
 .recit .nouveau{animation:apparait .5s ease-out}
 @keyframes apparait{from{opacity:0;transform:translateY(8px)}}
-.bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 6px}
+.bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 6px}
+#voix{font-size:15px;padding:10px 14px;background:#ffe3f0}
 .bas button{font:800 18px/1 "Baloo 2",sans-serif;border:3px solid var(--prune);border-radius:16px;padding:12px 18px;cursor:pointer;background:#fff;color:var(--prune);box-shadow:0 5px 0 var(--prune);transition:transform .08s,box-shadow .08s}
 .bas button:active{transform:translateY(5px);box-shadow:0 0 0 var(--prune)}
 .bas button:disabled{opacity:.35;cursor:default}
@@ -53,6 +54,7 @@ h1{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif;margin:0}
   </div>
   <div class="bas">
     <button type="button" id="precedent">Retour</button>
+    <button type="button" id="voix" aria-pressed="true">Voix : oui</button>
     <span class="compte" id="compte"></span>
     <button type="button" id="suivant">Page suivante</button>
   </div>
@@ -154,6 +156,33 @@ h1{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif;margin:0}
     victoire: () => [523, 659, 784, 1047].forEach((f, i) => ton(f, .28, 'triangle', .2, null, i * .1))
   };
 
+  // ---------- Voix d'enfants fabriquées par l'appareil (gratuit, sans fichier) ----------
+  // On prend une voix française de l'appareil et on la rend aiguë et rapide : elle sonne comme un enfant.
+  // Chaque personnage a sa propre hauteur et sa vitesse.
+  const voixPerso = {
+    's-minou': { pitch: 1.9, rate: 1.05 }, 's-fete': { pitch: 1.9, rate: 1.05 },
+    's-buisson': { pitch: 2, rate: 1.25 }, 's-trou': { pitch: 1.8, rate: 1.2 },
+    's-grenouille': { pitch: 1.3, rate: .95 }, defaut: { pitch: 1.6, rate: 1.05 }
+  };
+  let voixOn = true, voixFr = null;
+  const synth = window.speechSynthesis;
+  function choisirVoix() {
+    if (!synth) return;
+    const v = synth.getVoices().filter(x => /^fr/i.test(x.lang));
+    voixFr = v.find(x => /female|femme|amelie|audrey|marie|aurelie|celine/i.test(x.name)) || v[0] || null;
+  }
+  if (synth) { choisirVoix(); synth.onvoiceschanged = choisirVoix; }
+  function parle(texte, id) {
+    if (!voixOn || !synth) return;
+    try {
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(texte.replace(/[«»]/g, ''));
+      const r = voixPerso[id] || voixPerso.defaut;
+      u.lang = 'fr-FR'; if (voixFr) u.voice = voixFr; u.pitch = r.pitch; u.rate = r.rate; u.volume = 1;
+      setTimeout(() => synth.speak(u), 350);
+    } catch (e) {}
+  }
+
   // ---------- Mécanique du livre ----------
   const $ = id => document.getElementById(id);
   let n = 0, trouves = new Set();
@@ -172,6 +201,7 @@ h1{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif;margin:0}
         b.classList.add('vue'); g.classList.add('vu');
         if (s.ouvre) s.ouvre(g);
         (sons[s.son] || (() => {}))();
+        parle(s.bulle, s.id);
         if (!trouves.has(s.id)) {
           trouves.add(s.id);
           const r = document.createElement('p'); r.textContent = s.recit; r.className = 'nouveau'; $('recit').appendChild(r);
@@ -198,5 +228,9 @@ h1{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif;margin:0}
   }
   $('suivant').addEventListener('click', () => aller(n === pages.length - 1 ? 0 : n + 1));
   $('precedent').addEventListener('click', () => { if (n > 0) aller(n - 1); });
+  $('voix').addEventListener('click', e => {
+    voixOn = !voixOn; e.currentTarget.textContent = voixOn ? 'Voix : oui' : 'Voix : non';
+    e.currentTarget.setAttribute('aria-pressed', String(voixOn)); if (!voixOn && synth) synth.cancel();
+  });
   afficher();
 }</script>

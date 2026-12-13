@@ -12,3 +12,11 @@ Décors en SVG simple (pas d'images) ; étoiles éventuelles à 5 branches, jama
 - Langue : français pour la démo ; l'arabe est possible (Zaki), avec diacritiques complets si voix.
 - Illustrations : plus riches avec des images générées (Flow, crédits gratuits) au lieu des formes SVG.
 - Vente : voir l'analyse du marché dans la conversation du 13/12/2026 (applis à abonnement 3,99 à 6,99 $/mois).
+
+## Voix d'enfants (ajoutées le 13/12/2026)
+Ordre de Baounna : pas de vrais enfants, des voix fabriquées. Solution gratuite retenue : la synthèse vocale
+de l'appareil (Web Speech API), rendue aiguë et rapide ; une hauteur par personnage (Minou 1,9 ; oiseau 2 ;
+écureuil 1,8 ; grenouille 1,3 ; narrateur 1,6). Bouton « Voix : oui / non ».
+Limites : la voix dépend de l'appareil (iPhone, Mac, Android sonnent différemment) ; rendu « enfant »
+approximatif. Pour une vraie voix d'enfant de synthèse, il faudrait un service payant (ElevenLabs, en défaut
+de paiement) : pas de dépense tant que la contrainte budgétaire tient.
