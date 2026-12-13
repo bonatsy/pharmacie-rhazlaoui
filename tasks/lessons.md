@@ -191,3 +191,10 @@ triangles superposés. Négatif d'image et de vidéo : « hexagram, six-pointed 
 J'avais proposé le livre-énigme « en arabe », dans Zaki. Baounna : « je le veux pour tout le monde ».
 **Règle :** un produit pour enfants est conçu multilingue par défaut ; une langue ou un marché restreint
 se propose comme option, jamais comme cadre imposé.
+
+## 13/12/2026 — « l'anglais est très mauvais à la prononciation »
+Cause : je prenais la **première** voix anglaise de l'appareil ; sur Mac la liste commence par des voix
+« gadget » déformées (Albert, Bad News, Bubbles, Zarvox…), et j'avais poussé la hauteur à 1,7-2.
+**Règle :** pour toute voix de synthèse du navigateur, écarter les voix gadget, préférer les voix
+naturelles ou « améliorées » de la bonne langue exacte, et garder une hauteur modérée (≤ 1,5) ;
+une voix trop aiguë déforme la prononciation. Tester avec une liste de voix simulée de Mac.

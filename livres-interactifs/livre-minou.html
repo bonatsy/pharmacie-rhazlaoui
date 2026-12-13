@@ -160,16 +160,16 @@ h1{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif;margin:0}
   // On prend une voix française de l'appareil et on la rend aiguë et rapide : elle sonne comme un enfant.
   // Chaque personnage a sa propre hauteur et sa vitesse.
   const voixPerso = {
-    's-minou': { pitch: 1.9, rate: 1.05 }, 's-fete': { pitch: 1.9, rate: 1.05 },
-    's-buisson': { pitch: 2, rate: 1.25 }, 's-trou': { pitch: 1.8, rate: 1.2 },
-    's-grenouille': { pitch: 1.3, rate: .95 }, defaut: { pitch: 1.6, rate: 1.05 }
+    's-minou': { pitch: 1.45, rate: .98 }, 's-fete': { pitch: 1.45, rate: .98 },
+    's-buisson': { pitch: 1.6, rate: 1.08 }, 's-trou': { pitch: 1.5, rate: 1.05 },
+    's-grenouille': { pitch: 1.1, rate: .92 }, defaut: { pitch: 1.3, rate: .96 }
   };
   let voixOn = true, voixFr = null;
   const synth = window.speechSynthesis;
   function choisirVoix() {
     if (!synth) return;
     const v = synth.getVoices().filter(x => /^fr/i.test(x.lang));
-    voixFr = v.find(x => /female|femme|amelie|audrey|marie|aurelie|celine/i.test(x.name)) || v[0] || null;
+    voixFr = v.find(x => /natural|neural|premium|enhanced|améliorée|google|amélie|amelie|audrey|marie|aurelie|celine|thomas/i.test(x.name)) || v[0] || null;
   }
   if (synth) { choisirVoix(); synth.onvoiceschanged = choisirVoix; }
   function parle(texte, id) {
