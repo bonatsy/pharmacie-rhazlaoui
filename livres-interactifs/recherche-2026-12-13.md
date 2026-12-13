@@ -37,3 +37,17 @@ l'humour + voix d'enfants + objets à toucher**. Darija : rien trouvé (non cher
 ## Limites
 Recherche par moteurs, pas exhaustive ; pages non ouvertes une à une ; pas de chiffres de ventes ;
 darija non couverte ; voix d'enfants réels = consentement parental écrit obligatoire.
+
+## 4. TapStory, lu directement le 13/12/2026 (tapstory.ai et tapstory.ai/pricing)
+- Produit : livres d'images personnalisés par IA ; la famille choisit l'idée, les personnages (enfants,
+  animaux, parents) et un style (crayon, aquarelle, feutrine, pâte à modeler) ; l'IA écrit, illustre et
+  narre ; 20 à 30 pages possibles ; 3-8 ans ; s'ouvre dans le navigateur, sans appli ; partage par lien.
+- Voix : « Family voice narration », « Narrated in Mom's voice » : voix enregistrées de la famille.
+- Interactivité : lecture avec narration et minutage des pages ; **pas d'objets à toucher** mentionnés.
+- Langues : non indiqué ; histoires chinoises mises en avant (Voyage vers l'Ouest, contes d'idiomes).
+  Arabe : non mentionné.
+- Vente : **abonnement mensuel** avec crédits ; 38 crédits d'essai offerts ; un livre = 8 crédits + 1 par page
+  (20-30 pages = 28-38 crédits) ; achats à l'unité « pas encore ouverts » ; FAQ : « Creation checkout is not
+  open yet ». Montants des formules : **non visibles** (chargés par script, page affichait « Loading plans… »).
+- Différence avec le projet de Baounna : TapStory = histoire personnalisée lue ; projet Baounna = livre
+  à toucher, drôle, voix d'enfants fabriquées, en arabe.
