@@ -1,0 +1,132 @@
+<title>Boutons qui sonnent</title>
+<meta name="claude:search" content="Planche de seize boutons, chacun avec un son de clic différent fabriqué par le navigateur : clic doux, touche de clavier, bulle, goutte d'eau, pièce de jeu, laser, ressort, bois, verre, bouchon, carillon, appareil photo, machine à écrire, sonnette, victoire, erreur. Boîte à sons pour choisir le clic d'un site ou d'une appli.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : une boîte à sons joyeuse, pour enfants comme pour adultes
+   IDEA une table de mixage colorée : chaque pastille est un son
+   PICTURE la grille de pastilles elle-même ; au toucher, une onde sonore dessinée part de la pastille
+   COLOUR fond prune nuit #1b1130, pastilles de couleurs franches par famille de sons
+   TYPE Baloo 2 + Nunito
+   LAYOUT familles en bandes ; 4 pastilles par ligne en large, 2 sur téléphone */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#1b1130;color:#f6f0ff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-block:34px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1100px;margin:0 auto}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Baloo 2",sans-serif;margin:0 0 4px}
+.intro{margin:0 0 8px;opacity:.85}
+.vol{display:flex;align-items:center;gap:12px;margin:0 0 26px;font-weight:700}
+.vol input{width:min(260px,60vw);accent-color:#ffd60a}
+h2{font:800 22px/1.2 "Baloo 2",sans-serif;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+h2 i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.rang{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){.rang{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.son{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;border-radius:22px;padding:18px 10px 14px;
+  color:#1b1130;background:var(--c);box-shadow:0 7px 0 var(--o);font:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .07s,box-shadow .07s;overflow:visible}
+.son:active,.son.appuye{transform:translateY(7px);box-shadow:0 0 0 var(--o)}
+.son:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.pic{width:46px;height:46px}
+.pic svg{width:100%;height:100%;fill:none;stroke:#1b1130;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.nom{font:800 18px/1.1 "Baloo 2",sans-serif}
+.sous{font-size:13px;font-weight:700;opacity:.7}
+.onde{position:absolute;left:50%;top:40%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:3px solid var(--c);pointer-events:none;animation:onde .7s ease-out forwards}
+@keyframes onde{to{transform:scale(3.2);opacity:0}}
+.note{margin-top:28px;font-size:14px;opacity:.7}
+@media(prefers-reduced-motion:reduce){.onde{animation:none;display:none}}
+</style>
+
+<div class="inner">
+  <h1>Boutons qui sonnent</h1>
+  <p class="intro">Seize clics différents. Touche chaque pastille pour l'entendre et choisir celui qui ira sur ton site ou ton appli.</p>
+  <label class="vol" for="volume">Volume <input id="volume" type="range" min="0" max="1" step=".05" value=".7"></label>
+  <main id="planche"></main>
+  <p class="note">Aucun fichier audio : chaque son est fabriqué en direct par le navigateur. Sur iPhone, coupe le mode silencieux pour entendre.</p>
+</div>
+
+<script>{
+  const P = {
+    doux:'<circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4"/>',
+    clavier:'<rect x="8" y="14" width="32" height="20" rx="4"/><path d="M14 22h2M20 22h2M26 22h2M32 22h2M16 28h16"/>',
+    bulle:'<circle cx="22" cy="26" r="12"/><circle cx="36" cy="12" r="5"/><path d="M16 22a6 6 0 0 1 6-6"/>',
+    goutte:'<path d="M24 8c8 11 12 17 12 22a12 12 0 0 1-24 0c0-5 4-11 12-22z"/>',
+    piece:'<circle cx="24" cy="24" r="14"/><path d="M24 16v16M20 20h6a3 3 0 0 1 0 6h-4a3 3 0 0 0 0 6h6"/>',
+    laser:'<path d="M8 32l12-12 6 6 14-14"/><path d="M34 12h6v6"/>',
+    ressort:'<path d="M12 38h24M14 32c10-4 10 4 20 0M14 24c10-4 10 4 20 0M14 16c10-4 10 4 20 0M12 10h24"/>',
+    bois:'<rect x="8" y="16" width="32" height="16" rx="3"/><path d="M14 20c4 2 8 2 12 0M18 28c4-2 8-2 12 0"/>',
+    verre:'<path d="M16 8h16l-3 18a5 5 0 0 1-10 0z"/><path d="M24 31v9M18 40h12"/>',
+    bouchon:'<path d="M18 40V20h12v20M20 20v-6h8v6"/><path d="M14 10l4 4M34 10l-4 4M24 4v6"/>',
+    carillon:'<path d="M14 32V22a10 10 0 0 1 20 0v10l3 4H11z"/><path d="M21 40a3 3 0 0 0 6 0"/>',
+    photo:'<rect x="8" y="16" width="32" height="22" rx="4"/><circle cx="24" cy="27" r="6"/><path d="M18 16l3-5h6l3 5"/>',
+    machine:'<rect x="10" y="22" width="28" height="16" rx="3"/><path d="M14 22V12h20v10M16 28h2M22 28h2M28 28h2M18 33h12"/>',
+    sonnette:'<circle cx="24" cy="28" r="10"/><path d="M24 18v-6M20 12h8"/>',
+    victoire:'<path d="M16 8h16v8a8 8 0 0 1-16 0z"/><path d="M16 12h-5a5 5 0 0 0 5 7M32 12h5a5 5 0 0 1-5 7M24 24v8M18 38h12"/>',
+    erreur:'<circle cx="24" cy="24" r="14"/><path d="M18 18l12 12M30 18l-12 12"/>'
+  };
+  const familles = [
+    { titre:'Clics de boutons', c:'#7ee0ff', o:'#2a9fc4', sons:[
+      ['doux','Clic doux','léger, discret'], ['clavier','Touche','clavier mécanique'], ['bulle','Bulle','pop rond'], ['goutte','Goutte','eau qui tombe']] },
+    { titre:'Jeux', c:'#ffd60a', o:'#c79a00', sons:[
+      ['piece','Pièce','on gagne un point'], ['laser','Laser','pioupiou'], ['ressort','Ressort','boing'], ['victoire','Victoire','petite fanfare']] },
+    { titre:'Objets', c:'#ff9fb8', o:'#c9506f', sons:[
+      ['bois','Bois','toc de xylophone'], ['verre','Verre','tintement'], ['bouchon','Bouchon','pop de bouteille'], ['photo','Photo','déclencheur']] },
+    { titre:'Signaux', c:'#a9f28b', o:'#5aa93c', sons:[
+      ['carillon','Carillon','notification'], ['sonnette','Sonnette','dring de vélo'], ['machine','Machine à écrire','clac et ding'], ['erreur','Erreur','bzzt']] }
+  ];
+
+  let ctx, bruit;
+  const vol = document.getElementById('volume');
+  function A() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    if (!bruit) { bruit = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = bruit.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    return ctx;
+  }
+  // Un ton : fréquence, durée, forme, volume, glissement, départ
+  function ton(f, t, type = 'sine', v = .3, vers, dep = 0) {
+    const c = A(), n = c.currentTime + dep, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, n); if (vers) o.frequency.exponentialRampToValueAtTime(vers, n + t);
+    g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(v * vol.value, n + .004); g.gain.exponentialRampToValueAtTime(.0001, n + t);
+    o.connect(g).connect(c.destination); o.start(n); o.stop(n + t + .02);
+  }
+  // Un souffle de bruit filtré : durée, fréquence du filtre, volume, départ
+  function souffle(t, f = 2000, v = .4, dep = 0, q = 1) {
+    const c = A(), n = c.currentTime + dep, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = bruit; fl.type = 'bandpass'; fl.frequency.value = f; fl.Q.value = q;
+    g.gain.setValueAtTime(v * vol.value, n); g.gain.exponentialRampToValueAtTime(.0001, n + t);
+    s.connect(fl).connect(g).connect(c.destination); s.start(n); s.stop(n + t + .02);
+  }
+  const jouer = {
+    doux: () => { ton(1800, .03, 'sine', .25); souffle(.02, 4000, .15); },
+    clavier: () => { souffle(.025, 3500, .5, 0, 2); ton(220, .04, 'square', .08); souffle(.03, 1200, .25, .045, 3); },
+    bulle: () => { ton(300, .12, 'sine', .35, 1100); },
+    goutte: () => { ton(1400, .18, 'sine', .3, 400); ton(900, .08, 'sine', .12, 1600, .08); },
+    piece: () => { ton(988, .08, 'square', .14); ton(1319, .35, 'square', .14, null, .08); },
+    laser: () => { ton(1800, .3, 'sawtooth', .12, 120); },
+    ressort: () => { const c = A(), n = c.currentTime, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain();
+      o.frequency.value = 260; lfo.frequency.value = 18; lg.gain.value = 90; lfo.connect(lg).connect(o.frequency);
+      g.gain.setValueAtTime(.3 * vol.value, n); g.gain.exponentialRampToValueAtTime(.0001, n + .5);
+      o.connect(g).connect(c.destination); o.start(n); lfo.start(n); o.stop(n + .52); lfo.stop(n + .52); },
+    victoire: () => { [523, 659, 784].forEach((f, i) => ton(f, .14, 'triangle', .25, null, i * .11)); ton(1047, .5, 'triangle', .28, null, .33); },
+    bois: () => { ton(880, .12, 'sine', .45); ton(1760, .05, 'sine', .15); souffle(.015, 2500, .2); },
+    verre: () => { [2093, 3136, 4186].forEach((f, i) => ton(f, 1.1 - i * .25, 'sine', .14 / (i + 1))); },
+    bouchon: () => { souffle(.05, 900, .6, 0, .7); ton(500, .09, 'sine', .3, 160); },
+    photo: () => { souffle(.04, 3000, .5, 0, 1.5); souffle(.06, 1800, .35, .09, 1.5); },
+    carillon: () => { ton(1319, .45, 'sine', .22); ton(1760, .7, 'sine', .22, null, .14); },
+    sonnette: () => { for (let i = 0; i < 2; i++) { ton(2350, .5, 'sine', .16, null, i * .18); ton(3500, .3, 'sine', .07, null, i * .18); } },
+    machine: () => { for (let i = 0; i < 3; i++) souffle(.03, 2600, .45, i * .12, 2); ton(2637, .6, 'sine', .2, null, .45); },
+    erreur: () => { ton(160, .18, 'square', .14); ton(130, .28, 'square', .14, null, .2); }
+  };
+
+  const planche = document.getElementById('planche');
+  planche.innerHTML = familles.map(f => `<h2 style="--c:${f.c}"><i></i>${f.titre}</h2><div class="rang">` +
+    f.sons.map(([id, nom, sous]) => `<button class="son" type="button" data-son="${id}" style="--c:${f.c};--o:${f.o}">
+      <span class="pic"><svg viewBox="0 0 48 48">${P[id]}</svg></span><span class="nom">${nom}</span><span class="sous">${sous}</span></button>`).join('') + '</div>').join('');
+
+  planche.addEventListener('click', e => {
+    const b = e.target.closest('.son'); if (!b) return;
+    try { jouer[b.dataset.son](); } catch (err) {}
+    const o = document.createElement('span'); o.className = 'onde'; b.appendChild(o); setTimeout(() => o.remove(), 720);
+    b.classList.add('appuye'); setTimeout(() => b.classList.remove('appuye'), 90);
+  });
+}</script>

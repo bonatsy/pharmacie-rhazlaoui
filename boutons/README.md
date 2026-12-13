@@ -70,3 +70,10 @@ image + mot. Huit boutons avec son (Web Audio, sans fichier) :
 gros bouton « Jouer ! » avec étincelles à 5 branches, fusée qui décolle, cadeau qui s'ouvre en confettis,
 monstre gourmand qui croque un biscuit, soleil qui fait un clin d'œil, grenouille qui saute,
 arc-en-ciel qui se dessine en musique, poisson dans un bocal qui souffle des bulles.
+
+## Boutons qui sonnent (créés le 13/12/2026)
+Fichier : `boutons-sons.html`. En ligne : https://claude.ai/artifact/LIEN_SONS
+Seize sons de clic fabriqués par le navigateur (Web Audio, aucun fichier) avec réglage du volume :
+clic doux, touche de clavier, bulle, goutte ; pièce, laser, ressort, victoire ; bois, verre, bouchon, photo ;
+carillon, sonnette, machine à écrire, erreur. Chaque son est une petite fonction dans l'objet `jouer`,
+à copier telle quelle sur un autre site.
