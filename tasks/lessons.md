@@ -180,3 +180,9 @@ que photone.art n'avait probablement jamais eu de site. Baounna l'a retrouvé en
 **Règle :** un domaine qui ne répond pas prouve seulement que le domaine ne pointe nulle part, pas que
 le site n'existe pas. Avant de dire « jamais existé », chercher aussi sur les autres hébergeurs
 (Netlify, GitHub Pages, Vercel) et dire « pas trouvé là où j'ai cherché », jamais « n'existe pas ».
+
+## 13/12/2026 — règle des étoiles modifiée par Baounna
+Ordre : « fais les étoiles sauf سداسية, pour ne pas être haï à cause de ce qui est fait à Gaza ».
+**Règle :** étoiles permises ; l'étoile à six branches (hexagramme), jamais, même sous forme de deux
+triangles superposés. Négatif d'image et de vidéo : « hexagram, six-pointed star, Star of David ».
+Écrite dans CLAUDE.md (section préférences) et .claude/AGENTS-baounna.md (Interdits de création).

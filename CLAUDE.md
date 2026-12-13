@@ -43,8 +43,13 @@ travail non trivial d'une session. Ce qui s'applique **ici** :
   adversariale sans compliment, recommandation, et **arrêt** jusqu'au choix.
 - **Deuxième fois = outil.** À la deuxième demande du même type, construire le
   script ou le gabarit, l'exécuter, donner la commande exacte.
-- **Interdits de création** : aucune forme d'étoile ; « star, starburst » dans le
-  prompt négatif de toute génération d'image ou de vidéo. Tout arabe destiné à une
+- **Interdits de création** (règle modifiée par Baounna le 13/12/2026) : les étoiles
+  sont **permises**, **sauf l'étoile à six branches** (hexagramme, « سداسية ») — jamais,
+  sous aucune forme, y compris deux triangles superposés. Raison donnée : ne pas être
+  associé à ce qui est fait à Gaza. Prompt négatif de toute génération d'image ou de
+  vidéo : « hexagram, six-pointed star, Star of David ». (L'ancienne règle « aucune
+  étoile ; star, starburst » est remplacée. Le garde-fou `.claude/hooks/garde-fou.py`
+  applique encore l'ancienne règle : ne le modifier que sur ordre explicite.) Tout arabe destiné à une
   voix de synthèse porte les diacritiques complets.
 - **Rappel des priorités** : si une idée neuve arrive alors qu'un projet
   prioritaire est près d'aboutir, le signaler en deux lignes, puis exécuter.

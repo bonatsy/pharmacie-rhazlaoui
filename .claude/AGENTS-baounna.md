@@ -81,8 +81,10 @@ quelques actions de la fin : le signaler en deux lignes, puis exécuter la deman
 S'il confirme, ne plus le répéter.
 
 ## Interdits de création
-Aucune forme d'étoile dans une création. « star, starburst » dans le prompt
-négatif de toute génération d'image ou de vidéo.
+~~Aucune forme d'étoile dans une création. « star, starburst » dans le prompt
+négatif de toute génération d'image ou de vidéo.~~
+**Modifié le 13/12/2026 par Baounna** : étoiles permises, **sauf l'étoile à six branches**
+(hexagramme), jamais. Prompt négatif : « hexagram, six-pointed star, Star of David ».
 Tout texte arabe destiné à une voix de synthèse doit porter les diacritiques complets.
 
 ## Projets actifs (au 2026-09-23, selon ce fichier)
