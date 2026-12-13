@@ -22,7 +22,7 @@ approximatif. Pour une vraie voix d'enfant de synthèse, il faudrait un service 
 de paiement) : pas de dépense tant que la contrainte budgétaire tient.
 
 ## Livre-énigme intelligent « Minou et le trésor » (13/12/2026)
-Fichier `livre-enigmes.html`, en ligne : https://claude.ai/artifact/LIEN_ENIGMES
+Fichier `livre-enigmes.html`, en ligne : https://claude.ai/artifact/KWrvqJXJsiHSCbUHzmFTF1
 Décision de Baounna : direction C, pour tout le monde, « très intelligente ».
 - 4 langues : français, anglais, arabe (droite à gauche, entièrement vocalisé, à faire relire), espagnol.
 - 5 types d'énigmes **fabriquées à l'infini** : compter (avec crabes-pièges aux niveaux hauts), trouver l'intrus
