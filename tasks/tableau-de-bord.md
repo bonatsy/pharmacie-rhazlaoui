@@ -127,3 +127,7 @@ ne sont **pas** concernés tant qu'il ne le dit pas.
 | PHOTONE | photone-site-archive.netlify.app | Netlify | marché de la photographie premium | en ligne ; photone.art ne pointe plus dessus |
 | Pharmacie | dépôt pharmacie-rhazlaoui | Netlify (à vérifier) | site pharmacie | retrait demandé |
 Code source d'AVERONE et PHOTONE : non localisé. Prochaine étape : brancher Netlify pour lister tous les sites.
+- **13/12/2026 — Livres interactifs sur le SSD** : `Noel_7_livres/` et `Strategy_7_books/` (14 livres) ont été
+  **créés par GPT/Codex**, d'après Baounna. Ne pas les confondre avec mes 3 livres de Noël (Claude,
+  `livres-interactifs/noel/`). Analyse des 14 demandée ; à faire depuis une session sur le Mac (Remote Control
+  lancé sur `/Volumes/sumsung 4T`), sans modifier aucun original.
