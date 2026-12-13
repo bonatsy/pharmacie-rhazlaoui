@@ -58,7 +58,7 @@ Fichier : `boutons-adultes-enfants.html`. En ligne : https://claude.ai/artifact/
 Fichier : `boutons-transformation.html`. En ligne : https://claude.ai/artifact/Emt48kMRPCyjkm1Ti9GEPb Chacun revient seul après environ 2 secondes.
 1. Disparaît et revient (trait de lumière, réapparaît ailleurs)
 2. Devient gaz (fumée qui monte)
-3. Devient eau (fond, gouttes, flaque, remonte)
+3. Devient eau : vrai liquide (filtre « goo » qui fait fusionner corps, gouttes et flaque), gouttes qui s'étirent, ronds dans la flaque, remontée avec rebond. Étapes : `eau-etapes.png`
 4. Devient sable (s'effrite grain par grain)
 5. Gèle puis se brise (deux touchers ; éclats triangulaires)
 6. Bulle de savon (éclate puis renaît)
