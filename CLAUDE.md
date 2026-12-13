@@ -131,6 +131,14 @@ AVERONE et PHOTONE **pas dans ce dépôt** : à localiser (Mac, iCloud, ou Netli
 ### Livres interactifs pour enfants (13/12/2026)
 `livres-interactifs/` : démo « Minou et la balle rouge », 5 pages où l'on touche les objets pour révéler le texte. En ligne : https://claude.ai/artifact/DCZznp45iHaEGeudZ6bgRw . Livre-énigme intelligent (4 langues, adaptatif, direction C choisie pour tout le monde) : `livres-interactifs/livre-enigmes.html`, en ligne https://claude.ai/artifact/KWrvqJXJsiHSCbUHzmFTF1 . Projet ouvert, non décidé (langue, illustrations, vente) : voir `livres-interactifs/README.md`.
 
+### Sauvegarde : toujours sur le SSD externe (ordre du 13/12/2026)
+« Toujours sur SSD ext » : chaque livrable doit finir sur le SSD externe **« sumsung 4T »** (nom exact dans le
+Finder, avec un u ; 1 To libre au 12/12/2026), en plus de GitHub. Depuis le nuage, le SSD est **inaccessible** :
+il n'apparaît pas dans les dossiers Remote Control (vérifié le 13/12/2026 : aucun dossier utilisable).
+Levier durable : dans l'app Claude du Mac, Réglages > Claude Code > Remote Control, ajouter un dossier du SSD
+(ex. /Volumes/sumsung 4T/Claude) ; non garanti depuis le nuage. Sinon, à chaque fin de travail : donner
+à Baounna la liste des fichiers à copier sur le SSD, ou faire la copie depuis une session sur le Mac.
+
 ### Ce que cet environnement ne permet pas (à dire, jamais à contourner en silence)
 - **iCloud inaccessible depuis le nuage** : registre des connecteurs vérifié le
   24/09/2026 sur les mots-clés icloud, apple, icloud drive, apple notes/reminders —
