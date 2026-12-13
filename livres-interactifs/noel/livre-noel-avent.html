@@ -77,7 +77,7 @@ h1{font:800 clamp(24px,4vw,36px)/1.1 "Baloo 2",sans-serif;margin:0;color:#fff}
       info: d => `Today: ${d}` },
     ar: { nom: 'العربية', voix: 'ar-SA', dir: 'rtl', titre: 'رُزْنَامَةُ الانْتِظَارِ مَعَ مِينُو', parent: 'وَضْعُ الوَالِدَيْنِ: افْتَحْ كُلَّ الأَبْوَابِ', jour: n => `اليَوْمُ ${n}`,
       types: { defi: 'تَحَدٍّ', devinette: 'لُغْزٌ', dessin: 'ارْسُمْ', info: 'هَلْ تَعْلَمُ؟', surprise: 'مُفَاجَأَةٌ!' },
-      attente: k => `صَبْرًا! هَذَا البَابُ يُفْتَحُ بَعْدَ ${k} يَوْمًا.`, accueil: 'افْتَحْ بَابَ اليَوْمِ اللَّامِعَ!', voir: 'أَظْهِرِ الجَوَابَ',
+      attente: k => `صَبْرًا! هَذَا البَابُ يُفْتَحُ ${k === 1 ? 'غَدًا' : k === 2 ? 'بَعْدَ يَوْمَيْنِ' : k <= 10 ? `بَعْدَ ${k} أَيَّامٍ` : `بَعْدَ ${k} يَوْمًا`}.`, accueil: 'افْتَحْ بَابَ اليَوْمِ اللَّامِعَ!', voir: 'أَظْهِرِ الجَوَابَ',
       info: d => `اليَوْمَ: ${d}` },
     es: { nom: 'Español', voix: 'es-ES', dir: 'ltr', titre: 'El calendario de Adviento de Minou', parent: 'Modo padres: abrir todo', jour: n => `Día ${n}`,
       types: { defi: 'Reto', devinette: 'Adivinanza', dessin: 'A dibujar', info: '¿Sabías que…?', surprise: '¡Sorpresa!' },
@@ -102,7 +102,7 @@ h1{font:800 clamp(24px,4vw,36px)/1.1 "Baloo 2",sans-serif;margin:0;color:#fff}
       { fr: 'Le renne !', en: 'The reindeer!', ar: 'الرَّنَّةُ!', es: '¡El reno!' }],
     ['defi', { fr: 'Fais un gros câlin à quelqu’un que tu aimes.', en: 'Give a big hug to someone you love.', ar: 'عَانِقْ شَخْصًا تُحِبُّهُ عِنَاقًا كَبِيرًا.', es: 'Dale un gran abrazo a alguien que quieres.' }],
     ['dessin', { fr: 'Dessine ta maison sous la neige.', en: 'Draw your house in the snow.', ar: 'ارْسُمْ بَيْتَكَ تَحْتَ الثَّلْجِ.', es: 'Dibuja tu casa bajo la nieve.' }],
-    ['info', { fr: 'Les manchots vivent près du pôle Sud, pas au pôle Nord !', en: 'Penguins live near the South Pole, not the North Pole!', ar: 'البَطَارِيقُ تَعِيشُ قُرْبَ القُطْبِ الجَنُوبِيِّ، لَا فِي القُطْبِ الشَّمَالِيِّ!', es: '¡Los pingüinos viven cerca del Polo Sur, no en el Polo Norte!' }],
+    ['info', { fr: 'Les manchots vivent dans la moitié sud de la Terre : jamais au pôle Nord !', en: 'Penguins live in the southern half of the world, never at the North Pole!', ar: 'تَعِيشُ البَطَارِيقُ فِي النِّصْفِ الجَنُوبِيِّ مِنَ الأَرْضِ، وَلَا تَعِيشُ أَبَدًا فِي القُطْبِ الشَّمَالِيِّ!', es: '¡Los pingüinos viven en la mitad sur del mundo, nunca en el Polo Norte!' }],
     ['defi', { fr: 'Marche comme un manchot jusqu’à la cuisine.', en: 'Walk like a penguin all the way to the kitchen.', ar: 'امْشِ مِثْلَ البِطْرِيقِ حَتَّى المَطْبَخِ.', es: 'Camina como un pingüino hasta la cocina.' }],
     ['devinette', { fr: 'Je suis toute ronde et je brille sur le sapin. Qui suis-je ?', en: 'I am round and I shine on the tree. Who am I?', ar: 'أَنَا مُسْتَدِيرَةٌ وَأَلْمَعُ عَلَى الشَّجَرَةِ. مَنْ أَنَا؟', es: 'Soy redonda y brillo en el árbol. ¿Quién soy?' },
       { fr: 'La boule de Noël !', en: 'The Christmas ornament!', ar: 'كُرَةُ الزِّينَةِ!', es: '¡La bola de Navidad!' }],
@@ -151,7 +151,7 @@ h1{font:800 clamp(24px,4vw,36px)/1.1 "Baloo 2",sans-serif;margin:0;color:#fff}
   const auj = new Date();
   // En décembre : jour du mois. Après le 24 décembre : tout est ouvert. Avant décembre : rien (sauf mode parent).
   const jourDec = auj.getMonth() === 11 ? auj.getDate() : (auj.getMonth() < 11 ? 0 : 31);
-  let langue = 'fr', parent = false, ouvertes = new Set(), courant = 0;
+  let langue = (() => { const l = (navigator.language || 'en').slice(0, 2).toLowerCase(); return ['fr', 'en', 'ar', 'es'].includes(l) ? l : 'en'; })(), parent = false, ouvertes = new Set(), courant = 0;
   try { JSON.parse(localStorage.getItem('minou-avent') || '[]').forEach(n => ouvertes.add(n)); } catch (e) {}
   const garder = () => { try { localStorage.setItem('minou-avent', JSON.stringify([...ouvertes])); } catch (e) {} };
 
