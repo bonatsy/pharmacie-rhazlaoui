@@ -32,3 +32,10 @@ C3. Arabe vocalisé obligatoire (règle) et relecture humaine nécessaire → d�
 ## Recommandation
 C, comme module de Zaki : c'est le seul terrain que la recherche montre vide (histoire + énigme + toucher
 + arabe), et il renforce un produit déjà presque prêt au lieu d'en ouvrir un nouveau. En attente du choix de Baounna.
+
+## Décision de Baounna (13/12/2026)
+Direction C retenue, **mais pour tout le monde** : livre-énigme à toucher, drôle, niveaux progressifs, voix
+d'enfants fabriquées, en **plusieurs langues** (français, anglais, arabe, espagnol au départ), pas réservé à
+l'arabe ni enfermé dans Zaki. Zaki pourra l'intégrer plus tard.
+Conséquence marché : la langue n'est plus l'avantage ; l'avantage est la combinaison histoire + énigme +
+toucher + humour + voix, avec l'arabe en plus là où les autres ne sont pas.

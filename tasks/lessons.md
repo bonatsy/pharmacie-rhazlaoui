@@ -186,3 +186,8 @@ Ordre : « fais les étoiles sauf سداسية, pour ne pas être haï à cause 
 **Règle :** étoiles permises ; l'étoile à six branches (hexagramme), jamais, même sous forme de deux
 triangles superposés. Négatif d'image et de vidéo : « hexagram, six-pointed star, Star of David ».
 Écrite dans CLAUDE.md (section préférences) et .claude/AGENTS-baounna.md (Interdits de création).
+
+## 13/12/2026 — ne pas restreindre un produit à une langue sans qu'il le demande
+J'avais proposé le livre-énigme « en arabe », dans Zaki. Baounna : « je le veux pour tout le monde ».
+**Règle :** un produit pour enfants est conçu multilingue par défaut ; une langue ou un marché restreint
+se propose comme option, jamais comme cadre imposé.
