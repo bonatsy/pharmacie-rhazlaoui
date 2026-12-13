@@ -128,6 +128,9 @@ AVERONE et PHOTONE **pas dans ce dépôt** : à localiser (Mac, iCloud, ou Netli
 ### Bibliothèque de boutons réutilisables (13/12/2026)
 `boutons/` : l'**orbe animé** en 8 couleurs (dont les palettes P1 et P2), cliquable, avec fabrication pas à pas et vidéo. Mode d'emploi et codes couleur : `boutons/README.md`. Page en ligne : https://claude.ai/artifact/KjyigoKp14GnosXqBmZf1a . Neuf effets de clic (verre, onde, aimant, relief 3D, bulles, chargement, bordure, gelée, interrupteur) : `boutons/boutons-au-clic.html`, en ligne https://claude.ai/artifact/Wxpfn4jjUmH4qE9MtW7LDQ . Six boutons adultes et six boutons enfants : `boutons/boutons-adultes-enfants.html`, en ligne https://claude.ai/artifact/Au4ieybyjJCx6UHr5Zgt6k . Boutons qui se transforment (téléportation, gaz, eau, sable, glace, savon) : `boutons/boutons-transformation.html`, en ligne https://claude.ai/artifact/Emt48kMRPCyjkm1Ti9GEPb . Huit boutons magiques enfants (fusée, cadeau, monstre, soleil, grenouille, arc-en-ciel, poisson) : `boutons/boutons-enfants-magiques.html`, en ligne https://claude.ai/artifact/7t4ZHsBwBYb6bnwFrMgqD3 . Seize sons de clic : `boutons/boutons-sons.html`, en ligne https://claude.ai/artifact/8Ue4wUQHgagfNqydBaw4SP . Palettes reçues : `tasks/palettes.md`. Avant de créer un bouton neuf, regarder d'abord ici.
 
+### Livres interactifs pour enfants (13/12/2026)
+`livres-interactifs/` : démo « Minou et la balle rouge », 5 pages où l'on touche les objets pour révéler le texte. En ligne : https://claude.ai/artifact/DCZznp45iHaEGeudZ6bgRw . Projet ouvert, non décidé (langue, illustrations, vente) : voir `livres-interactifs/README.md`.
+
 ### Ce que cet environnement ne permet pas (à dire, jamais à contourner en silence)
 - **iCloud inaccessible depuis le nuage** : registre des connecteurs vérifié le
   24/09/2026 sur les mots-clés icloud, apple, icloud drive, apple notes/reminders —

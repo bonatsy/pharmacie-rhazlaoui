@@ -4,7 +4,7 @@ Idée de Baounna : des livres où l'enfant touche les objets du dessin ; ils s'o
 à l'endroit qui s'ouvre ; l'histoire avance de page en page par les clics.
 
 ## Démonstration : « Minou et la balle rouge »
-Fichier `livre-minou.html`. 5 pages, 10 surprises à toucher, sons fabriqués par le navigateur,
+Fichier `livre-minou.html`, en ligne https://claude.ai/artifact/DCZznp45iHaEGeudZ6bgRw . 5 pages, 10 surprises à toucher, sons fabriqués par le navigateur,
 page qui se tourne quand tout est découvert, bouton « Relire » à la fin. Testé à 390 et 1280 px, 0 erreur.
 Décors en SVG simple (pas d'images) ; étoiles éventuelles à 5 branches, jamais 6.
 
