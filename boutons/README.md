@@ -55,7 +55,7 @@ Fichier : `boutons-adultes-enfants.html`. En ligne : https://claude.ai/artifact/
   chat qui miaule (bon point de départ pour une mascotte comme le fennec de Zaki).
 
 ## Boutons qui se transforment (créés le 13/12/2026)
-Fichier : `boutons-transformation.html`. Chacun revient seul après environ 2 secondes.
+Fichier : `boutons-transformation.html`. En ligne : https://claude.ai/artifact/Emt48kMRPCyjkm1Ti9GEPb Chacun revient seul après environ 2 secondes.
 1. Disparaît et revient (trait de lumière, réapparaît ailleurs)
 2. Devient gaz (fumée qui monte)
 3. Devient eau (fond, gouttes, flaque, remonte)
