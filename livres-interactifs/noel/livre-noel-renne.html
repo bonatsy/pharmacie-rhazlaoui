@@ -1,0 +1,260 @@
+<title>Le petit renne perdu</title>
+<meta name="claude:search" content="Conte de Noël interactif pour enfants en quatre langues (français, anglais, arabe, espagnol) : Minou cherche Noisette, le petit renne perdu, à travers l'atelier, la forêt enneigée, le lac gelé et la colline aux aurores. On touche les objets du dessin pour révéler l'histoire, avec voix et sons ; la page se tourne quand tout est trouvé.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : un conte de Noël du soir
+   IDEA un album de Noël qu'on touche : chaque page est un décor enneigé avec des secrets
+   PICTURE la scène de la page, grande, les objets à toucher brillent doucement
+   COLOUR nuit bleue #12385f, neige blanche, rouge #e63946 et vert sapin #2f8a3a, or des lumières
+   TYPE Baloo 2 + Nunito ; Noto Naskh Arabic pour l'arabe
+   LAYOUT livre centré : langues, scène 4:3, récit, boutons ; même ordre sur téléphone */
+:root{color-scheme:light;--prune:#2d1b4e;--papier:#fffaf0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#12385f;color:var(--prune);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-block:20px 36px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+[dir=rtl] .livre{font-family:"Noto Naskh Arabic",Nunito,sans-serif}
+.livre{max-width:880px;margin:0 auto;background:var(--papier);border:4px solid var(--prune);border-radius:28px;box-shadow:0 10px 0 #0b2440;padding:16px;perspective:1600px}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 4px 10px}
+h1{font:800 clamp(22px,3.8vw,32px)/1.1 "Baloo 2",sans-serif;margin:0;color:#c1121f}
+[dir=rtl] h1{font-family:"Noto Naskh Arabic",sans-serif}
+.langues{display:flex;gap:6px;flex-wrap:wrap}
+.langues button{font:800 14px/1 "Baloo 2",sans-serif;border:2px solid var(--prune);border-radius:999px;padding:7px 11px;background:#fff;cursor:pointer;color:var(--prune)}
+.langues button[aria-pressed=true]{background:var(--prune);color:#fff}
+.num{font:800 15px/1 "Baloo 2",sans-serif;opacity:.7;text-align:center;margin:0 0 8px}
+.page{position:relative;transform-origin:left center;transition:transform .55s ease-in,opacity .55s}
+.page.tourne{transform:rotateY(-80deg);opacity:0}
+.scene{position:relative;width:100%;aspect-ratio:4/3;border:3px solid var(--prune);border-radius:20px;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.touche{cursor:pointer;outline:none;transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.touche:not(.vu){animation:respire 1.6s ease-in-out infinite}
+@keyframes respire{50%{filter:drop-shadow(0 0 7px #fff7a8) drop-shadow(0 0 3px #ffd60a)}}
+.flocon{animation:tombe linear infinite}
+@keyframes tombe{from{transform:translateY(-20px)}to{transform:translateY(320px)}}
+.aurore{animation:danse 4s ease-in-out infinite alternate}
+@keyframes danse{to{transform:translateX(30px) skewX(8deg);opacity:.9}}
+.bulle{position:absolute;max-width:48%;background:#fff;border:3px solid var(--prune);border-radius:18px;padding:8px 12px;font:700 clamp(13px,2.1vw,17px)/1.3 Nunito,sans-serif;box-shadow:0 4px 0 var(--prune);transform:scale(.3);opacity:0;transition:all .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:2}
+[dir=rtl] .bulle{font-family:"Noto Naskh Arabic",sans-serif}
+.bulle.vue{transform:scale(1);opacity:1}
+.recit{min-height:90px;margin:14px 6px 8px;font-size:clamp(17px,2.4vw,20px)}
+.recit p{margin:0 0 6px}
+.recit .nouveau{animation:apparait .5s ease-out}
+@keyframes apparait{from{opacity:0;transform:translateY(8px)}}
+.bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 4px}
+.bas button{font:800 17px/1 "Baloo 2",sans-serif;border:3px solid var(--prune);border-radius:16px;padding:12px 16px;cursor:pointer;background:#fff;color:var(--prune);box-shadow:0 5px 0 var(--prune);transition:transform .08s,box-shadow .08s}
+[dir=rtl] .bas button{font-family:"Noto Naskh Arabic",sans-serif}
+.bas button:active{transform:translateY(5px);box-shadow:0 0 0 var(--prune)}
+.bas button:disabled{opacity:.35;cursor:default}
+#suivant.pret{background:#2f8a3a;color:#fff;animation:appelle 1s ease-in-out infinite}
+@keyframes appelle{50%{transform:scale(1.06)}}
+.compte{font:800 15px/1.3 "Baloo 2",sans-serif;text-align:center}
+.compte i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--prune);margin:0 2px;vertical-align:-2px}
+.compte i.ok{background:#ffd60a}
+.note{max-width:880px;margin:14px auto 0;font-size:14px;color:#d8e8ff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="livre">
+  <div class="tete"><h1 id="titre"></h1><div class="langues" id="langues"></div></div>
+  <p class="num" id="num"></p>
+  <div class="page" id="page"><div class="scene" id="scene"></div><div class="recit" id="recit"></div></div>
+  <div class="bas">
+    <button type="button" id="precedent"></button>
+    <span class="compte" id="compte"></span>
+    <button type="button" id="suivant"></button>
+  </div>
+</div>
+<p class="note">Démonstration. L'arabe est entièrement vocalisé et doit être relu par une personne avant publication. Les voix sont celles de l'appareil.</p>
+
+<script>{
+  const P = '#2d1b4e';
+  // ---------- Langues ----------
+  const L = {
+    fr: { nom: 'Français', voix: 'fr-FR', dir: 'ltr', titre: 'Le petit renne perdu', page: (a, b) => `Page ${a} sur ${b}`, prec: 'Retour', suiv: 'Page suivante', relire: 'Relire', surp: (a, b) => `${a} surprise${a > 1 ? 's' : ''} sur ${b}` },
+    en: { nom: 'English', voix: 'en-US', dir: 'ltr', titre: 'The Little Lost Reindeer', page: (a, b) => `Page ${a} of ${b}`, prec: 'Back', suiv: 'Next page', relire: 'Read again', surp: (a, b) => `${a} of ${b} surprises` },
+    ar: { nom: 'العربية', voix: 'ar-SA', dir: 'rtl', titre: 'الرَّنَّةُ الصَّغِيرَةُ التَّائِهَةُ', page: (a, b) => `الصَّفْحَةُ ${a} مِنْ ${b}`, prec: 'رُجُوعٌ', suiv: 'الصَّفْحَةُ التَّالِيَةُ', relire: 'اقْرَأْ مِنْ جَدِيدٍ', surp: (a, b) => `${a} مِنْ ${b}` },
+    es: { nom: 'Español', voix: 'es-ES', dir: 'ltr', titre: 'El renito perdido', page: (a, b) => `Página ${a} de ${b}`, prec: 'Atrás', suiv: 'Página siguiente', relire: 'Leer otra vez', surp: (a, b) => `${a} de ${b} sorpresas` }
+  };
+
+  // ---------- Dessins ----------
+  const minou = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-38 -10 L-30 -50 L-8 -30 Z M38 -10 L30 -50 L8 -30 Z" fill="#f4a259" stroke="${P}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse rx="46" ry="38" fill="#f4a259" stroke="${P}" stroke-width="4"/>
+    <ellipse cx="-16" cy="-4" rx="5" ry="7" fill="${P}"/><ellipse cx="16" cy="-4" rx="5" ry="7" fill="${P}"/>
+    <ellipse cy="9" rx="6" ry="4" fill="#ec6fa7"/><path d="M-9 17 Q0 24 9 17" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-34 -28 Q0 -44 34 -28 L20 -66 Q8 -84 -8 -70 Z" fill="#e63946" stroke="${P}" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="-37" y="-34" width="74" height="13" rx="6" fill="#fff" stroke="${P}" stroke-width="3"/><circle cx="-10" cy="-74" r="8" fill="#fff" stroke="${P}" stroke-width="3"/></g>`;
+  const renne = (x, y, s = 1, nezAllume = false) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-20 -34 l-10 -22 m4 8 l-12 -4 M20 -34 l10 -22 m-4 8 l12 -4" stroke="#8d5a2b" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <ellipse rx="32" ry="30" fill="#b07a45" stroke="${P}" stroke-width="4"/><ellipse cy="14" rx="18" ry="13" fill="#e8c39e" stroke="${P}" stroke-width="3"/>
+    <circle cx="-11" cy="-6" r="4.5" fill="${P}"/><circle cx="11" cy="-6" r="4.5" fill="${P}"/>
+    <circle cy="10" r="8" fill="${nezAllume ? '#ff2d2d' : '#c0392b'}" stroke="${P}" stroke-width="3" ${nezAllume ? 'style="filter:drop-shadow(0 0 8px #ff4d4d)"' : ''}/></g>`;
+  const sapin = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -70 L30 -20 H14 L40 20 H-40 L-14 -20 H-30 Z" fill="#2f8a3a" stroke="${P}" stroke-width="4" stroke-linejoin="round"/><rect x="-8" y="20" width="16" height="16" fill="#8d5a2b" stroke="${P}" stroke-width="3"/></g>`;
+  const neige = n => Array.from({ length: n }, (_, i) => `<circle class="flocon" cx="${(i * 47) % 400}" cy="${-10}" r="${2 + (i % 3)}" fill="#fff" style="animation-duration:${6 + (i % 5)}s;animation-delay:-${(i * 0.7) % 6}s"/>`).join('');
+
+  // ---------- L'histoire (5 pages) ----------
+  const pages = [
+    { intro: { fr: 'C’est la veille de Noël. Dans l’atelier du Père Noël, tout est prêt… mais Noisette, le plus petit renne, a disparu ! Minou part à sa recherche.',
+               en: 'It is Christmas Eve. In Santa’s workshop everything is ready… but Hazel, the smallest reindeer, is missing! Minou sets off to find her.',
+               ar: 'إِنَّهَا لَيْلَةُ العِيدِ. فِي وَرْشَةِ بَابَا نُويِل كُلُّ شَيْءٍ جَاهِزٌ… لَكِنَّ بُنْدُقَةَ، أَصْغَرَ الرَّنَّاتِ، قَدِ اخْتَفَتْ! يَنْطَلِقُ مِينُو لِلْبَحْثِ عَنْهَا.',
+               es: 'Es Nochebuena. En el taller de Papá Noel todo está listo… ¡pero Avellana, la renita más pequeña, ha desaparecido! Minou sale a buscarla.' },
+      decor: `<rect width="400" height="300" fill="#ffe9c9"/><rect y="230" width="400" height="70" fill="#c98a4b" stroke="${P}" stroke-width="4"/>
+        <rect x="250" y="40" width="90" height="70" rx="8" fill="#12385f" stroke="${P}" stroke-width="4"/><path d="M295 40v70M250 75h90" stroke="${P}" stroke-width="4"/>${neige(0)}
+        <circle cx="270" cy="58" r="2" fill="#fff"/><circle cx="320" cy="90" r="2" fill="#fff"/>
+        <g id="s-sac" class="touche" tabindex="0"><path d="M40 232 q-10 -70 40 -90 q50 20 40 90 z" fill="#c1121f" stroke="${P}" stroke-width="4"/><path d="M62 146 q18 -10 36 0" stroke="#ffd60a" stroke-width="5" fill="none"/>
+          <g id="cadeaux" style="opacity:0;transition:all .6s cubic-bezier(.3,1.6,.5,1);transform:translateY(30px)"><rect x="52" y="104" width="22" height="20" rx="3" fill="#22c55e" stroke="${P}" stroke-width="3"/><rect x="80" y="96" width="26" height="26" rx="3" fill="#ffd60a" stroke="${P}" stroke-width="3"/></g></g>
+        <g id="s-lanterne" class="touche" tabindex="0"><path d="M200 30 v20" stroke="${P}" stroke-width="3"/><rect x="186" y="50" width="28" height="36" rx="6" fill="#ffd60a" stroke="${P}" stroke-width="4"/><circle id="flamme" cx="200" cy="68" r="0" fill="#fff3a6" style="transition:r .4s"/></g>
+        ${minou(220, 200)}
+        <g id="s-traces" class="touche" tabindex="0">${[0, 1, 2, 3].map(i => `<g transform="translate(${300 + i * 22} ${250 + (i % 2) * 10})"><ellipse cx="-4" rx="4" ry="7" fill="#7a4a1f"/><ellipse cx="4" rx="4" ry="7" fill="#7a4a1f"/></g>`).join('')}</g>`,
+      surprises: [
+        { id: 's-sac', son: 'clochette', ouvre: g => { const c = g.querySelector('#cadeaux'); c.style.opacity = 1; c.style.transform = 'translateY(0)'; },
+          bulle: { fr: 'Le sac est plein de cadeaux !', en: 'The sack is full of presents!', ar: 'الكِيسُ مَلِيءٌ بِالهَدَايَا!', es: '¡El saco está lleno de regalos!' },
+          recit: { fr: 'Le grand sac rouge déborde de cadeaux pour tous les enfants.', en: 'The big red sack is overflowing with presents for every child.', ar: 'الكِيسُ الأَحْمَرُ الكَبِيرُ مَلِيءٌ بِالهَدَايَا لِكُلِّ الأَطْفَالِ.', es: 'El gran saco rojo está lleno de regalos para todos los niños.' }, x: 2, y: 22 },
+        { id: 's-lanterne', son: 'ding', ouvre: g => g.querySelector('#flamme').setAttribute('r', 10),
+          bulle: { fr: 'La lanterne s’allume pour éclairer le chemin.', en: 'The lantern lights up the way.', ar: 'يُضِيءُ الفَانُوسُ الطَّرِيقَ.', es: 'El farol se enciende para alumbrar el camino.' },
+          recit: { fr: 'Minou allume la lanterne. La nuit tombe déjà.', en: 'Minou lights the lantern. Night is already falling.', ar: 'يُشْعِلُ مِينُو الفَانُوسَ. اللَّيْلُ بَدَأَ يَحِلُّ.', es: 'Minou enciende el farol. Ya cae la noche.' }, x: 36, y: 4 },
+        { id: 's-traces', son: 'pas', ouvre: g => g.style.transform = 'scale(1.15)',
+          bulle: { fr: 'Des traces de sabots ! Elles vont vers la forêt.', en: 'Hoof prints! They lead to the forest.', ar: 'آثَارُ حَوَافِرَ! إِنَّهَا تَتَّجِهُ نَحْوَ الغَابَةِ.', es: '¡Huellas de pezuñas! Van hacia el bosque.' },
+          recit: { fr: 'Sur le sol, de petites traces de sabots mènent dehors, vers la forêt enneigée.', en: 'On the floor, little hoof prints lead outside, toward the snowy forest.', ar: 'عَلَى الأَرْضِ آثَارُ حَوَافِرَ صَغِيرَةٍ تَقُودُ إِلَى الخَارِجِ، نَحْوَ الغَابَةِ المُثْلِجَةِ.', es: 'En el suelo, unas huellas pequeñas llevan afuera, hacia el bosque nevado.' }, x: 50, y: 50 } ] },
+
+    { intro: { fr: 'Dans la forêt, la neige tombe doucement. Il fait froid, mais Minou est courageux.',
+               en: 'In the forest, snow is falling softly. It is cold, but Minou is brave.',
+               ar: 'فِي الغَابَةِ يَتَسَاقَطُ الثَّلْجُ بِهُدُوءٍ. الجَوُّ بَارِدٌ، لَكِنَّ مِينُو شُجَاعٌ.',
+               es: 'En el bosque, la nieve cae despacito. Hace frío, pero Minou es valiente.' },
+      decor: `<rect width="400" height="300" fill="#16406b"/>${neige(22)}<rect y="220" width="400" height="80" fill="#f4f8ff" stroke="${P}" stroke-width="4"/>
+        ${sapin(50, 200, 1.2)}${sapin(350, 205, 1.1)}
+        <g id="s-bonhomme" class="touche" tabindex="0"><circle cx="230" cy="200" r="30" fill="#fff" stroke="${P}" stroke-width="4"/><circle cx="230" cy="148" r="22" fill="#fff" stroke="${P}" stroke-width="4"/>
+          <circle cx="223" cy="144" r="3" fill="${P}"/><circle cx="237" cy="144" r="3" fill="${P}"/><path d="M230 150 l14 4 l-14 3 z" fill="#ff9f1c" stroke="${P}" stroke-width="2"/>
+          <g id="chapeau" style="transition:transform .6s cubic-bezier(.3,1.6,.5,1)"><rect x="214" y="112" width="32" height="16" fill="${P}"/><rect x="206" y="126" width="48" height="6" fill="${P}"/></g></g>
+        <g id="s-hibou" class="touche" tabindex="0">${sapin(130, 215, 1.5)}<g id="hibou" style="opacity:0;transition:opacity .4s"><ellipse cx="130" cy="140" rx="14" ry="17" fill="#a0785a" stroke="${P}" stroke-width="3"/><circle cx="124" cy="136" r="5" fill="#fff" stroke="${P}" stroke-width="2"/><circle cx="136" cy="136" r="5" fill="#fff" stroke="${P}" stroke-width="2"/><circle cx="124" cy="136" r="2" fill="${P}"/><circle cx="136" cy="136" r="2" fill="${P}"/></g></g>
+        ${minou(310, 230, .7)}`,
+      surprises: [
+        { id: 's-hibou', son: 'hibou', ouvre: g => g.querySelector('#hibou').style.opacity = 1,
+          bulle: { fr: 'Hou hou ! J’ai vu un petit renne passer très vite.', en: 'Hoo hoo! I saw a little reindeer run by.', ar: 'هُو هُو! رَأَيْتُ رَنَّةً صَغِيرَةً تَرْكُضُ بِسُرْعَةٍ.', es: '¡Uh uh! Vi pasar un renito muy rápido.' },
+          recit: { fr: 'Un hibou sort du sapin. Il a vu passer Noisette.', en: 'An owl peeks out of the fir tree. It saw Hazel go by.', ar: 'يَخْرُجُ بُومٌ مِنْ شَجَرَةِ الصَّنَوْبَرِ. لَقَدْ رَأَى بُنْدُقَةَ.', es: 'Un búho se asoma del abeto. Vio pasar a Avellana.' }, x: 2, y: 8 },
+        { id: 's-bonhomme', son: 'boing', ouvre: g => g.querySelector('#chapeau').style.transform = 'translate(20px,-30px) rotate(25deg)',
+          bulle: { fr: 'Elle est partie vers le lac gelé !', en: 'She went toward the frozen lake!', ar: 'ذَهَبَتْ نَحْوَ البُحَيْرَةِ المُتَجَمِّدَةِ!', es: '¡Se fue hacia el lago helado!' },
+          recit: { fr: 'Le bonhomme de neige soulève son chapeau : « Elle est partie vers le lac ! »', en: 'The snowman lifts his hat: “She went toward the lake!”', ar: 'يَرْفَعُ رَجُلُ الثَّلْجِ قُبَّعَتَهُ: «ذَهَبَتْ نَحْوَ البُحَيْرَةِ!»', es: 'El muñeco de nieve levanta su sombrero: «¡Se fue hacia el lago!»' }, x: 50, y: 6 } ] },
+
+    { intro: { fr: 'Voici le lac gelé. La glace brille comme un miroir sous la lune.',
+               en: 'Here is the frozen lake. The ice shines like a mirror under the moon.',
+               ar: 'هَذِهِ هِيَ البُحَيْرَةُ المُتَجَمِّدَةُ. الجَلِيدُ يَلْمَعُ كَالمِرْآةِ تَحْتَ القَمَرِ.',
+               es: 'Aquí está el lago helado. El hielo brilla como un espejo bajo la luna.' },
+      decor: `<rect width="400" height="300" fill="#1b4a7a"/>${neige(14)}<circle cx="330" cy="55" r="26" fill="#fff6c9" stroke="${P}" stroke-width="3"/>
+        <rect y="200" width="400" height="100" fill="#f4f8ff" stroke="${P}" stroke-width="4"/>
+        <g id="s-glace" class="touche" tabindex="0"><ellipse cx="200" cy="220" rx="150" ry="40" fill="#bfe6ff" stroke="${P}" stroke-width="4"/><path d="M120 215 l30 -6 M230 228 l40 -8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          <g id="poisson" style="opacity:0;transition:opacity .5s"><ellipse cx="200" cy="222" rx="18" ry="10" fill="#ff9f43" stroke="${P}" stroke-width="3"/><path d="M216 222 l12 -8 v16 z" fill="#ff9f43" stroke="${P}" stroke-width="3"/></g></g>
+        <g id="s-lapin" class="touche" tabindex="0"><ellipse cx="70" cy="190" rx="20" ry="18" fill="#fff" stroke="${P}" stroke-width="3"/><ellipse cx="62" cy="160" rx="6" ry="16" fill="#fff" stroke="${P}" stroke-width="3"/><ellipse cx="78" cy="160" rx="6" ry="16" fill="#fff" stroke="${P}" stroke-width="3"/><circle cx="64" cy="186" r="2.5" fill="${P}"/><circle cx="76" cy="186" r="2.5" fill="${P}"/><circle cx="70" cy="192" r="3" fill="#ff9fb8"/></g>
+        ${minou(330, 230, .65)}`,
+      surprises: [
+        { id: 's-glace', son: 'glace', ouvre: g => g.querySelector('#poisson').style.opacity = 1,
+          bulle: { fr: 'Sous la glace, un poisson fait des bulles. Blop !', en: 'Under the ice, a fish blows bubbles. Blop!', ar: 'تَحْتَ الجَلِيدِ سَمَكَةٌ تَنْفُخُ فُقَاعَاتٍ. بْلُوب!', es: 'Bajo el hielo, un pez hace burbujas. ¡Blop!' },
+          recit: { fr: 'Minou glisse sur la glace… et voit un poisson qui lui fait coucou.', en: 'Minou slides on the ice… and sees a fish waving hello.', ar: 'يَتَزَحْلَقُ مِينُو عَلَى الجَلِيدِ… وَيَرَى سَمَكَةً تُلَوِّحُ لَهُ.', es: 'Minou resbala en el hielo… y ve un pez que lo saluda.' }, x: 30, y: 30 },
+        { id: 's-lapin', son: 'saut', ouvre: g => g.style.transform = 'translateY(-26px)',
+          bulle: { fr: 'Noisette regarde les lumières sur la colline !', en: 'Hazel is watching the lights on the hill!', ar: 'بُنْدُقَةُ تَنْظُرُ إِلَى الأَضْوَاءِ فَوْقَ التَّلَّةِ!', es: '¡Avellana mira las luces en la colina!' },
+          recit: { fr: 'Un lapin blanc saute de joie : il sait où est Noisette, sur la colline aux lumières.', en: 'A white rabbit hops with joy: he knows Hazel is on the hill of lights.', ar: 'يَقْفِزُ أَرْنَبٌ أَبْيَضُ فَرَحًا: إِنَّهُ يَعْرِفُ أَنَّ بُنْدُقَةَ فَوْقَ تَلَّةِ الأَضْوَاءِ.', es: 'Un conejo blanco salta de alegría: sabe que Avellana está en la colina de las luces.' }, x: 2, y: 6 } ] },
+
+    { intro: { fr: 'Sur la colline, le ciel danse de couleurs vertes et violettes. Quelque chose bouge derrière le buisson…',
+               en: 'On the hill, the sky dances with green and purple lights. Something is moving behind the bush…',
+               ar: 'فَوْقَ التَّلَّةِ تَرْقُصُ السَّمَاءُ بِأَلْوَانٍ خَضْرَاءَ وَبَنَفْسَجِيَّةٍ. شَيْءٌ يَتَحَرَّكُ خَلْفَ الشُّجَيْرَةِ…',
+               es: 'En la colina, el cielo baila con luces verdes y moradas. Algo se mueve detrás del arbusto…' },
+      decor: `<rect width="400" height="300" fill="#0b1f3a"/><g id="s-ciel" class="touche" tabindex="0"><rect width="400" height="160" fill="transparent"/>
+          <path class="aurore" d="M0 80 Q100 20 200 70 T400 50 L400 110 Q300 70 200 110 T0 120 Z" fill="#2ee59d" opacity=".55"/>
+          <path class="aurore" d="M0 50 Q120 0 220 40 T400 20 L400 60 Q300 40 200 70 T0 80 Z" fill="#a855f7" opacity=".4" style="animation-delay:-2s"/></g>
+        ${neige(10)}<path d="M0 230 Q200 150 400 230 V300 H0 Z" fill="#f4f8ff" stroke="${P}" stroke-width="4"/>
+        <g id="s-buisson" class="touche" tabindex="0"><g id="renne" style="transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform:translateY(40px)">${renne(250, 180, .9, true)}</g>
+          <circle cx="225" cy="220" r="30" fill="#2f8a3a" stroke="${P}" stroke-width="4"/><circle cx="265" cy="214" r="34" fill="#3fa34d" stroke="${P}" stroke-width="4"/><circle cx="300" cy="224" r="24" fill="#2f8a3a" stroke="${P}" stroke-width="4"/></g>
+        ${minou(100, 230, .75)}`,
+      surprises: [
+        { id: 's-ciel', son: 'magie', ouvre: () => {},
+          bulle: { fr: 'Les aurores dansent dans le ciel !', en: 'The northern lights are dancing!', ar: 'الشَّفَقُ القُطْبِيُّ يَرْقُصُ فِي السَّمَاءِ!', es: '¡Las auroras bailan en el cielo!' },
+          recit: { fr: 'Minou lève les yeux : le ciel ondule comme un grand ruban magique.', en: 'Minou looks up: the sky waves like a giant magic ribbon.', ar: 'يَرْفَعُ مِينُو عَيْنَيْهِ: السَّمَاءُ تَتَمَوَّجُ كَشَرِيطٍ سِحْرِيٍّ كَبِيرٍ.', es: 'Minou mira arriba: el cielo ondea como una gran cinta mágica.' }, x: 4, y: 4 },
+        { id: 's-buisson', son: 'victoire', ouvre: g => g.querySelector('#renne').style.transform = 'translateY(-30px)',
+          bulle: { fr: 'Coucou Minou ! Je regardais les lumières. On rentre ?', en: 'Hi Minou! I was watching the lights. Shall we go home?', ar: 'مَرْحَبًا يَا مِينُو! كُنْتُ أَنْظُرُ إِلَى الأَضْوَاءِ. هَلْ نَعُودُ؟', es: '¡Hola Minou! Miraba las luces. ¿Volvemos?' },
+          recit: { fr: 'C’est Noisette ! Son petit nez rouge brille. Elle avait juste voulu voir les aurores.', en: 'It’s Hazel! Her little red nose is glowing. She only wanted to see the northern lights.', ar: 'إِنَّهَا بُنْدُقَةُ! أَنْفُهَا الأَحْمَرُ الصَّغِيرُ يَلْمَعُ. كَانَتْ تُرِيدُ فَقَطْ أَنْ تَرَى الشَّفَقَ.', es: '¡Es Avellana! Su naricita roja brilla. Solo quería ver las auroras.' }, x: 46, y: 24 } ] },
+
+    { intro: { fr: 'Minou et Noisette rentrent à l’atelier juste à temps. Le traîneau peut s’envoler !',
+               en: 'Minou and Hazel get back to the workshop just in time. The sleigh can take off!',
+               ar: 'يَعُودُ مِينُو وَبُنْدُقَةُ إِلَى الوَرْشَةِ فِي الوَقْتِ المُنَاسِبِ. يُمْكِنُ لِلزَّلَّاجَةِ أَنْ تَطِيرَ!',
+               es: 'Minou y Avellana vuelven al taller justo a tiempo. ¡El trineo puede despegar!' },
+      decor: `<rect width="400" height="300" fill="#0b1f3a"/>${neige(18)}<circle cx="80" cy="70" r="34" fill="#fff6c9" stroke="${P}" stroke-width="3"/>
+        <path d="M0 250 Q200 200 400 250 V300 H0 Z" fill="#f4f8ff" stroke="${P}" stroke-width="4"/>
+        <g id="s-traineau" class="touche" tabindex="0"><g id="vol" style="transition:transform 1.6s ease-in-out">${renne(200, 150, .55, true)}
+          <path d="M215 160 L260 170" stroke="#8d5a2b" stroke-width="3"/>
+          <g transform="translate(290 165)"><path d="M-34 -10 h56 q14 0 14 14 v10 h-70 z" fill="#e63946" stroke="${P}" stroke-width="4"/><path d="M-40 22 h82 q8 0 8 -8" fill="none" stroke="${P}" stroke-width="4" stroke-linecap="round"/>${minou(-6, -26, .35)}</g></g></g>`,
+      surprises: [
+        { id: 's-traineau', son: 'clochette', ouvre: g => g.querySelector('#vol').style.transform = 'translate(-60px,-70px) rotate(-8deg)',
+          bulle: { fr: 'Joyeux Noël à tous !', en: 'Merry Christmas, everyone!', ar: 'عِيدٌ سَعِيدٌ لِلْجَمِيعِ!', es: '¡Feliz Navidad a todos!' },
+          recit: { fr: 'Le traîneau s’envole dans la nuit étoilée. Joyeux Noël ! Fin.', en: 'The sleigh flies off into the starry night. Merry Christmas! The end.', ar: 'تَطِيرُ الزَّلَّاجَةُ فِي اللَّيْلِ المَلِيءِ بِالنُّجُومِ. عِيدٌ سَعِيدٌ! النِّهَايَةُ.', es: 'El trineo vuela en la noche estrellada. ¡Feliz Navidad! Fin.' }, x: 8, y: 4 } ] }
+  ];
+
+  // ---------- Sons ----------
+  let ctx;
+  function ton(f, t, type = 'sine', v = .2, vers, dep = 0) {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const n = ctx.currentTime + dep, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, n); if (vers) o.frequency.exponentialRampToValueAtTime(vers, n + t);
+      g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + t); o.connect(g).connect(ctx.destination); o.start(n); o.stop(n + t);
+    } catch (e) {} }
+  const sons = {
+    clochette: () => [1568, 2093, 1568, 2349].forEach((f, i) => ton(f, .35, 'sine', .14, null, i * .12)),
+    ding: () => ton(1319, .5, 'sine', .2), pas: () => [0, 1, 2].forEach(i => ton(180, .07, 'square', .08, null, i * .15)),
+    hibou: () => { ton(420, .3, 'sine', .2, 380); ton(400, .4, 'sine', .2, 340, .35); }, boing: () => ton(260, .4, 'sine', .25, 520),
+    glace: () => [2637, 3136, 3951].forEach((f, i) => ton(f, .4, 'sine', .08, null, i * .06)), saut: () => ton(300, .15, 'sine', .25, 900),
+    magie: () => [523, 659, 784, 988, 1175].forEach((f, i) => ton(f, .4, 'triangle', .12, null, i * .1)),
+    victoire: () => [523, 659, 784, 1047].forEach((f, i) => ton(f, .3, 'triangle', .2, null, i * .1))
+  };
+
+  // ---------- Voix : meilleure voix naturelle de la langue ----------
+  const synth = window.speechSynthesis;
+  const GADGETS = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|fred|kathy|grandma|grandpa|rocko|shelley|eddy|flo|reed|sandy/i;
+  const PREFERE = /natural|neural|premium|enhanced|améliorée|siri|google|samantha|ava|allison|daniel|serena|thomas|amélie|audrey|monica|paulina|maged|tarik|laila|majed|hoda|zeina/i;
+  function voix(code) {
+    if (!synth) return null; const c = code.slice(0, 2).toLowerCase();
+    const v = synth.getVoices().filter(x => x.lang && x.lang.toLowerCase().replace('_', '-').startsWith(c) && !GADGETS.test(x.name));
+    const note = x => (PREFERE.test(x.name) ? 4 : 0) + (x.lang.replace('_', '-').toLowerCase() === code.toLowerCase() ? 2 : 0) + (x.localService ? 1 : 0);
+    return v.sort((a, b) => note(b) - note(a))[0] || null;
+  }
+  function parle(t) { if (!synth || !t) return; try { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = L[langue].voix; const v = voix(L[langue].voix); if (v) u.voice = v; u.pitch = 1.3; u.rate = langue === 'ar' ? .9 : .95; setTimeout(() => synth.speak(u), 250); } catch (e) {} }
+
+  // ---------- Mécanique ----------
+  const $ = id => document.getElementById(id);
+  let langue = 'fr', n = 0, trouves = new Set();
+  function langues() { $('langues').innerHTML = Object.entries(L).map(([k, v]) => `<button type="button" data-l="${k}" aria-pressed="${k === langue}">${v.nom}</button>`).join(''); }
+  function afficher() {
+    const pg = pages[n], Lg = L[langue];
+    document.documentElement.dir = Lg.dir; document.documentElement.lang = langue;
+    $('titre').textContent = Lg.titre; $('num').textContent = Lg.page(n + 1, pages.length);
+    $('precedent').textContent = Lg.prec;
+    $('scene').innerHTML = `<svg viewBox="0 0 400 300" role="img">${pg.decor}</svg>`;
+    $('recit').innerHTML = '';
+    const p = document.createElement('p'); p.textContent = pg.intro[langue]; p.className = 'nouveau'; $('recit').appendChild(p);
+    for (const s of pg.surprises) {
+      const g = $('scene').querySelector('#' + s.id);
+      const b = document.createElement('div'); b.className = 'bulle'; b.textContent = s.bulle[langue];
+      b.style[Lg.dir === 'rtl' ? 'right' : 'left'] = s.x + '%'; b.style.top = s.y + '%'; $('scene').appendChild(b);
+      if (trouves.has(s.id)) { b.classList.add('vue'); g.classList.add('vu'); s.ouvre(g); const r = document.createElement('p'); r.textContent = s.recit[langue]; $('recit').appendChild(r); }
+      const ouvrir = () => {
+        b.classList.add('vue'); g.classList.add('vu'); s.ouvre(g); (sons[s.son] || (() => {}))(); parle(s.bulle[langue]);
+        if (!trouves.has(s.id)) { trouves.add(s.id); const r = document.createElement('p'); r.textContent = s.recit[langue]; r.className = 'nouveau'; $('recit').appendChild(r); compte(); }
+      };
+      g.addEventListener('click', ouvrir);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(); } });
+    }
+    compte(); langues();
+  }
+  function compte() {
+    const tot = pages[n].surprises.length, fait = pages[n].surprises.filter(s => trouves.has(s.id)).length, Lg = L[langue];
+    $('compte').innerHTML = pages[n].surprises.map((s, i) => `<i class="${i < fait ? 'ok' : ''}"></i>`).join('') + '<br>' + Lg.surp(fait, tot);
+    const fin = n === pages.length - 1;
+    $('suivant').textContent = fin ? Lg.relire : Lg.suiv;
+    $('suivant').classList.toggle('pret', fait === tot);
+    $('precedent').disabled = n === 0;
+  }
+  function aller(k) { const page = $('page'); page.classList.add('tourne'); setTimeout(() => { n = k; if (k === 0) trouves = new Set(); afficher(); page.classList.remove('tourne'); parle(pages[n].intro[langue]); }, 520); }
+  $('suivant').addEventListener('click', () => aller(n === pages.length - 1 ? 0 : n + 1));
+  $('precedent').addEventListener('click', () => { if (n > 0) aller(n - 1); });
+  $('langues').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; langue = b.dataset.l; afficher(); parle(pages[n].intro[langue]); });
+  window.__livre = { pages: () => pages.map(p => p.surprises.map(s => s.id)) };
+  afficher();
+}</script>
