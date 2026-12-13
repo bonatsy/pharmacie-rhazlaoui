@@ -53,3 +53,12 @@ Fichier : `boutons-adultes-enfants.html`. En ligne : https://claude.ai/artifact/
 - **Enfants** (fond crème, couleurs bonbon, Baloo 2) : ballon qui éclate en confettis ronds avec un son,
   bonbon avec un visage qui rit, xylophone à 5 notes (Web Audio), nuage qui pleut, éclaboussure de peinture,
   chat qui miaule (bon point de départ pour une mascotte comme le fennec de Zaki).
+
+## Boutons qui se transforment (créés le 13/12/2026)
+Fichier : `boutons-transformation.html`. Chacun revient seul après environ 2 secondes.
+1. Disparaît et revient (trait de lumière, réapparaît ailleurs)
+2. Devient gaz (fumée qui monte)
+3. Devient eau (fond, gouttes, flaque, remonte)
+4. Devient sable (s'effrite grain par grain)
+5. Gèle puis se brise (deux touchers ; éclats triangulaires)
+6. Bulle de savon (éclate puis renaît)
