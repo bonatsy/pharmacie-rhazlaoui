@@ -1,0 +1,6 @@
+git:ComposioHQ/awesome-claude-skills=commit be2a406907db
+git:anthropics/skills=commit c82f95bc9d46
+git:mattpocock/skills=v1.3.2
+git:morluto/rea=rea-release-attempt/fc6867c5145d81031fe7637a56b75e4b720f20c9
+git:obra/superpowers=v7.1.0
+npm:rea-agents=7.1.0

@@ -1,0 +1,277 @@
+<title>Boutons adultes et enfants</title>
+<meta name="claude:search" content="Deux planches de boutons interactifs. Pour adultes : reflet doré, remplissage d'encre, maintenir pour confirmer, flèche qui file, lumière qui suit le doigt, tube néon. Pour enfants : ballon qui éclate en confettis ronds, bonbon avec un visage, xylophone qui joue des notes, nuage qui fait pleuvoir, éclaboussure de peinture, chat qui miaule.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday : deux vitrines, un salon sombre et une salle de jeux
+   IDEA adultes = écrin de bijoutier ; enfants = coffre à jouets
+   PICTURE les boutons eux-mêmes, grands, chacun sur son socle
+   COLOUR adultes : nuit #0f0e0c, or #d4a94e, ivoire ; enfants : ciel #fff6e0, couleurs bonbon franches
+   TYPE Fraunces + Inter pour les adultes, Baloo 2 pour les enfants
+   LAYOUT deux bandes pleine largeur ; 3 colonnes en large, 2 à 720px, 1 sur téléphone */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;background:#0f0e0c}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1240px;margin:0 auto}
+.grille{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grille{grid-template-columns:minmax(0,1fr)}}
+.case{border-radius:22px;padding:22px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.socle{height:150px;width:100%;display:grid;place-items:center;position:relative}
+.nom{margin:0;font-weight:600;font-size:17px}
+.desc{margin:0;font-size:14px;max-width:30em}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;border:0;font:inherit}
+button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+
+/* ===== ADULTES ===== */
+.adultes{background:#0f0e0c;color:#f3ece0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.adultes h2{font:500 clamp(30px,4.4vw,48px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 6px}
+.adultes .intro{margin:0 0 28px;color:#b8ae9c}
+.adultes .case{background:#191714;border:1px solid #2b2722}
+.adultes .desc{color:#b8ae9c}
+.a{font:600 15px/1 Inter,sans-serif;letter-spacing:.01em}
+
+.or{padding:18px 38px;border-radius:999px;color:#2a1d05;position:relative;overflow:hidden;background:linear-gradient(135deg,#f7e3a3,#d4a94e 45%,#a87b25 70%,#f1d98f);box-shadow:0 10px 30px rgba(212,169,78,.25),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s}
+.or::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg)}
+.or:hover::after,.or.brille::after{animation:balaie .9s ease}
+.or:active{transform:scale(.96)}
+@keyframes balaie{to{left:130%}}
+
+.encre{padding:18px 38px;border-radius:12px;color:#f3ece0;background:transparent;border:1.5px solid #f3ece0;position:relative;overflow:hidden;transition:color .35s}
+.encre i{position:absolute;border-radius:50%;background:#f3ece0;transform:translate(-50%,-50%) scale(0);transition:transform .5s cubic-bezier(.3,.7,.2,1);pointer-events:none;z-index:0}
+.encre span{position:relative;z-index:1}
+.encre.plein{color:#0f0e0c}
+.encre.plein i{transform:translate(-50%,-50%) scale(1)}
+
+.tenir{position:relative;width:150px;height:56px;border-radius:999px;background:#24211d;color:#f3ece0;overflow:hidden;border:1px solid #3a352e}
+.tenir b{position:absolute;inset:0;width:0;background:#c2410c;border-radius:inherit}
+.tenir span{position:relative}
+.tenir.fini{background:#15803d}
+.tenir.fini b{opacity:0}
+
+.fleche{display:inline-flex;align-items:center;gap:12px;padding:18px 26px 18px 32px;border-radius:999px;background:#f3ece0;color:#0f0e0c}
+.fleche .f{position:relative;width:22px;height:16px;overflow:hidden;display:inline-block}
+.fleche svg{position:absolute;left:0;top:0;transition:transform .35s cubic-bezier(.5,0,.2,1)}
+.fleche svg+svg{transform:translateX(-26px)}
+.fleche:hover svg:first-child,.fleche.part svg:first-child{transform:translateX(26px)}
+.fleche:hover svg+svg,.fleche.part svg+svg{transform:translateX(0)}
+
+.spot{padding:20px 40px;border-radius:14px;color:#f3ece0;border:1px solid #3a352e;background:radial-gradient(120px circle at var(--x,50%) var(--y,50%),rgba(212,169,78,.45),transparent 70%),#1d1a16}
+
+.neon{padding:16px 34px;border-radius:14px;background:transparent;border:2px solid #4a3f6a;color:#6d628c;font:600 17px/1 Inter,sans-serif;transition:color .2s}
+.neon.allume{color:#fff;border-color:#e879f9;box-shadow:0 0 8px #e879f9,0 0 24px #c026d3,inset 0 0 12px #c026d3;text-shadow:0 0 6px #f0abfc,0 0 16px #d946ef;animation:gresille .5s steps(1)}
+@keyframes gresille{0%{opacity:1}15%{opacity:.2}25%{opacity:1}35%{opacity:.4}50%{opacity:1}}
+
+/* ===== ENFANTS ===== */
+.enfants{background:#fff6e0;color:#2b2140;font-family:"Baloo 2",system-ui,sans-serif}
+.enfants h2{font:800 clamp(32px,5vw,52px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 4px;color:#7c3aed}
+.enfants .intro{margin:0 0 28px;font-size:18px}
+.enfants .case{background:#fff;border:3px solid #2b2140;box-shadow:0 6px 0 #2b2140}
+.enfants .nom{font-size:21px;font-weight:800}
+.enfants .desc{font-size:16px;font-family:Inter,sans-serif}
+
+.ballon{position:relative;width:96px;height:112px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#ffb3c1,#ef4444 55%,#b91c1c);box-shadow:inset -8px -10px 0 rgba(0,0,0,.12)}
+.ballon::after{content:"";position:absolute;left:50%;bottom:-10px;width:12px;height:12px;background:#b91c1c;transform:translateX(-50%) rotate(45deg)}
+.ballon.gonfle{animation:gonfle .35s ease-in forwards}
+.ballon.parti{visibility:hidden}
+@keyframes gonfle{to{transform:scale(1.35)}}
+.confetti{position:absolute;left:50%;top:45%;width:12px;height:12px;border-radius:50%;pointer-events:none;animation:vole .8s ease-out forwards}
+@keyframes vole{to{transform:translate(var(--x),var(--y));opacity:0}}
+.pop{position:absolute;font:800 30px/1 "Baloo 2",sans-serif;color:#ef4444;animation:pop .7s ease-out forwards;pointer-events:none}
+@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.3)}to{transform:scale(1.1);opacity:0}}
+
+.bonbon{position:relative;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a5f3fc,#06b6d4 55%,#0e7490);box-shadow:0 8px 0 #0e7490,inset -8px -10px 0 rgba(0,0,0,.1);transition:transform .12s,box-shadow .12s}
+.bonbon:active{transform:translateY(8px);box-shadow:0 0 0 #0e7490,inset -8px -10px 0 rgba(0,0,0,.1)}
+.oeil{position:absolute;top:42px;width:14px;height:18px;background:#2b2140;border-radius:50%;animation:cligne 4s infinite}
+.oeil.g{left:36px}.oeil.d{right:36px}
+.bouche{position:absolute;left:50%;top:68px;width:34px;height:16px;transform:translateX(-50%);border-bottom:5px solid #2b2140;border-radius:0 0 30px 30px;transition:height .2s,width .2s}
+.bonbon:active .bouche,.bonbon.rit .bouche{width:44px;height:26px;background:#2b2140;border-radius:0 0 40px 40px}
+.joue{position:absolute;top:66px;width:16px;height:9px;border-radius:50%;background:#f9a8d4}
+.joue.g{left:20px}.joue.d{right:20px}
+@keyframes cligne{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+.xylo{display:flex;gap:6px;align-items:flex-end}
+.xylo button{width:34px;border-radius:10px;border:3px solid #2b2140;box-shadow:0 4px 0 #2b2140;transition:transform .08s,box-shadow .08s}
+.xylo button:active,.xylo button.tape{transform:translateY(4px);box-shadow:0 0 0 #2b2140}
+
+.nuage{position:relative;width:150px;height:64px;border-radius:40px;background:#fff;border:3px solid #2b2140;box-shadow:0 5px 0 #2b2140}
+.nuage::before,.nuage::after{content:"";position:absolute;background:#fff;border:3px solid #2b2140;border-bottom:0;border-radius:50% 50% 0 0}
+.nuage::before{width:60px;height:34px;left:22px;top:-28px}
+.nuage::after{width:46px;height:28px;left:70px;top:-22px}
+.nuage.rebond{animation:rebond .5s}
+@keyframes rebond{30%{transform:scale(1.1,.85)}60%{transform:scale(.95,1.08)}}
+.goutte{position:absolute;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#3b82f6;pointer-events:none;animation:tombe .8s ease-in forwards}
+@keyframes tombe{to{transform:translateY(80px);opacity:0}}
+
+.peinture{position:relative;padding:18px 34px;border-radius:999px;background:#2b2140;color:#fff;font:800 19px/1 "Baloo 2",sans-serif;z-index:1}
+.tache{position:absolute;border-radius:50%;pointer-events:none;animation:etale .45s cubic-bezier(.2,1.4,.4,1) forwards;z-index:0}
+@keyframes etale{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
+
+.chat{position:relative;width:120px;height:104px;border-radius:50% 50% 46% 46%;background:#fb923c;border:3px solid #2b2140;margin-top:18px}
+.chat .o{position:absolute;top:-24px;width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:34px solid #2b2140;transform-origin:50% 100%}
+.chat .o::after{content:"";position:absolute;left:-14px;top:9px;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:24px solid #fb923c}
+.chat .o.g{left:8px;transform:rotate(-12deg)}.chat .o.d{right:8px;transform:rotate(12deg)}
+.chat.content .o.g{animation:oreilleG .5s}.chat.content .o.d{animation:oreilleD .5s}
+@keyframes oreilleG{50%{transform:rotate(-30deg)}}@keyframes oreilleD{50%{transform:rotate(30deg)}}
+.chat .y{position:absolute;top:38px;width:12px;height:16px;border-radius:50%;background:#2b2140}
+.chat .y.g{left:30px}.chat .y.d{right:30px}
+.chat .n{position:absolute;left:50%;top:58px;width:12px;height:8px;transform:translateX(-50%);background:#ec4899;border-radius:50% 50% 60% 60%}
+.bulle{position:absolute;top:-6px;right:-18px;background:#fff;border:3px solid #2b2140;border-radius:16px;padding:2px 10px;font:800 18px/1.3 "Baloo 2",sans-serif;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.chat.content .bulle{opacity:1;transform:scale(1)}
+.note{margin:18px 0 0;font:14px Inter,sans-serif;opacity:.7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<section class="band adultes"><div class="inner">
+  <h2>Pour adultes</h2>
+  <p class="intro">Sobres et précis, pour une boutique, un portfolio ou un site professionnel.</p>
+  <div class="grille">
+    <div class="case"><div class="socle"><button class="or a" id="or" type="button">Commander</button></div>
+      <p class="nom">Reflet doré</p><p class="desc">Un éclat de lumière balaie le métal à chaque passage et à chaque clic. Pour un produit haut de gamme.</p></div>
+    <div class="case"><div class="socle"><button class="encre a" id="encre" type="button"><i></i><span>Découvrir</span></button></div>
+      <p class="nom">Remplissage d'encre</p><p class="desc">L'encre se répand depuis le point touché et le texte s'inverse. Un deuxième toucher la retire.</p></div>
+    <div class="case"><div class="socle"><button class="tenir a" id="tenir" type="button"><b></b><span>Maintenir</span></button></div>
+      <p class="nom">Maintenir pour confirmer</p><p class="desc">Il faut garder le doigt appuyé une seconde. Évite les clics accidentels sur « Supprimer » ou « Payer ».</p></div>
+    <div class="case"><div class="socle"><button class="fleche a" id="fleche" type="button">Continuer<span class="f">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M1 8h18M13 2l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M1 8h18M13 2l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></div>
+      <p class="nom">Flèche qui file</p><p class="desc">La flèche s'échappe vers la droite et une nouvelle arrive. Invite à passer à l'étape suivante.</p></div>
+    <div class="case"><div class="socle"><button class="spot a" id="spot" type="button">Voir la galerie</button></div>
+      <p class="nom">Lumière qui suit</p><p class="desc">Un halo doré suit la souris ou le doigt sur le bouton, comme une lampe de galerie.</p></div>
+    <div class="case"><div class="socle"><button class="neon" id="neon" type="button">Ouvert</button></div>
+      <p class="nom">Tube néon</p><p class="desc">Il grésille puis s'allume comme une enseigne. Un toucher l'allume, un autre l'éteint.</p></div>
+  </div>
+</div></section>
+
+<section class="band enfants"><div class="inner">
+  <h2>Pour enfants</h2>
+  <p class="intro">Des boutons qui jouent : ils ont un visage, font du bruit ou réservent une surprise.</p>
+  <div class="grille">
+    <div class="case"><div class="socle" id="zone-ballon"><button class="ballon" id="ballon" type="button" aria-label="Ballon"></button></div>
+      <p class="nom">Ballon qui éclate</p><p class="desc">Il gonfle, éclate en confettis ronds avec un « POP », puis un nouveau ballon revient.</p></div>
+    <div class="case"><div class="socle"><button class="bonbon" id="bonbon" type="button" aria-label="Bonbon">
+      <span class="oeil g"></span><span class="oeil d"></span><span class="joue g"></span><span class="joue d"></span><span class="bouche"></span></button></div>
+      <p class="nom">Bonbon rigolo</p><p class="desc">Il cligne des yeux tout seul, s'enfonce et éclate de rire quand on appuie.</p></div>
+    <div class="case"><div class="socle"><div class="xylo" id="xylo"></div></div>
+      <p class="nom">Xylophone</p><p class="desc">Chaque lame joue une vraie note. Monte le son de ton appareil.</p></div>
+    <div class="case"><div class="socle" id="zone-nuage"><button class="nuage" id="nuage" type="button" aria-label="Nuage"></button></div>
+      <p class="nom">Nuage qui pleut</p><p class="desc">Il rebondit comme un coussin et laisse tomber une averse de gouttes.</p></div>
+    <div class="case"><div class="socle" id="zone-peinture"><button class="peinture" id="peinture" type="button">Peins-moi</button></div>
+      <p class="nom">Éclaboussure</p><p class="desc">Chaque toucher jette une tache de peinture d'une couleur différente autour du bouton.</p></div>
+    <div class="case"><div class="socle"><button class="chat" id="chat" type="button" aria-label="Chat">
+      <span class="o g"></span><span class="o d"></span><span class="y g"></span><span class="y d"></span><span class="n"></span><span class="bulle">Miaou !</span></button></div>
+      <p class="nom">Chat qui miaule</p><p class="desc">Il remue les oreilles et dit « Miaou ! ». Idéal comme mascotte, comme le fennec de Zaki.</p></div>
+  </div>
+  <p class="note">Aucune forme d'étoile : toutes les explosions sont faites de ronds.</p>
+</div></section>
+
+<script>{
+  const $ = id => document.getElementById(id);
+  let audio;
+  function son(freq, duree = .35, type = 'sine') {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(.25, audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duree);
+      o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + duree);
+    } catch (e) {}
+  }
+
+  // Adultes
+  $('or').addEventListener('click', e => { const b = e.currentTarget; b.classList.remove('brille'); void b.offsetWidth; b.classList.add('brille'); });
+
+  const encre = $('encre');
+  encre.addEventListener('click', e => {
+    const r = encre.getBoundingClientRect(), i = encre.querySelector('i'), d = Math.hypot(r.width, r.height) * 2;
+    if (!encre.classList.contains('plein')) {
+      i.style.width = i.style.height = d + 'px';
+      i.style.left = (e.clientX - r.left || r.width / 2) + 'px'; i.style.top = (e.clientY - r.top || r.height / 2) + 'px';
+    }
+    encre.classList.toggle('plein');
+  });
+
+  const tenir = $('tenir'), barre = tenir.querySelector('b'), txt = tenir.querySelector('span');
+  let t0 = 0, anim = 0;
+  function avance() {
+    const p = Math.min(1, (performance.now() - t0) / 1000);
+    barre.style.width = p * 100 + '%';
+    if (p < 1) anim = requestAnimationFrame(avance);
+    else { tenir.classList.add('fini'); txt.textContent = 'Confirmé'; setTimeout(remet, 1800); }
+  }
+  function remet() { cancelAnimationFrame(anim); if (!tenir.classList.contains('fini') || txt.textContent === 'Confirmé') {} barre.style.width = '0'; }
+  function finTenir() { if (tenir.classList.contains('fini')) return; cancelAnimationFrame(anim); barre.style.transition = 'width .3s'; barre.style.width = '0'; }
+  tenir.addEventListener('pointerdown', () => {
+    if (tenir.classList.contains('fini')) { tenir.classList.remove('fini'); txt.textContent = 'Maintenir'; barre.style.width = '0'; return; }
+    barre.style.transition = 'none'; t0 = performance.now(); anim = requestAnimationFrame(avance);
+  });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) tenir.addEventListener(ev, finTenir);
+
+  $('fleche').addEventListener('click', e => { const b = e.currentTarget; b.classList.add('part'); setTimeout(() => b.classList.remove('part'), 600); });
+
+  const spot = $('spot');
+  spot.addEventListener('pointermove', e => { const r = spot.getBoundingClientRect(); spot.style.setProperty('--x', e.clientX - r.left + 'px'); spot.style.setProperty('--y', e.clientY - r.top + 'px'); });
+
+  $('neon').addEventListener('click', e => e.currentTarget.classList.toggle('allume'));
+
+  // Enfants
+  const couleurs = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+  const ballon = $('ballon'), zb = $('zone-ballon');
+  ballon.addEventListener('click', () => {
+    if (ballon.classList.contains('gonfle')) return;
+    ballon.classList.add('gonfle');
+    setTimeout(() => {
+      ballon.classList.add('parti'); son(180, .15, 'square');
+      const pop = document.createElement('span'); pop.className = 'pop'; pop.textContent = 'POP !'; zb.appendChild(pop);
+      for (let i = 0; i < 18; i++) {
+        const c = document.createElement('span'), a = i / 18 * Math.PI * 2, d = 50 + Math.random() * 40;
+        c.className = 'confetti'; c.style.background = couleurs[i % couleurs.length];
+        c.style.setProperty('--x', Math.cos(a) * d + 'px'); c.style.setProperty('--y', Math.sin(a) * d + 'px');
+        zb.appendChild(c); setTimeout(() => c.remove(), 850);
+      }
+      setTimeout(() => pop.remove(), 750);
+      setTimeout(() => { ballon.classList.remove('gonfle', 'parti'); }, 1300);
+    }, 350);
+  });
+
+  const bonbon = $('bonbon');
+  bonbon.addEventListener('click', () => { son(660, .12); setTimeout(() => son(880, .15), 110); bonbon.classList.add('rit'); setTimeout(() => bonbon.classList.remove('rit'), 600); });
+
+  const notes = [[262, '#ef4444', 110], [294, '#f59e0b', 100], [330, '#22c55e', 90], [349, '#3b82f6', 80], [392, '#a855f7', 70]];
+  const xylo = $('xylo');
+  notes.forEach(([f, c, h], k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.style.height = h + 'px'; b.style.background = c;
+    b.setAttribute('aria-label', 'Note ' + (k + 1));
+    b.addEventListener('click', () => { son(f, .6, 'triangle'); b.classList.add('tape'); setTimeout(() => b.classList.remove('tape'), 120); });
+    xylo.appendChild(b);
+  });
+
+  const nuage = $('nuage'), zn = $('zone-nuage');
+  nuage.addEventListener('click', () => {
+    nuage.classList.remove('rebond'); void nuage.offsetWidth; nuage.classList.add('rebond');
+    const r = nuage.getBoundingClientRect(), z = zn.getBoundingClientRect();
+    for (let i = 0; i < 9; i++) setTimeout(() => {
+      const g = document.createElement('span'); g.className = 'goutte';
+      g.style.left = (r.left - z.left + 15 + Math.random() * (r.width - 30)) + 'px';
+      g.style.top = (r.bottom - z.top) + 'px'; zn.appendChild(g); setTimeout(() => g.remove(), 850);
+    }, i * 70);
+  });
+
+  const peinture = $('peinture'), zp = $('zone-peinture');
+  let ip = 0;
+  peinture.addEventListener('click', () => {
+    const t = document.createElement('span'), s = 70 + Math.random() * 60;
+    t.className = 'tache'; t.style.width = t.style.height = s + 'px'; t.style.background = couleurs[ip++ % couleurs.length];
+    t.style.left = (20 + Math.random() * 60) + '%'; t.style.top = (25 + Math.random() * 50) + '%';
+    zp.appendChild(t); if (zp.querySelectorAll('.tache').length > 8) zp.querySelector('.tache').remove();
+  });
+
+  const chat = $('chat');
+  chat.addEventListener('click', () => {
+    chat.classList.remove('content'); void chat.offsetWidth; chat.classList.add('content');
+    son(700, .12); setTimeout(() => son(520, .3), 120);
+    clearTimeout(chat._t); chat._t = setTimeout(() => chat.classList.remove('content'), 1400);
+  });
+}</script>

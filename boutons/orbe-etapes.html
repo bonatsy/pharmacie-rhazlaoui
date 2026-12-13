@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbe étape par étape</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#eef1f8;
+       background:#0c0e16;padding:40px 16px 56px}
+  h1{text-align:center;font-size:22px;font-weight:600;margin-bottom:6px}
+  .aide{text-align:center;font-size:14px;opacity:.65;margin-bottom:34px}
+  .etapes{max-width:1180px;margin:0 auto;display:grid;gap:18px;
+          grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .etape{background:#151826;border:1px solid rgba(255,255,255,.08);border-radius:20px;
+         padding:22px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;
+       background:#2f5ef5}
+  .scene{width:150px;aspect-ratio:1;position:relative;display:grid;place-items:center;margin:14px 0}
+  .titre{font-weight:600;font-size:16px}
+  .texte{font-size:13.5px;line-height:1.5;opacity:.8}
+  code{display:block;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0b0d16;border-radius:10px;
+       padding:9px 10px;color:#9fc1ff;text-align:left;width:100%;white-space:pre-wrap}
+
+  /* Couleurs de l'orbe bleu */
+  :root{--c1:#E9F2FF;--c2:#7FA6FF;--c3:#2F5EF5;--c4:#F2F7FF}
+  .rond{position:absolute;inset:0;border-radius:50%}
+
+  /* 1. un simple cercle d'une seule couleur */
+  .e1 .rond{background:var(--c3)}
+  /* 2. dégradé conique : les couleurs en parts de pizza, immobile */
+  .conique{background:conic-gradient(from 0deg,var(--c1),var(--c2) 12%,var(--c3) 22%,var(--c1) 34%,
+           var(--c2) 46%,var(--c4) 58%,var(--c2) 70%,var(--c3) 80%,var(--c1) 92%,var(--c1))}
+  /* 3. même chose, qui tourne */
+  .tourne{animation:tourne 9s linear infinite}
+  /* 4. le reflet seul, sur fond sombre pour bien le voir */
+  .reflet{background:radial-gradient(55% 45% at 32% 26%,rgba(255,255,255,.75),transparent 60%),
+                     radial-gradient(70% 70% at 70% 80%,rgba(10,30,140,.35),transparent 70%)}
+  .e4 .fondvide{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(255,255,255,.25)}
+  .melange{mix-blend-mode:screen}
+  /* 5 et 6 : bordure et halo */
+  .halo{box-shadow:0 0 0 2px rgba(255,255,255,.35),0 14px 40px rgba(0,0,0,.45),0 0 60px rgba(120,170,255,.45)}
+  .onde{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.7);
+        animation:onde 1.6s ease-out infinite}
+  .vite{animation-duration:2.2s}
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  @keyframes onde{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+  @media (prefers-reduced-motion:reduce){.tourne,.onde{animation:none}}
+</style>
+</head>
+<body>
+  <h1>Comment l'orbe est fabriqué</h1>
+  <p class="aide">Six étapes. Chaque carte ajoute une seule chose à la précédente.</p>
+
+  <main class="etapes">
+    <section class="etape e1">
+      <div class="num">1</div>
+      <div class="scene"><span class="rond"></span></div>
+      <p class="titre">Un cercle</p>
+      <p class="texte">Un carré dont on arrondit les coins à fond. Une seule couleur.</p>
+      <code>border-radius: 50%;</code>
+    </section>
+
+    <section class="etape">
+      <div class="num">2</div>
+      <div class="scene"><span class="rond conique"></span></div>
+      <p class="titre">Les couleurs en parts</p>
+      <p class="texte">Un dégradé conique : 4 couleurs qui tournent autour du centre, comme les parts d'une pizza. On dirait du métal brossé.</p>
+      <code>conic-gradient(clair, bleu,
+  foncé, clair, …)</code>
+    </section>
+
+    <section class="etape">
+      <div class="num">3</div>
+      <div class="scene"><span class="rond conique tourne"></span></div>
+      <p class="titre">On le fait tourner</p>
+      <p class="texte">Le disque fait un tour complet toutes les 9 secondes, sans fin.</p>
+      <code>animation: tourne 9s
+  linear infinite;</code>
+    </section>
+
+    <section class="etape e4">
+      <div class="num">4</div>
+      <div class="scene"><span class="fondvide"></span><span class="rond reflet"></span></div>
+      <p class="titre">Le reflet, seul</p>
+      <p class="texte">Une tache blanche floue en haut à gauche, une ombre en bas à droite. Ce calque ne tourne pas.</p>
+      <code>radial-gradient(
+  at 32% 26%, blanc, transparent)</code>
+    </section>
+
+    <section class="etape">
+      <div class="num">5</div>
+      <div class="scene">
+        <span class="rond conique tourne halo"></span><span class="rond reflet melange"></span>
+      </div>
+      <p class="titre">On empile</p>
+      <p class="texte">Le reflet fixe posé sur le disque qui tourne donne l'effet de sphère. On ajoute un liseré blanc et un halo de lumière.</p>
+      <code>box-shadow: … 0 0 60px bleu;</code>
+    </section>
+
+    <section class="etape">
+      <div class="num">6</div>
+      <div class="scene">
+        <span class="rond conique tourne vite halo"></span><span class="rond reflet melange"></span><span class="onde"></span>
+      </div>
+      <p class="titre">Quand on touche</p>
+      <p class="texte">Le disque accélère (un tour en 2 secondes) et un anneau blanc grandit puis s'efface, en boucle.</p>
+      <code>.actif { animation-duration: 2.2s }</code>
+    </section>
+  </main>
+</body>
+</html>

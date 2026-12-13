@@ -1,0 +1,243 @@
+<title>Boutons qui se transforment</title>
+<meta name="claude:search" content="Six boutons qui se transforment au toucher puis reviennent : téléportation qui disparaît et réapparaît ailleurs, bouton qui s'évapore en gaz, bouton qui fond en eau et forme une flaque, bouton qui s'effrite en sable, bouton qui gèle puis se brise en éclats de glace, bulle de savon qui éclate. Effets de matière pour sites web.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : un laboratoire de matières
+   IDEA des éprouvettes : chaque bouton change d'état comme une substance
+   PICTURE les six boutons, chacun dans sa chambre d'expérience assortie
+   COLOUR fond nuit #0b0d14 ; chaque chambre a la couleur de sa matière (vapeur grise, eau bleue, sable ocre, glace cyan)
+   TYPE Inter
+   LAYOUT 3 colonnes en large, 2 à 720px, 1 sur téléphone */
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0b0d14;color:#eef1f8;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-block:36px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.intro{margin:0 0 28px;opacity:.72}
+.grille{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grille{grid-template-columns:minmax(0,1fr)}}
+.case{border-radius:22px;border:1px solid rgba(255,255,255,.08);background:#141724;padding:20px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.chambre{position:relative;width:100%;height:190px;border-radius:16px;display:grid;place-items:center;overflow:hidden}
+.nom{margin:0;font-weight:600;font-size:17px}
+.desc{margin:0;font-size:14px;opacity:.72;max-width:30em}
+.b{position:relative;z-index:2;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:700 16px/1 Inter,sans-serif;padding:18px 34px;border-radius:14px;color:#fff}
+.b:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.p{position:absolute;pointer-events:none;border-radius:50%;z-index:3}
+.etat{position:absolute;bottom:10px;left:0;right:0;font-size:12px;opacity:.6;z-index:4}
+
+/* 1. Téléportation */
+.c1{background:radial-gradient(circle at 50% 50%,#1e1b4b,#0f0d24)}
+.teleport{background:#7c3aed;box-shadow:0 0 30px rgba(124,58,237,.6)}
+.teleport.part{animation:part .45s ease-in forwards}
+.teleport.vient{animation:vient .5s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes part{to{transform:scale(.05,2.4);opacity:0;filter:blur(4px)}}
+@keyframes vient{from{transform:scale(.05,2.4);opacity:0;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+
+/* 2. Gaz */
+.c2{background:linear-gradient(#1a1f2e,#2a3142)}
+.gaz{background:#64748b;transition:opacity .9s,filter .9s,transform .9s}
+.gaz.evapore{opacity:0;filter:blur(14px);transform:translateY(-30px) scale(1.15)}
+.fumee{background:radial-gradient(circle,rgba(226,232,240,.75),rgba(226,232,240,0) 70%);animation:monte var(--d) ease-out forwards}
+@keyframes monte{from{opacity:.9;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--x),-150px) scale(2.2)}}
+
+/* 3. Eau : un vrai liquide. Le corps, les gouttes et la flaque passent par un filtre
+   « goo » (flou + seuil) qui les fait fusionner comme de l'eau ; texte et reflets restent nets. */
+.c3{background:linear-gradient(#071226,#0a2244 60%,#0d2b52)}
+.liquide{position:absolute;inset:0;filter:url(#goo);z-index:1}
+.corps{position:absolute;left:50%;top:50%;width:150px;height:56px;margin:-28px 0 0 -75px;border-radius:16px;background:linear-gradient(180deg,#9fd3ff,#3b95ff 35%,#1d63d8);transform-origin:50% 100%}
+.flaque{position:absolute;left:50%;bottom:22px;width:0;height:20px;border-radius:50%;background:linear-gradient(180deg,#a8d8ff,#3b95ff 45%,#1d63d8);transform:translateX(-50%)}
+.goutte{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d6ecff,#3b95ff 55%,#1d63d8)}
+.eau{background:transparent;padding:0;width:150px;height:56px;border-radius:16px;overflow:hidden}
+.eau .t{position:relative;z-index:2;transition:opacity .25s}
+.eau .reflet{position:absolute;inset:0;border-radius:16px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%),
+             linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);
+  background-size:100% 100%,250% 100%;animation:miroite 2.6s linear infinite}
+@keyframes miroite{from{background-position:0 0,120% 0}to{background-position:0 0,-120% 0}}
+.eau .vague{position:absolute;left:-50%;width:200%;height:14px;top:-7px;opacity:0;
+  background:radial-gradient(12px 8px at 12px 0,transparent 98%,#7cc0ff) 0 0/24px 14px repeat-x;animation:vague 1s linear infinite}
+@keyframes vague{to{transform:translateX(24px)}}
+.eau.fond .t{opacity:0}
+.eau.fond .vague{opacity:1}
+.rond-eau{position:absolute;border:2px solid rgba(160,210,255,.8);border-radius:50%;pointer-events:none;z-index:2;transform:translate(-50%,-50%);animation:rond .9s ease-out forwards}
+@keyframes rond{from{width:8px;height:3px;opacity:1}to{width:120px;height:26px;opacity:0}}
+.eclat-flaque{position:absolute;left:50%;bottom:28px;width:170px;height:8px;border-radius:50%;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0;z-index:2;transition:opacity .4s}
+.eclat-flaque.vu{opacity:1}
+
+/* 4. Sable */
+.c4{background:linear-gradient(#2a1d0e,#3d2a12)}
+.sable{background:#d6a85c;color:#2a1d0e}
+.sable.efface{animation:efface .9s steps(9) forwards}
+@keyframes efface{to{clip-path:inset(0 0 0 100%)}}
+.grain{width:4px;height:4px;background:#e7c17f;animation:souffle var(--d) ease-out forwards}
+@keyframes souffle{to{transform:translate(var(--x),var(--y));opacity:0}}
+
+/* 5. Glace */
+.c5{background:radial-gradient(circle at 50% 40%,#0e3a4a,#071c26)}
+.glace{background:#0ea5e9;transition:background .6s,box-shadow .6s,color .6s}
+.glace.gele{background:linear-gradient(135deg,#e0f7ff,#a5e9ff 45%,#67d3f5);color:#0b4a63;box-shadow:inset 0 0 18px rgba(255,255,255,.9),0 0 24px rgba(125,220,255,.6)}
+.glace.brise{visibility:hidden}
+.eclat{width:0;height:0;border-radius:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid #bdf1ff;animation:tombe var(--d) cubic-bezier(.3,0,.7,1) forwards}
+@keyframes tombe{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+
+/* 6. Bulle de savon */
+.c6{background:linear-gradient(#18122b,#22183f)}
+.savon{width:120px;height:120px;border-radius:50%;padding:0;color:#fff;background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.85),transparent 18%),radial-gradient(circle,transparent 58%,rgba(255,170,230,.55) 72%,rgba(140,220,255,.7) 86%,rgba(255,255,255,.25));animation:flotte 3s ease-in-out infinite}
+@keyframes flotte{50%{transform:translateY(-8px)}}
+.savon.eclate{animation:eclate .25s ease-out forwards}
+@keyframes eclate{to{transform:scale(1.4);opacity:0}}
+.savon.revient{animation:revient .7s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes revient{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.goutelette{width:6px;height:6px;background:rgba(200,230,255,.9);animation:souffle .6s ease-out forwards}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="flou"/>
+    <feColorMatrix in="flou" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+    <feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter>
+</svg>
+<div class="inner">
+  <h1>Boutons qui se transforment</h1>
+  <p class="intro">Touche-les : chacun change de matière, puis revient tout seul après deux secondes.</p>
+  <main class="grille">
+    <section class="case"><div class="chambre c1" id="z1"><button class="b teleport" id="b1" type="button">Téléporter</button><span class="etat" id="e1"></span></div>
+      <p class="nom">Disparaît et revient</p><p class="desc">Il s'étire en un trait de lumière, disparaît, puis réapparaît à un autre endroit de la chambre.</p></section>
+
+    <section class="case"><div class="chambre c2" id="z2"><button class="b gaz" id="b2" type="button">S'évaporer</button></div>
+      <p class="nom">Devient gaz</p><p class="desc">Il se dissout en fumée qui monte et s'efface, puis se reforme quand la vapeur retombe.</p></section>
+
+    <section class="case"><div class="chambre c3" id="z3">
+        <div class="liquide" id="l3"><span class="corps" id="corps3"></span><span class="flaque" id="f3"></span></div>
+        <span class="eclat-flaque" id="ef3"></span>
+        <button class="b eau" id="b3" type="button"><span class="vague"></span><span class="reflet"></span><span class="t">Fondre</span></button></div>
+      <p class="nom">Devient eau</p><p class="desc">Il se liquéfie : l'eau coule en gouttes qui s'étirent et se détachent, forme une flaque qui fait des ronds, puis remonte et redevient bouton.</p></section>
+
+    <section class="case"><div class="chambre c4" id="z4"><button class="b sable" id="b4" type="button">Effriter</button></div>
+      <p class="nom">Devient sable</p><p class="desc">Il s'effrite de gauche à droite, emporté grain par grain par le vent.</p></section>
+
+    <section class="case"><div class="chambre c5" id="z5"><button class="b glace" id="b5" type="button">Geler</button></div>
+      <p class="nom">Gèle puis se brise</p><p class="desc">Premier toucher : il gèle. Deuxième toucher : il se brise en éclats de glace qui tombent.</p></section>
+
+    <section class="case"><div class="chambre c6" id="z6"><button class="b savon" id="b6" type="button">Pop</button></div>
+      <p class="nom">Bulle de savon</p><p class="desc">Une bulle irisée qui flotte. Elle éclate en fines gouttelettes, puis une nouvelle bulle naît.</p></section>
+  </main>
+</div>
+
+<script>{
+  const $ = id => document.getElementById(id);
+  const hasard = (a, b) => a + Math.random() * (b - a);
+  function centre(b, z) { const r = b.getBoundingClientRect(), q = z.getBoundingClientRect(); return { x: r.left - q.left, y: r.top - q.top, w: r.width, h: r.height }; }
+  function part(z, cls, x, y, taille, vars, vie) {
+    const s = document.createElement('span'); s.className = 'p ' + cls;
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    if (taille) { s.style.width = s.style.height = taille + 'px'; }
+    for (const k in vars) s.style.setProperty('--' + k, vars[k]);
+    z.appendChild(s); setTimeout(() => s.remove(), vie);
+  }
+  const occupe = new Set();
+  function une(b, f) { b.addEventListener('click', () => { if (occupe.has(b)) return; occupe.add(b); f(() => occupe.delete(b)); }); }
+
+  // 1. Téléportation vers un autre endroit
+  const b1 = $('b1'), z1 = $('z1');
+  une(b1, fin => {
+    b1.classList.add('part');
+    setTimeout(() => {
+      const q = z1.getBoundingClientRect(), r = b1.getBoundingClientRect();
+      const mx = (q.width - r.width) / 2 - 14, my = (q.height - r.height) / 2 - 22;
+      b1.style.translate = `${hasard(-mx, mx)}px ${hasard(-my, my)}px`;
+      b1.classList.replace('part', 'vient');
+      setTimeout(() => { b1.classList.remove('vient'); fin(); }, 520);
+    }, 900);
+  });
+
+  // 2. Gaz
+  const b2 = $('b2'), z2 = $('z2');
+  une(b2, fin => {
+    const c = centre(b2, z2);
+    for (let i = 0; i < 26; i++) setTimeout(() => part(z2, 'fumee', c.x + hasard(0, c.w) - 20, c.y + hasard(0, c.h) - 20, hasard(30, 55), { x: hasard(-50, 50) + 'px', d: hasard(1.3, 2) + 's' }, 2100), i * 25);
+    b2.classList.add('evapore');
+    setTimeout(() => { b2.classList.remove('evapore'); fin(); }, 2300);
+  });
+
+  // 3. Eau : le corps se vide vers le bas, les gouttes s'étirent puis tombent dans la flaque
+  const b3 = $('b3'), z3 = $('z3'), f3 = $('f3'), l3 = $('l3'), corps = $('corps3'), ef3 = $('ef3');
+  function rond(x, y) { const r = document.createElement('span'); r.className = 'rond-eau'; r.style.left = x + 'px'; r.style.top = y + 'px'; z3.appendChild(r); setTimeout(() => r.remove(), 950); }
+  une(b3, fin => {
+    const H = z3.clientHeight, W = z3.clientWidth, surf = H - 32, bas = H / 2 + 28;
+    b3.classList.add('fond');
+    b3.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
+    corps.animate([{ transform: 'scaleY(1)' }, { transform: 'scale(1.06,.55)' }, { transform: 'scale(1.2,0)' }],
+      { duration: 1500, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
+    f3.animate([{ width: '0px' }, { width: '0px', offset: .25 }, { width: '210px' }], { duration: 1700, easing: 'ease-out', fill: 'forwards' });
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => {
+        const g = document.createElement('span'); g.className = 'goutte';
+        const x = W / 2 - 60 + Math.random() * 120; g.style.left = (x - 8) + 'px'; g.style.top = (bas - 12) + 'px';
+        l3.appendChild(g);
+        const chute = surf - bas;
+        g.animate([
+          { transform: 'translateY(0) scale(1,1)' },
+          { transform: `translateY(${chute * .15}px) scale(.8,1.9)`, offset: .3 },
+          { transform: `translateY(${chute}px) scale(.9,1.3)` }
+        ], { duration: 520 + Math.random() * 200, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' })
+          .onfinish = () => { g.remove(); rond(x, surf + 6); };
+      }, 150 + i * 120);
+    }
+    setTimeout(() => ef3.classList.add('vu'), 1200);
+    // L'eau remonte et reforme le bouton
+    setTimeout(() => {
+      ef3.classList.remove('vu');
+      f3.animate([{ width: '210px' }, { width: '0px' }], { duration: 700, easing: 'ease-in', fill: 'forwards' });
+      corps.animate([{ transform: 'scale(1.2,0)' }, { transform: 'scale(.92,1.15)', offset: .7 }, { transform: 'scale(1,1)' }],
+        { duration: 800, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' });
+      setTimeout(() => {
+        b3.classList.remove('fond');
+        b3.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'forwards' });
+        fin();
+      }, 700);
+    }, 2900);
+  });
+
+  // 4. Sable
+  const b4 = $('b4'), z4 = $('z4');
+  une(b4, fin => {
+    const c = centre(b4, z4);
+    b4.classList.add('efface');
+    for (let i = 0; i < 90; i++) setTimeout(() => {
+      const fx = i / 90;
+      part(z4, 'grain', c.x + fx * c.w, c.y + hasard(0, c.h), 0, { x: hasard(40, 120) + 'px', y: hasard(-50, 30) + 'px', d: hasard(.7, 1.2) + 's' }, 1300);
+    }, i * 10);
+    setTimeout(() => { b4.classList.remove('efface'); b4.animate([{ opacity: 0 }, { opacity: 1 }], 500); fin(); }, 2300);
+  });
+
+  // 5. Glace : gèle, puis se brise
+  const b5 = $('b5'), z5 = $('z5');
+  b5.addEventListener('click', () => {
+    if (occupe.has(b5)) return;
+    if (!b5.classList.contains('gele')) { b5.classList.add('gele'); b5.textContent = 'Briser'; return; }
+    occupe.add(b5);
+    const c = centre(b5, z5);
+    b5.classList.add('brise');
+    for (let i = 0; i < 22; i++) part(z5, 'eclat', c.x + hasard(0, c.w), c.y + hasard(0, c.h), 0,
+      { x: hasard(-70, 70) + 'px', y: hasard(60, 140) + 'px', r: hasard(-260, 260) + 'deg', d: hasard(.6, 1) + 's' }, 1100);
+    setTimeout(() => {
+      b5.classList.remove('brise', 'gele'); b5.textContent = 'Geler';
+      b5.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.2,1.5,.4,1)' });
+      occupe.delete(b5);
+    }, 2000);
+  });
+
+  // 6. Bulle de savon
+  const b6 = $('b6'), z6 = $('z6');
+  une(b6, fin => {
+    const c = centre(b6, z6);
+    b6.classList.add('eclate');
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; part(z6, 'goutelette', c.x + c.w / 2 + Math.cos(a) * 55, c.y + c.h / 2 + Math.sin(a) * 55, 0, { x: Math.cos(a) * 40 + 'px', y: Math.sin(a) * 40 + 'px' }, 650); }
+    setTimeout(() => { b6.classList.replace('eclate', 'revient'); setTimeout(() => { b6.classList.remove('revient'); fin(); }, 720); }, 1500);
+  });
+}</script>

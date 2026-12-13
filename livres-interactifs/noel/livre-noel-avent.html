@@ -1,0 +1,204 @@
+<title>Calendrier de l'Avent de Minou</title>
+<meta name="claude:search" content="Calendrier de l'Avent interactif pour enfants en quatre langues (français, anglais, arabe, espagnol) : 24 portes à ouvrir, une par jour de décembre, avec défis, devinettes, dessins à faire et petites infos de Noël, lus à voix haute. Les portes du futur restent fermées ; un mode parent les ouvre toutes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : un calendrier de l'Avent qu'on ouvre chaque matin
+   IDEA une maison de pain d'épices : 24 petites portes en bois dans sa façade
+   PICTURE la façade elle-même, grande, avec ses portes numérotées qui pivotent
+   COLOUR nuit #12385f, pain d'épices #c98a4b, glaçage blanc, portes rouge et vert sapin, or pour le jour du jour
+   TYPE Baloo 2 + Nunito ; Noto Naskh Arabic pour l'arabe
+   LAYOUT titre et langues, façade (6 colonnes en large, 4 sur téléphone), carte du jour dessous */
+:root{color-scheme:light;--prune:#2d1b4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#12385f;color:var(--prune);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-block:20px 36px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+[dir=rtl] .cal{font-family:"Noto Naskh Arabic",Nunito,sans-serif}
+.cal{max-width:900px;margin:0 auto}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font:800 clamp(24px,4vw,36px)/1.1 "Baloo 2",sans-serif;margin:0;color:#fff}
+[dir=rtl] h1{font-family:"Noto Naskh Arabic",sans-serif}
+.langues{display:flex;gap:6px;flex-wrap:wrap}
+.langues button{font:800 14px/1 "Baloo 2",sans-serif;border:2px solid #fff;border-radius:999px;padding:7px 11px;background:transparent;cursor:pointer;color:#fff}
+.langues button[aria-pressed=true]{background:#fff;color:var(--prune)}
+.maison{position:relative;background:#c98a4b;border:4px solid var(--prune);border-radius:10px 10px 22px 22px;padding:70px 16px 18px;margin-top:60px;box-shadow:0 10px 0 #0b2440}
+.toit{position:absolute;left:-14px;right:-14px;top:-62px;height:90px;background:#8d5a2b;clip-path:polygon(50% 0,100% 100%,0 100%);border-bottom:0}
+.glacage{position:absolute;left:-10px;right:-10px;top:14px;height:26px;background:radial-gradient(circle at 12px 0,#fff 12px,transparent 13px) 0 0/24px 26px repeat-x}
+.portes{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.portes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.porte{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:600px;-webkit-tap-highlight-color:transparent}
+.porte .avant,.porte .arriere{position:absolute;inset:0;border:3px solid var(--prune);border-radius:12px 12px 6px 6px;display:grid;place-items:center;backface-visibility:hidden;transition:transform .6s cubic-bezier(.4,1.4,.5,1)}
+.porte .avant{background:var(--c);color:#fff;font:800 clamp(20px,3.4vw,30px)/1 "Baloo 2",sans-serif;transform-origin:left center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.porte .avant::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;border-radius:50%;background:#ffd60a;border:2px solid var(--prune)}
+.porte .arriere{background:#fffaf0;transform:rotateY(180deg)}
+.porte .arriere svg{width:58%;height:58%}
+.porte.ouverte .avant{transform:rotateY(-110deg)}
+.porte.ouverte .arriere{transform:rotateY(0)}
+.porte.aujourdhui .avant{outline:4px solid #ffd60a;outline-offset:2px;animation:brille 1.3s ease-in-out infinite}
+@keyframes brille{50%{box-shadow:0 0 18px #ffd60a,inset 0 -6px 0 rgba(0,0,0,.18)}}
+.porte.ferme .avant{filter:saturate(.55) brightness(.9)}
+.porte.secoue{animation:secoue .4s}
+@keyframes secoue{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.carte{margin-top:18px;background:#fffaf0;border:4px solid var(--prune);border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;box-shadow:0 8px 0 #0b2440}
+.carte .ico{width:90px;height:90px}
+.carte h2{font:800 22px/1.2 "Baloo 2",sans-serif;margin:0 0 4px}
+[dir=rtl] .carte h2{font-family:"Noto Naskh Arabic",sans-serif}
+.carte p{margin:0;font-size:clamp(17px,2.4vw,21px)}
+.carte .rep{margin-top:6px;font-weight:700;color:#c1121f}
+.carte .rep button{font:800 15px/1 "Baloo 2",sans-serif;border:2px solid var(--prune);border-radius:12px;padding:7px 12px;background:#fff;cursor:pointer}
+.outils{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px;color:#d8e8ff;font-size:14px}
+.outils button{font:800 15px/1 "Baloo 2",sans-serif;border:2px solid #fff;border-radius:12px;padding:9px 13px;background:transparent;color:#fff;cursor:pointer}
+.outils button[aria-pressed=true]{background:#fff;color:var(--prune)}
+.flocon{position:fixed;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.8;pointer-events:none;animation:tombe linear infinite}
+@keyframes tombe{to{transform:translateY(110vh)}}
+.fete{position:fixed;pointer-events:none;width:26px;height:26px;animation:fete 1.1s ease-out forwards;z-index:5}
+.fete svg{width:100%;height:100%}
+@keyframes fete{from{transform:translate(0,0) scale(.3)}to{transform:translate(var(--x),var(--y)) scale(1) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="cal">
+  <div class="tete"><h1 id="titre"></h1><div class="langues" id="langues"></div></div>
+  <div class="maison"><div class="toit"></div><div class="glacage"></div><div class="portes" id="portes"></div></div>
+  <div class="carte" id="carte"><div class="ico" id="ico"></div><div><h2 id="ctitre"></h2><p id="ctexte"></p><div class="rep" id="crep"></div></div></div>
+  <div class="outils"><span id="info"></span><button type="button" id="parent" aria-pressed="false"></button></div>
+</div>
+
+<script>{
+  const P = '#2d1b4e';
+  const L = {
+    fr: { nom: 'Français', voix: 'fr-FR', dir: 'ltr', titre: 'Le calendrier de l’Avent de Minou', parent: 'Mode parent : tout ouvrir', jour: n => `Jour ${n}`,
+      types: { defi: 'Défi', devinette: 'Devinette', dessin: 'À dessiner', info: 'Le sais-tu ?', surprise: 'Surprise !' },
+      attente: k => `Patience ! Cette porte s’ouvre dans ${k} jour${k > 1 ? 's' : ''}.`, accueil: 'Ouvre la porte du jour qui brille !', voir: 'Voir la réponse',
+      info: d => `Aujourd’hui : ${d}` },
+    en: { nom: 'English', voix: 'en-US', dir: 'ltr', titre: 'Minou’s Advent Calendar', parent: 'Parent mode: open all', jour: n => `Day ${n}`,
+      types: { defi: 'Challenge', devinette: 'Riddle', dessin: 'Draw it', info: 'Did you know?', surprise: 'Surprise!' },
+      attente: k => `Be patient! This door opens in ${k} day${k > 1 ? 's' : ''}.`, accueil: 'Open today’s shining door!', voir: 'Show the answer',
+      info: d => `Today: ${d}` },
+    ar: { nom: 'العربية', voix: 'ar-SA', dir: 'rtl', titre: 'رُزْنَامَةُ الانْتِظَارِ مَعَ مِينُو', parent: 'وَضْعُ الوَالِدَيْنِ: افْتَحْ كُلَّ الأَبْوَابِ', jour: n => `اليَوْمُ ${n}`,
+      types: { defi: 'تَحَدٍّ', devinette: 'لُغْزٌ', dessin: 'ارْسُمْ', info: 'هَلْ تَعْلَمُ؟', surprise: 'مُفَاجَأَةٌ!' },
+      attente: k => `صَبْرًا! هَذَا البَابُ يُفْتَحُ ${k === 1 ? 'غَدًا' : k === 2 ? 'بَعْدَ يَوْمَيْنِ' : k <= 10 ? `بَعْدَ ${k} أَيَّامٍ` : `بَعْدَ ${k} يَوْمًا`}.`, accueil: 'افْتَحْ بَابَ اليَوْمِ اللَّامِعَ!', voir: 'أَظْهِرِ الجَوَابَ',
+      info: d => `اليَوْمَ: ${d}` },
+    es: { nom: 'Español', voix: 'es-ES', dir: 'ltr', titre: 'El calendario de Adviento de Minou', parent: 'Modo padres: abrir todo', jour: n => `Día ${n}`,
+      types: { defi: 'Reto', devinette: 'Adivinanza', dessin: 'A dibujar', info: '¿Sabías que…?', surprise: '¡Sorpresa!' },
+      attente: k => `¡Paciencia! Esta puerta se abre en ${k} día${k > 1 ? 's' : ''}.`, accueil: '¡Abre la puerta de hoy que brilla!', voir: 'Ver la respuesta',
+      info: d => `Hoy: ${d}` }
+  };
+  // 24 jours : type, texte, réponse éventuelle (devinettes)
+  const J = [
+    ['defi', { fr: 'Fais 5 sauts de lapin !', en: 'Do 5 bunny hops!', ar: 'اقْفِزْ خَمْسَ قَفَزَاتٍ مِثْلَ الأَرْنَبِ!', es: '¡Haz 5 saltos de conejo!' }],
+    ['devinette', { fr: 'Je suis blanc et je fonds au soleil. Qui suis-je ?', en: 'I am white and I melt in the sun. Who am I?', ar: 'أَنَا أَبْيَضُ وَأَذُوبُ تَحْتَ الشَّمْسِ. مَنْ أَنَا؟', es: 'Soy blanco y me derrito al sol. ¿Quién soy?' },
+      { fr: 'Le bonhomme de neige !', en: 'The snowman!', ar: 'رَجُلُ الثَّلْجِ!', es: '¡El muñeco de nieve!' }],
+    ['dessin', { fr: 'Dessine un sapin avec 3 boules rouges.', en: 'Draw a fir tree with 3 red ornaments.', ar: 'ارْسُمْ شَجَرَةً فِيهَا ثَلَاثُ كُرَاتٍ حَمْرَاءَ.', es: 'Dibuja un árbol con 3 bolas rojas.' }],
+    ['defi', { fr: 'Dis « Joyeux Noël » à quelqu’un de ta famille.', en: 'Say “Merry Christmas” to someone in your family.', ar: 'قُلْ «مِيلَادٌ مَجِيدٌ» لِشَخْصٍ مِنْ عَائِلَتِكَ.', es: 'Dile «Feliz Navidad» a alguien de tu familia.' }],
+    ['info', { fr: 'Les rennes peuvent voir la lumière ultraviolette, invisible pour nous.', en: 'Reindeer can see ultraviolet light, which we cannot see.', ar: 'تَسْتَطِيعُ الرَّنَّةُ أَنْ تَرَى الضَّوْءَ فَوْقَ البَنَفْسَجِيِّ الَّذِي لَا نَرَاهُ.', es: 'Los renos pueden ver la luz ultravioleta, que nosotros no vemos.' }],
+    ['devinette', { fr: 'J’ai des aiguilles mais je ne couds jamais. Qui suis-je ?', en: 'I have needles but I never sew. Who am I?', ar: 'عِنْدِي إِبَرٌ لَكِنِّي لَا أَخِيطُ أَبَدًا. مَنْ أَنَا؟', es: 'Tengo agujas pero nunca coso. ¿Quién soy?' },
+      { fr: 'Le sapin !', en: 'The fir tree!', ar: 'شَجَرَةُ الصَّنَوْبَرِ!', es: '¡El abeto!' }],
+    ['defi', { fr: 'Compte jusqu’à 20 en tapant dans tes mains.', en: 'Count to 20 while clapping your hands.', ar: 'عُدَّ إِلَى عِشْرِينَ وَأَنْتَ تُصَفِّقُ.', es: 'Cuenta hasta 20 dando palmadas.' }],
+    ['dessin', { fr: 'Dessine Minou avec son bonnet rouge.', en: 'Draw Minou with his red hat.', ar: 'ارْسُمْ مِينُو بِقُبَّعَتِهِ الحَمْرَاءِ.', es: 'Dibuja a Minou con su gorro rojo.' }],
+    ['info', { fr: 'La neige paraît blanche, mais chaque flocon est fait de glace transparente.', en: 'Snow looks white, but each snowflake is made of clear ice.', ar: 'يَبْدُو الثَّلْجُ أَبْيَضَ، لَكِنَّ كُلَّ نُدْفَةٍ مَصْنُوعَةٌ مِنْ جَلِيدٍ شَفَّافٍ.', es: 'La nieve parece blanca, pero cada copo es de hielo transparente.' }],
+    ['defi', { fr: 'Range tes jouets en chantant une chanson.', en: 'Tidy up your toys while singing a song.', ar: 'رَتِّبْ أَلْعَابَكَ وَأَنْتَ تُغَنِّي أُغْنِيَةً.', es: 'Ordena tus juguetes cantando una canción.' }],
+    ['devinette', { fr: 'J’ai un nez rouge et je tire le traîneau. Qui suis-je ?', en: 'I have a red nose and I pull the sleigh. Who am I?', ar: 'عِنْدِي أَنْفٌ أَحْمَرُ وَأَجُرُّ الزَّلَّاجَةَ. مَنْ أَنَا؟', es: 'Tengo la nariz roja y tiro del trineo. ¿Quién soy?' },
+      { fr: 'Le renne !', en: 'The reindeer!', ar: 'الرَّنَّةُ!', es: '¡El reno!' }],
+    ['defi', { fr: 'Fais un gros câlin à quelqu’un que tu aimes.', en: 'Give a big hug to someone you love.', ar: 'عَانِقْ شَخْصًا تُحِبُّهُ عِنَاقًا كَبِيرًا.', es: 'Dale un gran abrazo a alguien que quieres.' }],
+    ['dessin', { fr: 'Dessine ta maison sous la neige.', en: 'Draw your house in the snow.', ar: 'ارْسُمْ بَيْتَكَ تَحْتَ الثَّلْجِ.', es: 'Dibuja tu casa bajo la nieve.' }],
+    ['info', { fr: 'Les manchots vivent dans la moitié sud de la Terre : jamais au pôle Nord !', en: 'Penguins live in the southern half of the world, never at the North Pole!', ar: 'تَعِيشُ البَطَارِيقُ فِي النِّصْفِ الجَنُوبِيِّ مِنَ الأَرْضِ، وَلَا تَعِيشُ أَبَدًا فِي القُطْبِ الشَّمَالِيِّ!', es: '¡Los pingüinos viven en la mitad sur del mundo, nunca en el Polo Norte!' }],
+    ['defi', { fr: 'Marche comme un manchot jusqu’à la cuisine.', en: 'Walk like a penguin all the way to the kitchen.', ar: 'امْشِ مِثْلَ البِطْرِيقِ حَتَّى المَطْبَخِ.', es: 'Camina como un pingüino hasta la cocina.' }],
+    ['devinette', { fr: 'Je suis toute ronde et je brille sur le sapin. Qui suis-je ?', en: 'I am round and I shine on the tree. Who am I?', ar: 'أَنَا مُسْتَدِيرَةٌ وَأَلْمَعُ عَلَى الشَّجَرَةِ. مَنْ أَنَا؟', es: 'Soy redonda y brillo en el árbol. ¿Quién soy?' },
+      { fr: 'La boule de Noël !', en: 'The Christmas ornament!', ar: 'كُرَةُ الزِّينَةِ!', es: '¡La bola de Navidad!' }],
+    ['defi', { fr: 'Trouve 3 choses rouges dans la maison.', en: 'Find 3 red things in the house.', ar: 'ابْحَثْ عَنْ ثَلَاثَةِ أَشْيَاءَ حَمْرَاءَ فِي البَيْتِ.', es: 'Encuentra 3 cosas rojas en la casa.' }],
+    ['dessin', { fr: 'Invente un cadeau magique et dessine-le.', en: 'Invent a magic present and draw it.', ar: 'تَخَيَّلْ هَدِيَّةً سِحْرِيَّةً وَارْسُمْهَا.', es: 'Inventa un regalo mágico y dibújalo.' }],
+    ['info', { fr: 'En Islande, 13 petits lutins apportent des surprises pendant les 13 nuits avant Noël.', en: 'In Iceland, 13 little elves bring surprises during the 13 nights before Christmas.', ar: 'فِي آيْسْلَنْدَا يُحْضِرُ ثَلَاثَةَ عَشَرَ قَزَمًا صَغِيرًا مُفَاجَآتٍ خِلَالَ اللَّيَالِي الثَّلَاثَ عَشْرَةَ قَبْلَ العِيدِ.', es: 'En Islandia, 13 duendecillos traen sorpresas durante las 13 noches antes de Navidad.' }],
+    ['defi', { fr: 'Dis merci à 3 personnes aujourd’hui.', en: 'Say thank you to 3 people today.', ar: 'قُلْ «شُكْرًا» لِثَلَاثَةِ أَشْخَاصٍ اليَوْمَ.', es: 'Da las gracias a 3 personas hoy.' }],
+    ['devinette', { fr: 'Plus je travaille, plus je deviens petite. Je fais de la lumière. Qui suis-je ?', en: 'The more I work, the smaller I get. I make light. Who am I?', ar: 'كُلَّمَا عَمِلْتُ صَغُرْتُ، وَأَنَا أَصْنَعُ النُّورَ. مَنْ أَنَا؟', es: 'Cuanto más trabajo, más pequeña me hago. Doy luz. ¿Quién soy?' },
+      { fr: 'La bougie !', en: 'The candle!', ar: 'الشَّمْعَةُ!', es: '¡La vela!' }],
+    ['defi', { fr: 'Danse pendant toute une chanson.', en: 'Dance for a whole song.', ar: 'ارْقُصْ طَوَالَ أُغْنِيَةٍ كَامِلَةٍ.', es: 'Baila durante una canción entera.' }],
+    ['dessin', { fr: 'Fais une carte de vœux pour ta famille.', en: 'Make a greeting card for your family.', ar: 'اصْنَعْ بِطَاقَةَ تَهْنِئَةٍ لِعَائِلَتِكَ.', es: 'Haz una tarjeta de felicitación para tu familia.' }],
+    ['surprise', { fr: 'Joyeux Noël ! Minou te fait un énorme câlin !', en: 'Merry Christmas! Minou gives you a giant hug!', ar: 'مِيلَادٌ مَجِيدٌ! مِينُو يُعَانِقُكَ عِنَاقًا كَبِيرًا!', es: '¡Feliz Navidad! ¡Minou te da un abrazo enorme!' }]
+  ];
+  const COUL = ['#c1121f', '#2f8a3a', '#1d63d8', '#9d4edd', '#e85d04', '#0f8b8d'];
+
+  // ---------- Icônes par type ----------
+  const etoile5 = (cx, cy, r, c) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="${c}" stroke="${P}" stroke-width="3" stroke-linejoin="round"/>`; };
+  const ICO = {
+    defi: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#58cc02" stroke="${P}" stroke-width="4"/><path d="M22 33l7 7 14-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    devinette: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#4cc9f0" stroke="${P}" stroke-width="4"/><text x="32" y="44" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="34" fill="#fff" stroke="${P}" stroke-width="1.5">?</text></svg>`,
+    dessin: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#ffd60a" stroke="${P}" stroke-width="4"/><path d="M20 44l4-12 18-18 8 8-18 18z" fill="#ff8fa3" stroke="${P}" stroke-width="3" stroke-linejoin="round"/></svg>`,
+    info: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#9d4edd" stroke="${P}" stroke-width="4"/><path d="M32 16a10 10 0 0 1 6 18v6h-12v-6a10 10 0 0 1 6-18z" fill="#fff3a6" stroke="${P}" stroke-width="3"/><rect x="26" y="42" width="12" height="5" rx="2" fill="#fff" stroke="${P}" stroke-width="2"/></svg>`,
+    surprise: `<svg viewBox="0 0 64 64"><rect x="12" y="24" width="40" height="32" rx="4" fill="#c1121f" stroke="${P}" stroke-width="4"/><path d="M32 24v32M12 38h40" stroke="#ffd60a" stroke-width="6"/>${etoile5(32, 14, 10, '#ffd60a')}</svg>`
+  };
+
+  // ---------- Sons et voix ----------
+  let ctx;
+  function ton(f, t, type = 'sine', v = .18, vers, dep = 0) {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const n = ctx.currentTime + dep, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, n); if (vers) o.frequency.exponentialRampToValueAtTime(vers, n + t);
+      g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + t); o.connect(g).connect(ctx.destination); o.start(n); o.stop(n + t);
+    } catch (e) {} }
+  const clochettes = () => [1568, 2093, 1760, 2349, 2093].forEach((f, i) => ton(f, .35, 'sine', .13, null, i * .11));
+  const toc = () => ton(220, .12, 'square', .08, 160);
+  const synth = window.speechSynthesis;
+  const GADGETS = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|fred|kathy|grandma|grandpa|rocko|shelley|eddy|flo|reed|sandy/i;
+  const PREFERE = /natural|neural|premium|enhanced|améliorée|siri|google|samantha|ava|allison|daniel|serena|thomas|amélie|audrey|monica|paulina|maged|tarik|laila|majed|hoda|zeina/i;
+  function voix(code) { if (!synth) return null; const c = code.slice(0, 2).toLowerCase();
+    const v = synth.getVoices().filter(x => x.lang && x.lang.toLowerCase().replace('_', '-').startsWith(c) && !GADGETS.test(x.name));
+    const note = x => (PREFERE.test(x.name) ? 4 : 0) + (x.lang.replace('_', '-').toLowerCase() === code.toLowerCase() ? 2 : 0) + (x.localService ? 1 : 0);
+    return v.sort((a, b) => note(b) - note(a))[0] || null; }
+  function parle(t) { if (!synth || !t) return; try { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = L[langue].voix; const v = voix(L[langue].voix); if (v) u.voice = v; u.pitch = 1.3; u.rate = langue === 'ar' ? .9 : .95; synth.speak(u); } catch (e) {} }
+
+  // ---------- Date du jour (locale) ----------
+  const auj = new Date();
+  // En décembre : jour du mois. Après le 24 décembre : tout est ouvert. Avant décembre : rien (sauf mode parent).
+  const jourDec = auj.getMonth() === 11 ? auj.getDate() : (auj.getMonth() < 11 ? 0 : 31);
+  let langue = (() => { const l = (navigator.language || 'en').slice(0, 2).toLowerCase(); return ['fr', 'en', 'ar', 'es'].includes(l) ? l : 'en'; })(), parent = false, ouvertes = new Set(), courant = 0;
+  try { JSON.parse(localStorage.getItem('minou-avent') || '[]').forEach(n => ouvertes.add(n)); } catch (e) {}
+  const garder = () => { try { localStorage.setItem('minou-avent', JSON.stringify([...ouvertes])); } catch (e) {} };
+
+  // ---------- Affichage ----------
+  const $ = id => document.getElementById(id);
+  function textes() {
+    const Lg = L[langue];
+    document.documentElement.dir = Lg.dir; document.documentElement.lang = langue;
+    $('titre').textContent = Lg.titre; $('parent').textContent = Lg.parent; $('parent').setAttribute('aria-pressed', parent);
+    $('langues').innerHTML = Object.entries(L).map(([k, v]) => `<button type="button" data-l="${k}" aria-pressed="${k === langue}">${v.nom}</button>`).join('');
+    const d = auj.toLocaleDateString({ fr: 'fr-FR', en: 'en-US', ar: 'ar', es: 'es-ES' }[langue], { day: 'numeric', month: 'long' });
+    $('info').textContent = Lg.info(d);
+    montrer(courant);
+  }
+  function portes() {
+    $('portes').innerHTML = J.map((j, i) => { const n = i + 1, libre = parent || n <= jourDec;
+      return `<button type="button" class="porte ${ouvertes.has(n) ? 'ouverte' : ''} ${n === jourDec && !ouvertes.has(n) ? 'aujourdhui' : ''} ${libre ? '' : 'ferme'}" data-n="${n}" style="--c:${COUL[i % COUL.length]}" aria-label="${n}">
+        <span class="arriere">${ICO[j[0]]}</span><span class="avant">${n}</span></button>`; }).join('');
+  }
+  function montrer(n) {
+    const Lg = L[langue];
+    if (!n) { $('ico').innerHTML = ICO.surprise; $('ctitre').textContent = Lg.titre; $('ctexte').textContent = Lg.accueil; $('crep').innerHTML = ''; return; }
+    const [type, txt, rep] = J[n - 1];
+    $('ico').innerHTML = ICO[type]; $('ctitre').textContent = `${Lg.jour(n)} · ${Lg.types[type]}`; $('ctexte').textContent = txt[langue];
+    $('crep').innerHTML = rep ? `<button type="button" id="voirRep">${Lg.voir}</button>` : '';
+    if (rep) $('voirRep').addEventListener('click', () => { $('crep').textContent = rep[langue]; parle(rep[langue]); ton(988, .3, 'triangle', .16); });
+  }
+  function fete() {
+    const cs = ['#ffd60a', '#ff4d8d', '#4cc9f0', '#58cc02'];
+    for (let i = 0; i < 16; i++) { const e = document.createElement('span'); e.className = 'fete';
+      e.innerHTML = `<svg viewBox="0 0 64 64">${etoile5(32, 32, 28, cs[i % 4])}</svg>`;
+      e.style.left = (innerWidth / 2 - 13) + 'px'; e.style.top = (innerHeight / 2 - 13) + 'px';
+      const a = i / 16 * Math.PI * 2; e.style.setProperty('--x', Math.cos(a) * 220 + 'px'); e.style.setProperty('--y', Math.sin(a) * 180 + 'px');
+      document.body.appendChild(e); setTimeout(() => e.remove(), 1150); }
+  }
+  $('portes').addEventListener('click', e => {
+    const b = e.target.closest('.porte'); if (!b) return;
+    const n = +b.dataset.n, libre = parent || n <= jourDec;
+    if (!libre) { b.classList.remove('secoue'); void b.offsetWidth; b.classList.add('secoue'); toc();
+      const k = jourDec ? n - jourDec : n; $('ico').innerHTML = ICO.surprise; $('ctitre').textContent = L[langue].jour(n); $('ctexte').textContent = L[langue].attente(Math.max(1, k)); $('crep').innerHTML = ''; parle(L[langue].attente(Math.max(1, k))); return; }
+    b.classList.add('ouverte'); b.classList.remove('aujourdhui');
+    if (!ouvertes.has(n)) { ouvertes.add(n); garder(); clochettes(); if (n === 24) fete(); }
+    courant = n; montrer(n); parle(J[n - 1][1][langue]);
+  });
+  $('langues').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; langue = b.dataset.l; textes(); if (courant) parle(J[courant - 1][1][langue]); });
+  $('parent').addEventListener('click', () => { parent = !parent; portes(); textes(); });
+  for (let i = 0; i < 18; i++) { const f = document.createElement('span'); f.className = 'flocon'; f.style.left = (i * 5.7) % 100 + 'vw'; f.style.animationDuration = 7 + (i % 6) + 's'; f.style.animationDelay = -(i * .9) + 's'; f.style.width = f.style.height = 4 + (i % 4) * 2 + 'px'; document.body.appendChild(f); }
+  window.__cal = { jourDec };
+  portes(); textes();
+}</script>

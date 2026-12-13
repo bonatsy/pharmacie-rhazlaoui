@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strategy Club</title><style>*{box-sizing:border-box}body{background:#f9f1dd;color:#22234b;margin:auto;max-width:1060px;padding:3vw;font:20px/1.45 Georgia}h1{font-size:clamp(30px,5vw,55px);letter-spacing:-.04em;line-height:1.06;margin:15px 0}button,select,summary,small{font:600 16px system-ui}small{letter-spacing:2px;color:#95384e}button,select{background:#252759;color:white;border:0;border-radius:14px;padding:14px;margin:5px;cursor:pointer}button:hover,button:focus-visible{outline:4px solid #ee7852}button span{display:block;color:#ffda87;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:17px}.grid button{background:none;padding:0;margin:0}.grid button:hover{transform:translateY(-3px)}svg{width:100%;display:block;border-radius:15px;box-shadow:0 8px 18px #27204125}article{display:grid;grid-template-columns:1fr 1.5fr;gap:5%;align-items:center}nav,footer{margin-top:20px;border-top:1px solid #bfb79c;padding-top:10px}nav button,select,footer button{background:#fff;color:#22234b;font-size:14px}select{max-width:185px}details{margin:15px 0;font:16px/1.6 system-ui}summary{cursor:pointer}p{white-space:pre-line}.meter{display:inline-block;padding:12px 22px;border-radius:30px;background:#f9cd69;margin:4px;font:bold 17px system-ui}#paper{display:none}@media(max-width:620px){article{display:block}article svg{max-width:200px;margin:0 auto 20px}body{padding:20px}button{margin-left:0}}@page{size:letter;margin:.65in}@media print{body{background:white;padding:0;font-size:16pt}body>*{display:none}body #paper{display:block}section{break-after:page;white-space:pre-line}section:last-child{break-after:auto}section svg{width:90%;margin:auto}h1{font-size:26pt}}</style><main id="page"></main><nav hidden id="bar"><button onclick="read()">▶ Read aloud</button><button onclick="stopVoice()">Stop</button><select aria-label="Voice" id="voices"></select><select aria-label="Speed" id="speed"><option value=".94">Story pace</option><option value=".8">Slow</option><option value="1">Normal</option></select><button onclick="printStory()">Print activity book</button><span id="statusText" role="status"></span></nav><aside id="paper"></aside><script>
+const panel=document.getElementById('page'),bar=document.getElementById('bar'),paper=document.getElementById('paper')
+const synth=window.speechSynthesis, picker=document.getElementById("voices"),speed=document.getElementById("speed"),msg=document.getElementById("statusText")
+let serial=0, voices=[], timer, active
+function listVoices(){
+ const last=picker.value
+ voices=(synth?.getVoices()||[]).filter(v=>/^en[-_]/i.test(v.lang)&&!/Bonnes nouvelles|Bouffon|Bulles|Cloches|Mauvaises nouvelles|Murmure|Orgue|Trinoïdes|Violoncelles|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Eddy|Flo |Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Superstar|Ralph|Rocko|Sandy|Shelley|Trinoids|Whisper|Zarvox/i.test(v.name))
+ const rank=v=>(/en[-_]US/i.test(v.lang)?0:20)+(/premium|natural|enhanced|premium|améliorée/i.test(v.name)?0:/Google US English/i.test(v.name)?1:/Samantha/i.test(v.name)?2:5)
+ voices.sort((a,b)=>rank(a)-rank(b))
+ picker.replaceChildren(...voices.map(v=>new Option(v.name+' · '+v.lang,v.voiceURI)))
+ if(voices.some(v=>v.voiceURI===last))picker.value=last
+ if(!voices.length)picker.add(new Option('English (device default)',''))
+}
+function stopVoice(){serial++;clearTimeout(timer);synth?.cancel();active=null;msg.textContent=''}
+function read(){
+ stopVoice()
+ if(!synth){msg.textContent='Voice unavailable';return}
+ const token=serial,voice=voices.find(v=>v.voiceURI===picker.value)
+ const parts=[panel.querySelector('h1').textContent,...phrases(panel.querySelector('p').textContent),...choixLus()].filter(Boolean)
+ function next(){
+ if(token!==serial)return
+ if(!parts.length){msg.textContent='';active=null;return}
+ let line=parts.shift()
+ const u=active=new SpeechSynthesisUtterance(line)
+ if(voice)u.voice=voice
+ u.lang=voice?.lang||'en-US';u.rate=Number(speed.value)
+ u.onstart=()=>{if(token===serial)msg.textContent='Reading…'}
+ u.onend=()=>{if(token===serial)timer=setTimeout(next,260)}
+ u.onerror=e=>{if(token===serial)msg.textContent='Playback failed. Try another voice.'}
+ synth.speak(u)
+ }
+ msg.textContent='Starting…';next()
+}
+
+function phrases(t){return t.replace(/([.!?][”"’]?)\s+(?=[A-Z“])/g,'$1\n').split(/\n+/)}
+const MOTS={'🌲':' tree ','❄️':' snowflake ','❄':' snowflake ','💧':' water drop ','🟥':' red ','🟦':' blue ','↑':' up ','←':' left ','→':' right ','••':' two dots ','—':' line ','•':' pause ','○':'','·':' and '}
+function dicible(t){for(const k in MOTS)t=t.split(k).join(MOTS[k]);return t.replace(/\s+/g,' ').trim()}
+function choixLus(){const b=[...panel.querySelectorAll('button[data-choix]')].map(x=>dicible(x.dataset.choix));return b.length?['Choose: '+b.join(', or ')+'.']:[]}
+let audio;function son(ok){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const t=audio.currentTime;(ok?[523,659,784]:[330,262]).forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(.18,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.3);o.connect(g).connect(audio.destination);o.start(t+i*.11);o.stop(t+i*.11+.32)})}catch(e){}}
+picker.onchange=speed.onchange=()=>{if(active)read()}
+synth?.addEventListener('voiceschanged',listVoices);listVoices()
+function art(i,title,age){
+let [sky,sea,sun,leaf]=['21316a c73754 ffb745 07968c','772460 15549b ffcb45 00a99a','14356d 983773 ff9161 119ba0','1a5050 e04752 ffd468 885ab6','47328c 168ac4 ffcbd8 00bfc4','23205c 0b6586 ffad39 d5477d','512767 b92953 ffd253 149782','11505e f07856 ffe879 05a891','483086 ed4779 ffcc48 26aab6','502260 e75246 ffb342 169893','162d6d bf377a ffd369 13abab','29255e 268dc6 ffa086 6db762','502272 096d87 ffc755 eb5d71','092558 533eaf ff8873 27b395'][i].split(' ').map(c=>'#'+c)
+let w=title.split(' '),cut=1;for(let k=1;k<w.length;k++)if(Math.max(w.slice(0,k).join(' ').length,w.slice(k).join(' ').length)<Math.max(w.slice(0,cut).join(' ').length,w.slice(cut).join(' ').length))cut=k
+let lines=[w.slice(0,cut).join(' '),w.slice(cut).join(' ')]
+let icon=[
+'<path d="M-27 0L-48-40V-77M-48-49L-76-67M-38-22L-78-30M27 0L48-40V-77M48-49L76-67M38-22L78-30" stroke="#733827" stroke-width="9" fill="none"/><path d="M-30 5Q-88-28-67 5Q-55 25-30 23M30 5Q88-28 67 5Q55 25 30 23" fill="#ffad89"/><ellipse cy="21" rx="48" ry="56" fill="#bb5a35"/><ellipse cy="47" rx="35" ry="24" fill="#ffdaa0"/><g fill="#301e38"><circle cx="-20" cy="15" r="6"/><circle cx="20" cy="15" r="6"/></g><ellipse cy="37" rx="17" ry="12" fill="#ea2646"/>',
+'<path d="M-76 57V-15L0-68 76-15V57Z" fill="#ed4855"/><path d="M-88-9L0-76 88-9" stroke="white" stroke-width="16" fill="none"/><path d="M-20 57V3H20V57M-60 4H-36V28H-60ZM36 4H60V28H36Z" fill="#ffdf6a"/><circle cy="-28" r="16" fill="#16a8a1"/>',
+'<path d="M-88 40V-52H-14V-5H74V40Z" fill="#eb3941"/><path d="M-98-52H0M38-12V-46M22-46H55" stroke="#242957" stroke-width="13"/><path d="M-73-39H-31V-9H-73Z" fill="#81ebdf"/><g stroke="#303471" stroke-width="10" fill="#ffdb5b"><circle cx="-52" cy="40" r="24"/><circle cy="40" r="17"/><circle cx="46" cy="40" r="17"/></g><g fill="white"><circle cx="42" cy="-66" r="11"/><circle cx="68" cy="-84" r="16"/></g>',
+'<rect x="-61" y="-27" width="122" height="92" rx="7" fill="#ef4354"/><path d="M-70-35H70V-9H-70Z" fill="#b12c69"/><path d="M0 65V-33Q-70-92-43-39Q-27-25 0-33Q70-92 43-39Q27-25 0-33" fill="none" stroke="#ffdb4f" stroke-width="15"/>',
+'<path d="M-72 65V-19H-28V-48H28V-19H72V65Z" fill="#e3ffff"/><path d="M-84-19L-52-65-20-19M-35-48L0-94 35-48M20-19L52-65 84-19" fill="#5285fb"/><path d="M-16 65V34Q0 6 16 34V65M-56 2H-44V21H-56ZM44 2H56V21H44Z" fill="#63419c"/>',
+'<circle r="69" fill="#fff6cc" stroke="#cf326b" stroke-width="13"/><path d="M0-55V-44M55 0H44M0 55V44M-55 0H-44M-26-28L0 0V-40" stroke="#222550" stroke-width="8" fill="none"/><circle r="8" fill="#f65744"/>',
+'<path d="M-18-44V-57A18 18 0 0 1 18-57V-44M-50-35H50L36 56H-36Z" stroke="#342650" fill="none" stroke-width="10"/><path d="M-62-33L0-70 62-33M-55 66H55L37 46H-37Z" fill="#ee4056"/><path d="M0 42Q-32 26 5-19Q0 3 17 12Q25 32 0 42" fill="#ff6634"/>',
+'<path d="M-90 0H90L58 52H-52Z" fill="#ff4252"/><path d="M-10-5V-80L-82-5Z" fill="#fffbee"/><path d="M0-5V-65L64-5Z" fill="#46c7d4"/><g fill="#a52a6b"><circle cx="22" cy="2" r="21"/><circle cx="46" cy="2" r="18"/></g>',
+'<path d="M0-76L63-22 0 53-63-22Z" fill="#fc5061"/><path d="M0-76V53L63-22Z" fill="#269dbc"/><path d="M-63-22H63M0 53Q41 60 4 88" fill="none" stroke="white" stroke-width="5"/>',
+'<circle r="68" fill="#d0692d" stroke="#a24332" stroke-width="10"/><circle r="51" fill="#ffb949"/><path d="M-20 26Q-45-4-18-10L-32-48Q-8-53 0-16Q11-53 30-48L18-9Q45 0 20 26Z" fill="#fff5cd"/><circle cx="-11" r="4"/><circle cx="11" r="4"/>',
+'<path d="M-75 40L-5-60 65 50Z" fill="#47b6b5"/><path d="M-34-18L-5-60 22-18Z" fill="white"/><path d="M-86 57Q-20 33 0 53T92 48" stroke="#26377a" stroke-width="16" fill="none"/>',
+'<path d="M-72 54L-48-57-10-33 46-65 77 33 17 66Z" fill="#fff6dc"/><path d="M-54 25Q-16-56 4 4T52-28" fill="none" stroke="#c2475b" stroke-width="9" stroke-dasharray="9 6"/>',
+'<circle cx="-14" cy="-14" r="53" stroke="#3b2149" stroke-width="15" fill="#8deaff"/><path d="M22 22L70 70" stroke="#fb4154" stroke-width="26"/><path d="M-40-17L-18 3 14-34" fill="none" stroke="white" stroke-width="10"/>',
+'<circle r="65" fill="#433191"/><path d="M-60-20L0 30 60-20M0 30V-62M0 30V65" fill="none" stroke="#81f1d7" stroke-width="9"/><g fill="#fff8d9"><circle cx="-56" cy="-20" r="15"/><circle cy="-56" r="15"/><circle cx="56" cy="-20" r="15"/><circle cy="33" r="15"/></g>'][i]
+return '<svg viewBox="0 0 360 480" role="img" aria-label="'+title+'" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="480" fill="'+sky+'"/><circle cx="180" cy="273" r="115" fill="'+sun+'"/><path fill="'+leaf+'" d="M0 225Q80 238 150 393L360 232V480H0Z"/><path fill="'+sea+'" d="M0 326Q118 423 360 300V480H0Z"/>'+Array.from({length:22},(_,k)=>'<circle cx="'+((k*73+12)%360)+'" cy="'+(162+k*11)+'" r="'+(k%4+1)+'" fill="#fff" opacity=".65"/>').join('')+'<g transform="translate(180 270)" stroke-linejoin="round" stroke-linecap="round">'+icon+'</g><g fill="#fffbed" text-anchor="middle"><text x="180" y="36" font-family="sans-serif" font-size="12" letter-spacing="3">'+(i<7?'WINTER READING':'STRATEGY')+' CLUB   /   0'+(i%7+1)+'</text>'+lines.map((l,j)=>'<text x="180" y="'+(91+43*j)+'" font-family="Georgia,serif" font-size="'+Math.min(39,535/l.length)+'" font-weight="bold">'+l+'</text>').join('')+'<rect x="106" y="413" width="148" height="39" rx="20" fill="'+sky+'"/><text x="180" y="439" font-family="sans-serif" font-size="17">AGES '+age+'</text></g></svg>'}
+const library=[{"id":4,"title":"The Island of Ink","age":"10–11","skill":"Conservation","a":12,"b":11,"x":"ink drops","y":"hours","intro":"When the tide goes out, a new island appears on Sol’s map. When the tide comes in, every unmarked path vanishes. A survey boat waits offshore.","goal":"Record six landmarks before the tide covers them. Ink cannot be refilled.","end":"At high tide the island vanished. Sol held up the map. All six paths stayed put.","ask":"Can you keep two drops for a signature?","turns":[{"name":"Jetty","line":"A stamp is quick. A thin outline takes patience.","o":[["Stamp",3,0,"A square of blue sank into the paper."],["Trace",1,2,"You traced the gaps between planks."]]},{"name":"Cliff","line":"Shade the rock face or draw contour lines.","o":[["Shade",4,1,"The cliff looked like velvet."],["Contour",1,3,"Every ledge found its place."]]},{"name":"Pools","line":"Show each pool with a dot or use a single numbered mark and a written note.","o":[["Dots",3,1,"Sol counted the dots twice."],["Note",1,2,"The note curled along the margin."]]},{"name":"Orchard","line":"Print a leaf or record the grove boundary.","o":[["Print",3,0,"A leaf vein made a tiny river."],["Boundary",1,3,"The last tree leaned over the line."]]},{"name":"Caves","line":"A heavy arrow is easy to spot. A small cross-reference needs an index.","o":[["Arrow",3,1,"The mark nearly touched the shore."],["Index",1,2,"Sol numbered the page."]]},{"name":"Harbor","line":"A bright border will show the boat crew where to land. A measured grid works too.","o":[["Border",3,1,"Blue framed the water."],["Grid",1,3,"The captain checked the coordinates."]]}]}]
+let b,path=[]
+function cover(d){return art(d.id+7,d.title,d.age)}
+function shelf(){stopVoice();bar.hidden=true;panel.innerHTML='<small>FIELD BOOKS   /   AGES 6–13</small><h1>Strategy Club</h1><p>Pick a cover. Try a plan. See what changes.</p><div class="grid"></div>';library.forEach((d,i)=>panel.lastChild.insertAdjacentHTML('beforeend','<button onclick="openStory('+i+')">'+cover(d)+'</button>'));scrollTo(0,0)}
+function openStory(i){stopVoice();b=library[i];path=[];bar.hidden=false;panel.innerHTML='<article>'+cover(b)+'<div><small>'+b.skill.toUpperCase()+'</small><h1>'+b.title+'</h1><p>'+b.intro+'\n\n'+b.goal+'</p><button onclick="turn([])">Start the mission →</button></div></article>';foot();scrollTo(0,0)}
+function foot(){panel.insertAdjacentHTML('beforeend','<footer><button onclick="openStory(library.indexOf(b))">Book cover</button>'+(library.length>1?'<button onclick="shelf()">All 7 books</button>':'')+'</footer>')}
+function un(k,w){return k+' '+(k===1?w.replace(/s$/,''):w)}
+function cost(o){return un(o[1],b.x)+' · '+un(o[2],b.y)}
+function state(d,p){let a=d.a,c=d.b;let notes=p.map((k,j)=>{let o=d.turns[j].o[k];a-=o[1];c-=o[2];return o[3]});return {a,c,notes,fail:a<0||c<0,done:p.length===d.turns.length}}
+function turn(p){stopVoice();if(p.length>path.length){const z=state(b,p);if(z.fail||z.done)son(z.done&&!z.fail)}path=p;let {a,c,notes,fail,done}=state(b,p),i=p.length,t=b.turns[i],last=notes.at(-1)||'',title=fail?'Time to rethink':done?'Mission complete':t.name
+let story=fail?'You need '+[a<0?un(-a,b.x).replace(' ',' more '):'',c<0?un(-c,b.y).replace(' ',' more '):''].filter(Boolean).join(' and ')+'. Go back one move or try a different route.':last+'\n\n'+(done?b.end+'\n\n'+b.ask:t.line)
+panel.innerHTML='<small>'+b.title+' / '+i+' OF '+b.turns.length+' MOVES</small><h1>'+title+'</h1><div class="meter">'+b.x+' · '+Math.max(0,a)+'</div><div class="meter">'+b.y+' · '+Math.max(0,c)+'</div><p>'+story.trim()+'</p>'
+if(!done&&!fail)t.o.forEach((o,k)=>panel.insertAdjacentHTML('beforeend','<button data-choix="'+o[0]+' for '+cost(o)+'" onclick="turn([...path,'+k+'])">'+o[0]+'<span>'+cost(o)+'</span></button>'))
+if(i)panel.insertAdjacentHTML('beforeend','<div><button onclick="turn(path.slice(0,-1))">↶ Undo</button><button onclick="turn([])">Restart</button></div>')
+panel.insertAdjacentHTML('beforeend','<details><summary>Plan ahead · see all costs</summary>'+b.turns.map((z,j)=>'<p><b>'+(j+1)+'. '+z.name+'</b><br>'+z.o.map((o,k)=>(p[j]===k?'✓ ':'')+o[0]+' · '+cost(o)).join('<br>')+'</p>').join('')+'</details>')
+foot();scrollTo(0,0)}
+function printStory(){stopVoice();paper.innerHTML='<section>'+cover(b)+'</section><section><h1>'+b.title+'</h1>'+b.intro+'\n\n'+b.goal+'\n\nStart with '+b.a+' '+b.x+' and '+b.b+' '+b.y+'. Subtract the cost of each choice. If either total falls below zero, undo a choice.</section>'+b.turns.map((z,j)=>'<section>CHAPTER '+(j+1)+'<h1>'+z.name+'</h1>'+z.line+'\n\n'+z.o.map(o=>'○ '+o[0]+'   /   '+cost(o)+'\n'+o[3]).join('\n\n')+'\n\nLeft over: ______ '+b.x+'   ______ '+b.y+'\n\nMy reason: ______________________________</section>').join('')+'<section><h1>Mission complete</h1>'+b.end+'\n\n'+b.ask+'\n\nMy next plan: ___________________________</section>';window.print()}
+if(library.length===1)document.title=library[0].title+' · Strategy Club';library.length===1?openStory(0):shelf()
+</script></html>
