@@ -1,0 +1,202 @@
+<title>Minou et la balle rouge</title>
+<meta name="claude:search" content="Livre interactif pour enfants en cinq pages : le chat Minou cherche sa balle rouge. À chaque page, on touche les objets du dessin (porte, panier, buisson, grenouille, arbre) qui s’ouvrent et révèlent le texte de l’histoire ; quand tout est trouvé, la page se tourne. Album jeunesse animé, histoire à toucher.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : un album jeunesse qu’on touche
+   IDEA un vrai livre ouvert : une grande illustration, des rabats qui s’ouvrent, le texte écrit là où ça s’ouvre
+   PICTURE la scène de la page, grande, avec ses objets à toucher qui respirent doucement
+   COLOUR papier crème #fff8e8, contours prune #2d1b4e, couleurs de chaque décor (chambre, jardin, mare, forêt)
+   TYPE Baloo 2 (titres, bulles) + Nunito (récit)
+   LAYOUT livre centré : scène en haut (4:3), récit dessous, flèches et compteur de surprises ; même ordre sur téléphone */
+:root{color-scheme:light;--prune:#2d1b4e;--papier:#fff8e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3e3c3;color:var(--prune);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-block:24px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.livre{max-width:880px;margin:0 auto;background:var(--papier);border:4px solid var(--prune);border-radius:28px;box-shadow:0 10px 0 var(--prune);padding:18px;perspective:1600px}
+.tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 6px 10px}
+h1{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif;margin:0}
+.num{font:800 16px/1 "Baloo 2",sans-serif;opacity:.7;white-space:nowrap}
+.page{position:relative;transform-origin:left center;transition:transform .55s ease-in,opacity .55s}
+.page.tourne{transform:rotateY(-80deg);opacity:0}
+.page.arrive{animation:arrive .55s ease-out}
+@keyframes arrive{from{transform:rotateY(70deg);opacity:0;transform-origin:right center}to{transform:none;opacity:1}}
+.scene{position:relative;width:100%;aspect-ratio:4/3;border:3px solid var(--prune);border-radius:20px;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.touche{cursor:pointer;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.touche:not(.vu){animation:respire 1.6s ease-in-out infinite}
+@keyframes respire{50%{filter:drop-shadow(0 0 6px #fff7a8) drop-shadow(0 0 3px #ffd60a)}}
+.touche{outline:none}
+.bulle{position:absolute;max-width:46%;background:#fff;border:3px solid var(--prune);border-radius:18px;padding:8px 12px;font:700 clamp(13px,2.1vw,17px)/1.3 Nunito,sans-serif;box-shadow:0 4px 0 var(--prune);transform:scale(.3);opacity:0;transition:all .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;z-index:2}
+.bulle.vue{transform:scale(1);opacity:1}
+.recit{min-height:86px;margin:14px 6px 8px;font-size:clamp(17px,2.4vw,20px)}
+.recit p{margin:0 0 6px}
+.recit .nouveau{animation:apparait .5s ease-out}
+@keyframes apparait{from{opacity:0;transform:translateY(8px)}}
+.bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 6px}
+.bas button{font:800 18px/1 "Baloo 2",sans-serif;border:3px solid var(--prune);border-radius:16px;padding:12px 18px;cursor:pointer;background:#fff;color:var(--prune);box-shadow:0 5px 0 var(--prune);transition:transform .08s,box-shadow .08s}
+.bas button:active{transform:translateY(5px);box-shadow:0 0 0 var(--prune)}
+.bas button:disabled{opacity:.35;cursor:default}
+#suivant.pret{background:#58cc02;color:#fff;animation:appelle 1s ease-in-out infinite}
+@keyframes appelle{50%{transform:scale(1.06)}}
+.compte{font:800 16px/1.2 "Baloo 2",sans-serif;text-align:center}
+.compte i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--prune);margin:0 2px;vertical-align:-2px}
+.compte i.ok{background:#ffd60a}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="livre">
+  <div class="tete"><h1>Minou et la balle rouge</h1><span class="num" id="num">Page 1 sur 5</span></div>
+  <div class="page" id="page">
+    <div class="scene" id="scene"></div>
+    <div class="recit" id="recit"></div>
+  </div>
+  <div class="bas">
+    <button type="button" id="precedent">Retour</button>
+    <span class="compte" id="compte"></span>
+    <button type="button" id="suivant">Page suivante</button>
+  </div>
+</div>
+
+<script>{
+  // ---------- Dessins réutilisés ----------
+  const P = '#2d1b4e';
+  const minou = (x, y, s = 1, joyeux = false) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-38 -10 L-30 -52 L-8 -30 Z M38 -10 L30 -52 L8 -30 Z" fill="#f4a259" stroke="${P}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="46" ry="38" fill="#f4a259" stroke="${P}" stroke-width="4"/>
+    <ellipse cx="-16" cy="-4" rx="5" ry="7" fill="${P}"/><ellipse cx="16" cy="-4" rx="5" ry="7" fill="${P}"/>
+    <ellipse cx="0" cy="9" rx="6" ry="4" fill="#ec6fa7"/>
+    ${joyeux ? `<path d="M-12 16 Q0 30 12 16 Z" fill="${P}"/>` : `<path d="M-8 17 Q0 22 8 17" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/>`}
+    <ellipse cx="-28" cy="12" rx="7" ry="4" fill="#ff9fb8"/><ellipse cx="28" cy="12" rx="7" ry="4" fill="#ff9fb8"/></g>`;
+  const balle = (x, y, r = 16) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#ef3b3b" stroke="${P}" stroke-width="4"/><path d="M${x - r * .5} ${y - r * .4} q${r * .3} -${r * .3} ${r * .6} -${r * .2}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+
+  // ---------- L’histoire : chaque page a un décor et des surprises ----------
+  // Une surprise : id du groupe SVG, texte de la bulle, position de la bulle (%), phrase du récit, son
+  const pages = [
+    { intro: 'Ce matin, Minou le chat se réveille dans sa chambre. Il veut jouer… mais où est sa balle rouge ?',
+      decor: `<rect width="400" height="300" fill="#ffe8c7"/><rect y="230" width="400" height="70" fill="#d9a06b" stroke="${P}" stroke-width="4"/>
+        <rect x="250" y="40" width="80" height="70" rx="8" fill="#9ee3ff" stroke="${P}" stroke-width="4"/><path d="M290 40v70M250 75h80" stroke="${P}" stroke-width="4"/>
+        <g id="s-porte" class="touche" tabindex="0" style="transform-origin:58px 150px"><rect x="20" y="70" width="80" height="160" rx="8" fill="#b5651d" stroke="${P}" stroke-width="4"/><circle cx="86" cy="155" r="6" fill="#ffd60a" stroke="${P}" stroke-width="3"/></g>
+        <g id="s-panier" class="touche" tabindex="0"><path d="M250 200 h110 l-12 42 h-86 z" fill="#e8b04b" stroke="${P}" stroke-width="4" stroke-linejoin="round"/>
+          <path id="couvercle" d="M246 200 q59 -34 118 0 z" fill="#f2c66d" stroke="${P}" stroke-width="4" style="transition:transform .5s;transform-origin:246px 200px"/></g>
+        <g id="s-minou" class="touche" tabindex="0">${minou(170, 205)}</g>`,
+      surprises: [
+        { id: 's-minou', bulle: 'Miaou ! Bonjour, je suis Minou !', x: 30, y: 30, recit: 'Minou s’étire et dit bonjour à tout le monde.', son: 'miaou' },
+        { id: 's-panier', bulle: 'Le panier est vide… pas de balle ici !', x: 52, y: 40, recit: 'Il regarde dans son panier : la balle n’y est pas.', son: 'pop', ouvre: g => g.querySelector('#couvercle').style.transform = 'rotate(-35deg)' },
+        { id: 's-porte', bulle: 'La porte s’ouvre sur le jardin…', x: 4, y: 6, recit: 'Tiens, la porte du jardin est ouverte ! Peut-être que la balle a roulé dehors ?', son: 'grince', ouvre: g => g.style.transform = 'scaleX(.25)' } ] },
+
+    { intro: 'Minou sort dans le jardin. Les fleurs sentent bon, et quelque chose bouge dans le buisson…',
+      decor: `<rect width="400" height="300" fill="#bfe9ff"/><circle cx="340" cy="56" r="30" fill="#ffd60a" stroke="${P}" stroke-width="4"/>
+        <rect y="210" width="400" height="90" fill="#7ed37a" stroke="${P}" stroke-width="4"/>
+        <g id="s-buisson" class="touche" tabindex="0" style="transform-origin:100px 230px"><circle cx="70" cy="205" r="38" fill="#3fa34d" stroke="${P}" stroke-width="4"/><circle cx="118" cy="195" r="44" fill="#4cb85a" stroke="${P}" stroke-width="4"/><circle cx="158" cy="212" r="30" fill="#3fa34d" stroke="${P}" stroke-width="4"/>
+          <g id="oiseau" style="transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform:translateY(40px);opacity:0"><ellipse cx="118" cy="150" rx="20" ry="16" fill="#4cc9f0" stroke="${P}" stroke-width="4"/><path d="M136 150 l12 -4 l-12 8 z" fill="#ffb703" stroke="${P}" stroke-width="3"/><circle cx="124" cy="145" r="3" fill="${P}"/></g></g>
+        <g id="s-fleur" class="touche" tabindex="0" style="transform-origin:300px 240px"><path d="M300 240 v-50" stroke="#2f8a3a" stroke-width="5"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="300" cy="172" rx="10" ry="18" fill="#ff7eb6" stroke="${P}" stroke-width="3" transform="rotate(${a} 300 190)"/>`).join('')}<circle cx="300" cy="190" r="10" fill="#ffd60a" stroke="${P}" stroke-width="3"/></g>
+        ${minou(220, 240, .8)}`,
+      surprises: [
+        { id: 's-fleur', bulle: 'Bzz ! Une abeille butine la fleur.', x: 50, y: 18, recit: 'Une jolie fleur rose fait coucou à Minou.', son: 'bzz', ouvre: g => g.style.transform = 'rotate(-12deg)' },
+        { id: 's-buisson', bulle: 'Cui-cui ! J’ai vu ta balle rouler vers la mare !', x: 6, y: 8, recit: 'Dans le buisson, un petit oiseau bleu a vu la balle filer vers la mare.', son: 'cuicui',
+          ouvre: g => { const o = g.querySelector('#oiseau'); o.style.opacity = 1; o.style.transform = 'translateY(0)'; } } ] },
+
+    { intro: 'Minou court jusqu’à la mare. L’eau brille au soleil, et une grenouille se repose sur un nénuphar.',
+      decor: `<rect width="400" height="300" fill="#c9f2ff"/><rect y="150" width="400" height="150" fill="#7ed37a"/>
+        <g id="s-eau" class="touche" tabindex="0"><ellipse cx="210" cy="225" rx="170" ry="58" fill="#3fa9f5" stroke="${P}" stroke-width="4"/>
+          <g id="poisson" style="transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform:translateY(30px);opacity:0"><ellipse cx="290" cy="220" rx="22" ry="13" fill="#ff9f43" stroke="${P}" stroke-width="3"/><path d="M310 220 l14 -10 v20 z" fill="#ff9f43" stroke="${P}" stroke-width="3"/><circle cx="280" cy="216" r="3" fill="${P}"/></g></g>
+        <ellipse cx="140" cy="228" rx="40" ry="14" fill="#2f8a3a" stroke="${P}" stroke-width="4"/>
+        <g id="s-grenouille" class="touche" tabindex="0"><ellipse cx="140" cy="208" rx="30" ry="22" fill="#5cc25a" stroke="${P}" stroke-width="4"/><circle cx="124" cy="188" r="10" fill="#5cc25a" stroke="${P}" stroke-width="4"/><circle cx="156" cy="188" r="10" fill="#5cc25a" stroke="${P}" stroke-width="4"/><circle cx="124" cy="188" r="4" fill="${P}"/><circle cx="156" cy="188" r="4" fill="${P}"/><path d="M128 212 q12 10 24 0" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/></g>
+        ${minou(330, 150, .7)}`,
+      surprises: [
+        { id: 's-eau', bulle: 'Blop ! Un poisson sort la tête de l’eau.', x: 52, y: 44, recit: 'Un petit poisson orange fait des bulles pour dire bonjour.', son: 'blop',
+          ouvre: g => { const p = g.querySelector('#poisson'); p.style.opacity = 1; p.style.transform = 'translateY(0)'; } },
+        { id: 's-grenouille', bulle: 'Croâ ! La balle est partie vers le grand chêne !', x: 4, y: 20, recit: 'La grenouille saute de joie : elle a vu la balle rebondir jusqu’au grand chêne.', son: 'croa', ouvre: g => g.style.transform = 'translateY(-30px)' } ] },
+
+    { intro: 'Voici le grand chêne de la forêt. Il y a un trou tout rond dans son tronc… Qui habite là ?',
+      decor: `<rect width="400" height="300" fill="#ffe7b3"/><rect y="235" width="400" height="65" fill="#8bc34a" stroke="${P}" stroke-width="4"/>
+        <rect x="150" y="110" width="80" height="130" fill="#8d5a2b" stroke="${P}" stroke-width="4"/>
+        <circle cx="190" cy="80" r="80" fill="#3fa34d" stroke="${P}" stroke-width="4"/><circle cx="130" cy="110" r="44" fill="#4cb85a" stroke="${P}" stroke-width="4"/><circle cx="252" cy="108" r="46" fill="#4cb85a" stroke="${P}" stroke-width="4"/>
+        <g id="s-trou" class="touche" tabindex="0"><ellipse cx="190" cy="170" rx="22" ry="26" fill="#3b2412" stroke="${P}" stroke-width="4"/>
+          <g id="ecureuil" style="transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform:translateY(20px) scale(.6);transform-origin:190px 175px;opacity:0"><circle cx="190" cy="165" r="16" fill="#e0812e" stroke="${P}" stroke-width="3"/><circle cx="184" cy="161" r="3" fill="${P}"/><circle cx="196" cy="161" r="3" fill="${P}"/><path d="M178 152 l-4 -10 l9 6 M202 152 l4 -10 l-9 6" fill="#e0812e" stroke="${P}" stroke-width="3"/>${balle(190, 188, 10)}</g></g>
+        <g id="s-gland" class="touche" tabindex="0" style="transform-origin:300px 250px"><ellipse cx="300" cy="250" rx="11" ry="14" fill="#c98a3c" stroke="${P}" stroke-width="3"/><path d="M288 242 q12 -14 24 0 z" fill="#7a4a1f" stroke="${P}" stroke-width="3"/></g>
+        ${minou(80, 225, .75)}`,
+      surprises: [
+        { id: 's-gland', bulle: 'Un gland est tombé de l’arbre. Toc !', x: 56, y: 56, recit: 'Toc ! Un gland tombe juste devant le nez de Minou.', son: 'toc', ouvre: g => g.style.transform = 'rotate(30deg)' },
+        { id: 's-trou', bulle: 'Coucou ! Je suis l’écureuil. J’ai gardé ta balle pour toi !', x: 40, y: 6, recit: 'Un écureuil sort du trou : il tient la balle rouge ! Il l’avait mise à l’abri.', son: 'victoire',
+          ouvre: g => { const e = g.querySelector('#ecureuil'); e.style.opacity = 1; e.style.transform = 'translateY(-10px) scale(1)'; } } ] },
+
+    { intro: 'Minou a retrouvé sa balle ! Il dit merci à l’écureuil, à la grenouille et à l’oiseau. Tout le monde joue ensemble.',
+      decor: `<rect width="400" height="300" fill="#ffe7f1"/><rect y="230" width="400" height="70" fill="#8bc34a" stroke="${P}" stroke-width="4"/>
+        <g id="s-fete" class="touche" tabindex="0">${minou(200, 175, 1.1, true)}<g id="balle-fin" style="transition:transform .7s cubic-bezier(.3,1.6,.5,1)">${balle(300, 214, 20)}</g></g>
+        <path d="M30 40 q40 30 80 0 q40 30 80 0 q40 30 80 0 q40 30 80 0" fill="none" stroke="${P}" stroke-width="3"/>
+        ${['#ff4d8d', '#ffd60a', '#4cc9f0', '#58cc02', '#9d4edd', '#ff9f1c', '#ff4d8d', '#4cc9f0'].map((c, i) => `<path d="M${42 + i * 44} ${44 + (i % 2) * 6} l10 22 l10 -22 z" fill="${c}" stroke="${P}" stroke-width="2"/>`).join('')}`,
+      surprises: [
+        { id: 's-fete', bulle: 'Merci mes amis ! On joue tous ensemble ?', x: 4, y: 24, recit: 'Et Minou lance sa balle à tous ses nouveaux amis. Fin !', son: 'victoire', ouvre: g => g.querySelector('#balle-fin').style.transform = 'translate(-60px,-120px)' } ] }
+  ];
+
+  // ---------- Sons fabriqués par le navigateur ----------
+  let ctx;
+  function ton(f, t, type = 'sine', v = .22, vers, dep = 0) {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const n = ctx.currentTime + dep, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, n); if (vers) o.frequency.exponentialRampToValueAtTime(vers, n + t);
+      g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + t);
+      o.connect(g).connect(ctx.destination); o.start(n); o.stop(n + t);
+    } catch (e) {}
+  }
+  const sons = {
+    miaou: () => { ton(700, .15, 'sine', .2, 900); ton(900, .35, 'sine', .2, 500, .14); },
+    pop: () => ton(300, .12, 'sine', .25, 900),
+    grince: () => ton(180, .5, 'sawtooth', .07, 320),
+    bzz: () => ton(220, .5, 'sawtooth', .05, 240),
+    cuicui: () => { ton(2200, .08, 'sine', .15, 2800); ton(2400, .1, 'sine', .15, 3000, .12); },
+    blop: () => ton(250, .15, 'sine', .25, 700),
+    croa: () => ton(180, .35, 'sawtooth', .12, 90),
+    toc: () => ton(900, .08, 'sine', .3),
+    victoire: () => [523, 659, 784, 1047].forEach((f, i) => ton(f, .28, 'triangle', .2, null, i * .1))
+  };
+
+  // ---------- Mécanique du livre ----------
+  const $ = id => document.getElementById(id);
+  let n = 0, trouves = new Set();
+  function afficher() {
+    const pg = pages[n];
+    trouves = new Set();
+    $('num').textContent = `Page ${n + 1} sur ${pages.length}`;
+    $('scene').innerHTML = `<svg viewBox="0 0 400 300" role="img" aria-label="Illustration de la page ${n + 1}">${pg.decor}</svg>`;
+    $('recit').innerHTML = '';
+    const p = document.createElement('p'); p.textContent = pg.intro; p.className = 'nouveau'; $('recit').appendChild(p);
+    for (const s of pg.surprises) {
+      const g = $('scene').querySelector('#' + s.id);
+      const b = document.createElement('div'); b.className = 'bulle'; b.textContent = s.bulle;
+      b.style.left = s.x + '%'; b.style.top = s.y + '%'; $('scene').appendChild(b);
+      const ouvrir = () => {
+        b.classList.add('vue'); g.classList.add('vu');
+        if (s.ouvre) s.ouvre(g);
+        (sons[s.son] || (() => {}))();
+        if (!trouves.has(s.id)) {
+          trouves.add(s.id);
+          const r = document.createElement('p'); r.textContent = s.recit; r.className = 'nouveau'; $('recit').appendChild(r);
+          majCompte();
+        }
+      };
+      g.addEventListener('click', ouvrir);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(); } });
+    }
+    majCompte();
+  }
+  function majCompte() {
+    const tot = pages[n].surprises.length, fait = trouves.size;
+    $('compte').innerHTML = pages[n].surprises.map((s, i) => `<i class="${i < fait ? 'ok' : ''}"></i>`).join('') + `<br>${fait} surprise${fait > 1 ? 's' : ''} sur ${tot}`;
+    const fin = n === pages.length - 1;
+    $('suivant').textContent = fin ? 'Relire' : 'Page suivante';
+    $('suivant').classList.toggle('pret', fait === tot);
+    $('precedent').disabled = n === 0;
+  }
+  function aller(k) {
+    const page = $('page');
+    page.classList.add('tourne');
+    setTimeout(() => { n = k; afficher(); page.classList.remove('tourne'); page.classList.add('arrive'); setTimeout(() => page.classList.remove('arrive'), 560); }, 520);
+  }
+  $('suivant').addEventListener('click', () => aller(n === pages.length - 1 ? 0 : n + 1));
+  $('precedent').addEventListener('click', () => { if (n > 0) aller(n - 1); });
+  afficher();
+}</script>
