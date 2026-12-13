@@ -20,3 +20,15 @@ de l'appareil (Web Speech API), rendue aiguë et rapide ; une hauteur par person
 Limites : la voix dépend de l'appareil (iPhone, Mac, Android sonnent différemment) ; rendu « enfant »
 approximatif. Pour une vraie voix d'enfant de synthèse, il faudrait un service payant (ElevenLabs, en défaut
 de paiement) : pas de dépense tant que la contrainte budgétaire tient.
+
+## Livre-énigme intelligent « Minou et le trésor » (13/12/2026)
+Fichier `livre-enigmes.html`, en ligne : https://claude.ai/artifact/LIEN_ENIGMES
+Décision de Baounna : direction C, pour tout le monde, « très intelligente ».
+- 4 langues : français, anglais, arabe (droite à gauche, entièrement vocalisé, à faire relire), espagnol.
+- 5 types d'énigmes **fabriquées à l'infini** : compter (avec crabes-pièges aux niveaux hauts), trouver l'intrus
+  (forme puis seulement la couleur), compléter une suite (AB → ABC, AAB → ABB, ABCD, AABB), ranger par taille
+  (3 à 5 boîtes, écarts de plus en plus petits), choisir le chemin (3 à 4 chemins, rochers plus petits).
+- **Cerveau adaptatif** : 2 réussites du premier coup → niveau supérieur (1 à 10) ; 2 erreurs → indice parlé ;
+  3 erreurs → on redescend d'un niveau. Les types se débloquent avec le niveau.
+- Voix d'enfant de l'appareil dans la langue choisie ; sons ; étoiles à 5 branches.
+- Test : enfant parfait 18 énigmes = niveaux 1→10, les 5 types vus ; 3 erreurs = 10→9 ; 390 et 1280 px ; 0 erreur.

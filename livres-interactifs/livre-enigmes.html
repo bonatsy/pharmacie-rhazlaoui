@@ -1,0 +1,287 @@
+<title>Minou et le trésor</title>
+<meta name="claude:search" content="Livre-énigme interactif pour enfants en quatre langues (français, anglais, arabe, espagnol) : Minou le chat cherche un trésor en résolvant des énigmes fabriquées à l'infini qui s'adaptent au niveau de l'enfant : compter, trouver l'intrus, compléter une suite, ranger par taille, choisir le bon chemin. On touche les réponses, avec voix d'enfant, sons drôles et indices.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : un livre-jeu joyeux qu'on touche
+   IDEA une carte au trésor : cinq étapes, chacune une énigme, de facile à difficile
+   PICTURE la scène de l'énigme, grande, avec les réponses à toucher dessinées dedans
+   COLOUR papier crème #fff8e8, contours prune #2d1b4e, couleurs franches ; or pour les étoiles gagnées
+   TYPE Baloo 2 + Nunito ; Noto Naskh Arabic pour l'arabe
+   LAYOUT livre centré : barre de langues et de niveaux, scène 4:3, question, boutons ; même ordre sur téléphone */
+:root{color-scheme:light;--prune:#2d1b4e;--papier:#fff8e8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#cdeefd;color:var(--prune);font:18px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding-block:20px 36px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+[dir=rtl] body,[dir=rtl] .livre{font-family:"Noto Naskh Arabic",Nunito,sans-serif}
+.livre{max-width:860px;margin:0 auto;background:var(--papier);border:4px solid var(--prune);border-radius:28px;box-shadow:0 10px 0 var(--prune);padding:16px}
+.haut{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font:800 clamp(22px,3.6vw,32px)/1.15 "Baloo 2",sans-serif;margin:0}
+[dir=rtl] h1{font-family:"Noto Naskh Arabic",sans-serif}
+.langues{display:flex;gap:6px;flex-wrap:wrap}
+.langues button{font:800 14px/1 "Baloo 2",sans-serif;border:2px solid var(--prune);border-radius:999px;padding:7px 11px;background:#fff;cursor:pointer;color:var(--prune)}
+.langues button[aria-pressed=true]{background:var(--prune);color:#fff}
+.niveaux{display:flex;gap:6px;justify-content:center;margin:4px 0 10px}
+.niveaux span{width:34px;height:34px;display:grid;place-items:center}
+.niveaux svg{width:100%;height:100%}
+.scene{position:relative;width:100%;aspect-ratio:4/3;border:3px solid var(--prune);border-radius:20px;overflow:hidden;background:#fff}
+.scene svg.dessin{position:absolute;inset:0;width:100%;height:100%}
+.choix{transform-box:fill-box;transform-origin:center;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.choix:hover{transform:translateY(-4px)}
+.choix.non{animation:non .45s}
+@keyframes non{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.choix.oui{animation:oui .6s}
+@keyframes oui{40%{transform:scale(1.25)}}
+.choix.fait{opacity:.35}
+.question{font:800 clamp(19px,2.8vw,24px)/1.3 "Baloo 2",sans-serif;margin:12px 6px 4px;text-align:center}
+[dir=rtl] .question{font-family:"Noto Naskh Arabic",sans-serif}
+.reaction{min-height:30px;text-align:center;font-weight:700;margin:2px 6px 8px}
+.bas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bas button{font:800 17px/1 "Baloo 2",sans-serif;border:3px solid var(--prune);border-radius:16px;padding:12px 18px;background:#fff;color:var(--prune);cursor:pointer;box-shadow:0 5px 0 var(--prune);transition:transform .08s,box-shadow .08s}
+[dir=rtl] .bas button{font-family:"Noto Naskh Arabic",sans-serif}
+.bas button:active{transform:translateY(5px);box-shadow:0 0 0 var(--prune)}
+#suite{background:#58cc02;color:#fff}
+#suite[hidden]{display:none}
+.fete{position:absolute;pointer-events:none;width:28px;height:28px;animation:fete 1s ease-out forwards}
+.fete svg{width:100%;height:100%;display:block}
+@keyframes fete{from{transform:translate(0,0) scale(.3)}to{transform:translate(var(--x),var(--y)) scale(1) rotate(200deg);opacity:0}}
+.etat{text-align:center;font:800 16px/1.2 "Baloo 2",sans-serif;margin:0 0 8px}
+[dir=rtl] .etat{font-family:"Noto Naskh Arabic",sans-serif}
+.jauge{display:inline-block;width:120px;height:12px;border:2px solid var(--prune);border-radius:999px;vertical-align:-1px;margin:0 6px;overflow:hidden;background:#fff}
+.jauge b{display:block;height:100%;background:linear-gradient(90deg,#58cc02,#ffd60a,#ff4d8d);transition:width .4s}
+.note{max-width:860px;margin:14px auto 0;font-size:14px;opacity:.75}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="livre" id="livre">
+  <div class="haut">
+    <h1 id="titre"></h1>
+    <div class="langues" id="langues"></div>
+  </div>
+  <div class="niveaux" id="niveaux"></div>
+  <p class="etat" id="etat"></p>
+  <div class="scene" id="scene"></div>
+  <p class="question" id="question"></p>
+  <p class="reaction" id="reaction" aria-live="polite"></p>
+  <div class="bas">
+    <button type="button" id="ecoute"></button>
+    <button type="button" id="indice"></button>
+    <button type="button" id="suite" hidden></button>
+  </div>
+</div>
+<p class="note">Démonstration. Le livre fabrique les énigmes et ajuste la difficulté (niveau 1 à 10) selon les réussites. L'arabe est entièrement vocalisé et doit être relu par une personne avant publication. Les voix sont celles de l'appareil, rendues aiguës.</p>
+
+<script>{
+  const P = '#2d1b4e';
+  // ---------- Textes en quatre langues (l'arabe est entièrement vocalisé) ----------
+  const T = {
+    fr: { nom: 'Français', voix: 'fr-FR', dir: 'ltr', titre: 'Minou et le trésor',
+      q: { compter: 'Combien de poissons dans l’eau ?', intrus: 'Lequel est différent des autres ?', suite: 'Qu’est-ce qui vient ensuite ?', ordre: 'Touche les boîtes de la plus petite à la plus grande.', chemin: 'Quel chemin mène Minou au trésor ?' },
+      ind: { compter: 'Compte-les avec ton doigt, un par un.', intrus: 'Regarde la forme et la couleur : un seul n’est pas pareil.', suite: 'Regarde comment les couleurs se répètent.', ordre: 'Commence par la toute petite boîte.', chemin: 'Les rochers bloquent le passage. Cherche le chemin sans rocher.' },
+      bravo: ['Bravo !', 'Super !', 'Génial !', 'Trop fort !', 'Incroyable !'], oups: 'Oups ! Essaie encore.', indice: 'Indice', ecoute: 'Écouter', suite: 'Énigme suivante',
+      niveau: 'Niveau', monte: 'Tu passes au niveau supérieur !', descend: 'On essaie un peu plus facile.', etoiles: 'étoiles' },
+    en: { nom: 'English', voix: 'en-US', dir: 'ltr', titre: 'Minou and the Treasure',
+      q: { compter: 'How many fish are in the water?', intrus: 'Which one is different?', suite: 'What comes next?', ordre: 'Tap the boxes from smallest to biggest.', chemin: 'Which path takes Minou to the treasure?' },
+      ind: { compter: 'Count them with your finger, one by one.', intrus: 'Look at shape and colour: only one is not the same.', suite: 'Look at how the colours repeat.', ordre: 'Start with the tiny box.', chemin: 'Rocks block the way. Find the path with no rock.' },
+      bravo: ['Well done!', 'Super!', 'Amazing!', 'You did it!', 'Fantastic!'], oups: 'Oops! Try again.', indice: 'Hint', ecoute: 'Listen', suite: 'Next riddle',
+      niveau: 'Level', monte: 'Level up!', descend: 'Let’s try an easier one.', etoiles: 'stars' },
+    ar: { nom: 'العربية', voix: 'ar-SA', dir: 'rtl', titre: 'مِينُو وَالكَنْزُ',
+      q: { compter: 'كَمْ سَمَكَةً فِي المَاءِ؟', intrus: 'أَيُّهَا مُخْتَلِفٌ عَنِ البَاقِي؟', suite: 'مَاذَا يَأْتِي بَعْدَ ذَلِكَ؟', ordre: 'المَسِ الصَّنَادِيقَ مِنَ الأَصْغَرِ إِلَى الأَكْبَرِ.', chemin: 'أَيُّ طَرِيقٍ يُوصِلُ مِينُو إِلَى الكَنْزِ؟' },
+      ind: { compter: 'عُدَّهَا بِإِصْبَعِكَ وَاحِدَةً وَاحِدَةً.', intrus: 'انْظُرْ إِلَى الشَّكْلِ وَاللَّوْنِ: وَاحِدٌ فَقَطْ لَيْسَ مِثْلَ البَقِيَّةِ.', suite: 'انْظُرْ كَيْفَ تَتَكَرَّرُ الأَلْوَانُ.', ordre: 'ابْدَأْ بِالصُّنْدُوقِ الصَّغِيرِ جِدًّا.', chemin: 'الصُّخُورُ تَسُدُّ الطَّرِيقَ. ابْحَثْ عَنِ الطَّرِيقِ الَّذِي لَيْسَ فِيهِ صَخْرَةٌ.' },
+      bravo: ['أَحْسَنْتَ!', 'رَائِعٌ!', 'مُمْتَازٌ!', 'أَنْتَ بَطَلٌ!', 'مُدْهِشٌ!'], oups: 'أُوبْس! حَاوِلْ مَرَّةً أُخْرَى.', indice: 'تَلْمِيحٌ', ecoute: 'اسْتَمِعْ', suite: 'اللُّغْزُ التَّالِي',
+      niveau: 'المُسْتَوَى', monte: 'انْتَقَلْتَ إِلَى المُسْتَوَى التَّالِي!', descend: 'لِنُجَرِّبْ لُغْزًا أَسْهَلَ.', etoiles: 'نُجُومٌ' },
+    es: { nom: 'Español', voix: 'es-ES', dir: 'ltr', titre: 'Minou y el tesoro',
+      q: { compter: '¿Cuántos peces hay en el agua?', intrus: '¿Cuál es diferente?', suite: '¿Qué viene después?', ordre: 'Toca las cajas de la más pequeña a la más grande.', chemin: '¿Qué camino lleva a Minou al tesoro?' },
+      ind: { compter: 'Cuéntalos con el dedo, uno por uno.', intrus: 'Mira la forma y el color: solo uno no es igual.', suite: 'Mira cómo se repiten los colores.', ordre: 'Empieza por la caja más pequeña.', chemin: 'Las rocas bloquean el paso. Busca el camino sin roca.' },
+      bravo: ['¡Muy bien!', '¡Súper!', '¡Genial!', '¡Lo lograste!', '¡Increíble!'], oups: '¡Uy! Inténtalo otra vez.', indice: 'Pista', ecoute: 'Escuchar', suite: 'Siguiente adivinanza',
+      niveau: 'Nivel', monte: '¡Subes de nivel!', descend: 'Probemos una más fácil.', etoiles: 'estrellas' }
+  };
+
+  // ---------- Hasard et outils ----------
+  const H = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const melange = t => { const a = t.slice(); for (let i = a.length - 1; i > 0; i--) { const j = H(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const COUL = ['#ef3b3b', '#3b82f6', '#22c55e', '#ffd60a', '#9d4edd', '#ff9f1c'];
+
+  // ---------- Dessins ----------
+  const chat = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-34 -8 L-26 -46 L-6 -26 Z M34 -8 L26 -46 L6 -26 Z" fill="#f4a259" stroke="${P}" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse rx="42" ry="34" fill="#f4a259" stroke="${P}" stroke-width="4"/>
+    <ellipse cx="-14" cy="-4" rx="5" ry="7" fill="${P}"/><ellipse cx="14" cy="-4" rx="5" ry="7" fill="${P}"/>
+    <ellipse cy="8" rx="5" ry="3.5" fill="#ec6fa7"/><path d="M-10 15 Q0 24 10 15" fill="none" stroke="${P}" stroke-width="3" stroke-linecap="round"/></g>`;
+  const poisson = (x, y, c, s = 1, inv = false) => `<g transform="translate(${x} ${y}) scale(${inv ? -s : s} ${s})"><path d="M18 0 l14 -10 v20 z" fill="${c}" stroke="${P}" stroke-width="3" stroke-linejoin="round"/><ellipse rx="20" ry="12" fill="${c}" stroke="${P}" stroke-width="3"/><circle cx="-9" cy="-3" r="3" fill="${P}"/></g>`;
+  const forme = (f, x, y, r, c) => f === 'rond' ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${P}" stroke-width="4"/>`
+    : f === 'carre' ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="8" fill="${c}" stroke="${P}" stroke-width="4"/>`
+    : `<path d="M${x} ${y - r} L${x + r} ${y + r * .8} L${x - r} ${y + r * .8} Z" fill="${c}" stroke="${P}" stroke-width="4" stroke-linejoin="round"/>`;
+  const etoile = (c = '#ffd60a') => `<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="${c}" stroke="${P}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const choix = (rep, inner) => `<g class="choix" data-rep="${rep}" tabindex="0" role="button">${inner}</g>`;
+
+  // ---------- Générateurs : chaque type fabrique une énigme selon le niveau (1 à 10) ----------
+  const GEN = {
+    compter(niv) {
+      const nb = Math.min(2 + niv, 10), places = [];
+      while (places.length < nb) { const p = [H(40, 360), H(95, 205)]; if (places.every(q => Math.hypot(q[0] - p[0], q[1] - p[1]) > 50)) places.push(p); }
+      // Aux niveaux élevés, on ajoute des intrus (crabes) qu'il ne faut pas compter
+      const crabes = niv >= 6 ? H(1, 2) : 0;
+      let decor = `<rect width="400" height="300" fill="#c9f2ff"/><rect y="70" width="400" height="160" fill="#3fa9f5" stroke="${P}" stroke-width="4"/>`;
+      places.forEach(([x, y], i) => decor += poisson(x, y, COUL[i % COUL.length], niv >= 4 ? .85 : 1, i % 2 === 1));
+      for (let c = 0; c < crabes; c++) decor += `<g transform="translate(${H(60, 340)} 218)"><ellipse rx="16" ry="10" fill="#ff6b6b" stroke="${P}" stroke-width="3"/><path d="M-16 -2 l-8 -8 M16 -2 l8 -8" stroke="${P}" stroke-width="3"/></g>`;
+      const opts = melange([nb, nb - 1, nb + 1].filter(v => v > 0)).slice(0, 3);
+      opts.forEach((v, i) => decor += choix('n' + v, `<circle cx="${110 + i * 90}" cy="265" r="28" fill="#fff" stroke="${P}" stroke-width="4"/><text x="${110 + i * 90}" y="277" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="32" fill="${P}">${v}</text>`));
+      return { type: 'compter', dessin: decor, bonne: ['n' + nb] };
+    },
+    intrus(niv) {
+      const n = niv <= 3 ? 3 : niv <= 6 ? 4 : 5;
+      const formes = ['rond', 'carre', 'tri'];
+      const base = { f: formes[H(0, 2)], c: COUL[H(0, 5)] };
+      // Facile : la forme change. Difficile : seule la couleur change, ou seule l'orientation (poisson retourné)
+      const mode = niv <= 3 ? 'forme' : niv <= 7 ? (H(0, 1) ? 'forme' : 'couleur') : 'couleur';
+      const autre = mode === 'forme' ? { f: formes.filter(x => x !== base.f)[H(0, 1)], c: base.c } : { f: base.f, c: COUL.filter(x => x !== base.c)[H(0, 4)] };
+      const k = H(0, n - 1), pas = 360 / n;
+      let decor = `<rect width="400" height="300" fill="#fff0d6"/>${chat(200, 70, .7)}`;
+      for (let i = 0; i < n; i++) { const it = i === k ? autre : base; decor += choix(i === k ? 'intrus' : 'pareil' + i, forme(it.f, 20 + pas / 2 + i * pas, 205, n >= 5 ? 26 : 30, it.c)); }
+      return { type: 'intrus', dessin: decor, bonne: ['intrus'] };
+    },
+    suite(niv) {
+      // Motifs de plus en plus subtils : AB, ABC, AAB, ABB, ABCD
+      const motifs = niv <= 3 ? ['AB'] : niv <= 6 ? ['ABC', 'AAB'] : ['ABB', 'ABCD', 'AABB'];
+      const m = motifs[H(0, motifs.length - 1)];
+      const lettres = [...new Set(m)], c = melange(COUL).slice(0, lettres.length), carte = Object.fromEntries(lettres.map((l, i) => [l, c[i]]));
+      const longueur = Math.min(m.length * 2 + (niv >= 5 ? 1 : 0), 7);
+      const suiteL = Array.from({ length: longueur + 1 }, (_, i) => m[i % m.length]);
+      const bonne = carte[suiteL[longueur]];
+      const pas = 340 / (longueur + 1);
+      let decor = `<rect width="400" height="300" fill="#f3eaff"/>`;
+      suiteL.slice(0, longueur).forEach((l, i) => decor += `<circle cx="${30 + pas / 2 + i * pas}" cy="100" r="${Math.min(24, pas / 2 - 4)}" fill="${carte[l]}" stroke="${P}" stroke-width="4"/>`);
+      const xq = 30 + pas / 2 + longueur * pas;
+      decor += `<circle cx="${xq}" cy="100" r="${Math.min(24, pas / 2 - 4)}" fill="#fff" stroke="${P}" stroke-width="4" stroke-dasharray="6 5"/><text x="${xq}" y="111" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="28" fill="${P}">?</text>`;
+      const opts = melange([bonne, ...melange(COUL.filter(x => x !== bonne)).slice(0, niv >= 6 ? 3 : 2)]);
+      const pasO = 360 / opts.length;
+      opts.forEach((col, i) => decor += choix(col === bonne ? 'ok' : 'x' + i, `<circle cx="${20 + pasO / 2 + i * pasO}" cy="225" r="32" fill="${col}" stroke="${P}" stroke-width="4"/>`));
+      return { type: 'suite', dessin: decor, bonne: ['ok'] };
+    },
+    ordre(niv) {
+      const n = niv <= 3 ? 3 : niv <= 6 ? 4 : 5;
+      // Aux niveaux élevés, les tailles sont proches : il faut bien regarder
+      const ecart = niv <= 4 ? 18 : niv <= 7 ? 12 : 8;
+      const tailles = Array.from({ length: n }, (_, i) => 30 + i * ecart);
+      const pos = melange(tailles), pas = 360 / n;
+      let decor = `<rect width="400" height="300" fill="#e6fbd8"/><rect y="240" width="400" height="60" fill="#8bc34a" stroke="${P}" stroke-width="4"/>`;
+      pos.forEach((t, i) => { const x = 20 + pas / 2 + i * pas;
+        decor += choix('t' + t, `<rect x="${x - t / 2}" y="${240 - t}" width="${t}" height="${t}" rx="6" fill="${COUL[(i + 1) % 6]}" stroke="${P}" stroke-width="4"/><path d="M${x - t / 2} ${240 - t * .6} h${t}" stroke="${P}" stroke-width="3"/>`); });
+      return { type: 'ordre', dessin: decor, ordre: tailles.map(t => 't' + t) };
+    },
+    chemin(niv) {
+      const n = niv <= 4 ? 3 : 4;
+      const ys = n === 3 ? [55, 150, 245] : [40, 115, 190, 265];
+      const libre = H(0, n - 1);
+      let decor = `<rect width="400" height="300" fill="#fff3c4"/>${chat(55, 150, .55)}
+        <g transform="translate(350 150)"><rect x="-28" y="-16" width="56" height="38" rx="6" fill="#b5651d" stroke="${P}" stroke-width="4"/><path d="M-28 -16 q28 -24 56 0" fill="#d9893a" stroke="${P}" stroke-width="4"/><rect x="-6" y="-3" width="12" height="12" rx="2" fill="#ffd60a" stroke="${P}" stroke-width="3"/></g>`;
+      ys.forEach((y, i) => {
+        const d = `M88 150 C150 ${y} 260 ${y} 318 150`;
+        // Niveau élevé : le rocher est petit et placé près du bout, plus difficile à voir
+        const rx = niv >= 7 ? H(240, 270) : H(180, 220), rocTaille = niv >= 7 ? 12 : 20;
+        const t = .5, cy = (1 - t) ** 3 * 150 + 3 * (1 - t) ** 2 * t * y + 3 * (1 - t) * t ** 2 * y + t ** 3 * 150;
+        decor += choix(i === libre ? 'ok' : 'r' + i, `<path d="${d}" fill="none" stroke="${P}" stroke-width="18" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${COUL[i]}" stroke-width="11" stroke-linecap="round"/>
+          ${i === libre ? '' : `<ellipse cx="${rx}" cy="${niv >= 7 ? y + (150 - y) * .35 : cy}" rx="${rocTaille + 4}" ry="${rocTaille}" fill="#8d8d8d" stroke="${P}" stroke-width="4"/>`}`);
+      });
+      return { type: 'chemin', dessin: decor, bonne: ['ok'] };
+    }
+  };
+  // Les types se débloquent avec le niveau
+  const typesPour = niv => niv <= 2 ? ['compter', 'intrus'] : niv <= 4 ? ['compter', 'intrus', 'suite'] : ['compter', 'intrus', 'suite', 'ordre', 'chemin'];
+
+  // ---------- Sons et voix ----------
+  let ctx;
+  function ton(f, t, type = 'sine', v = .2, vers, dep = 0) {
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const n = ctx.currentTime + dep, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, n); if (vers) o.frequency.exponentialRampToValueAtTime(vers, n + t);
+      g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.001, n + t); o.connect(g).connect(ctx.destination); o.start(n); o.stop(n + t);
+    } catch (e) {} }
+  const sonBravo = () => [523, 659, 784, 1047].forEach((f, i) => ton(f, .25, 'triangle', .2, null, i * .09));
+  const sonMonte = () => [523, 784, 1047, 1319, 1568].forEach((f, i) => ton(f, .2, 'square', .08, null, i * .07));
+  const sonOups = () => { ton(330, .18, 'square', .1, 220); ton(260, .25, 'square', .1, 160, .18); };
+  const synth = window.speechSynthesis;
+  function parle(txt) {
+    if (!synth || !txt) return;
+    try { synth.cancel(); const u = new SpeechSynthesisUtterance(txt), L = T[langue];
+      u.lang = L.voix; const v = synth.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(L.voix.slice(0, 2)));
+      if (v) u.voice = v; u.pitch = 1.7; u.rate = langue === 'ar' ? .95 : 1.05; synth.speak(u); } catch (e) {} }
+
+  // ---------- Le cerveau : adapte le niveau à l'enfant ----------
+  const $ = id => document.getElementById(id);
+  let langue = 'fr', niveau = 1, serie = 0, essais = 0, etoiles = 0, actuelle = null, dernierType = '', ordreFait = [], resolue = false;
+  function suivante() {
+    const types = typesPour(niveau).filter(t => t !== dernierType);
+    const type = types[H(0, types.length - 1)]; dernierType = type;
+    actuelle = GEN[type](niveau);
+  }
+  function majEtat() {
+    const L = T[langue];
+    $('etat').innerHTML = `${L.niveau} ${niveau} <span class="jauge"><b style="width:${niveau * 10}%"></b></span> ${etoiles} ${L.etoiles}`;
+    $('niveaux').innerHTML = Array.from({ length: 5 }, (_, i) => `<span>${etoile(i < serie % 5 || (serie && serie % 5 === 0) ? '#ffd60a' : '#ffffff')}</span>`).join('');
+  }
+  function textes() {
+    const L = T[langue];
+    document.documentElement.dir = L.dir; document.documentElement.lang = langue;
+    $('titre').textContent = L.titre; $('ecoute').textContent = L.ecoute; $('indice').textContent = L.indice; $('suite').textContent = L.suite;
+    $('langues').innerHTML = Object.entries(T).map(([k, v]) => `<button type="button" data-l="${k}" aria-pressed="${k === langue}">${v.nom}</button>`).join('');
+    if (actuelle) $('question').textContent = L.q[actuelle.type];
+    majEtat();
+  }
+  function fete() {
+    const s = $('scene'), cs = ['#ffd60a', '#ff4d8d', '#4cc9f0', '#58cc02'];
+    for (let i = 0; i < 12; i++) { const e = document.createElement('span'); e.className = 'fete'; e.innerHTML = etoile(cs[i % 4]);
+      e.style.left = (s.clientWidth / 2 - 14) + 'px'; e.style.top = (s.clientHeight / 2 - 14) + 'px';
+      const a = i / 12 * Math.PI * 2; e.style.setProperty('--x', Math.cos(a) * 160 + 'px'); e.style.setProperty('--y', Math.sin(a) * 110 + 'px');
+      s.appendChild(e); setTimeout(() => e.remove(), 1050); }
+  }
+  function reussi() {
+    if (resolue) return; resolue = true;
+    const L = T[langue];
+    etoiles++;
+    let msg = L.bravo[H(0, L.bravo.length - 1)];
+    // Réussi du premier coup : la série monte ; 2 réussites de suite sans erreur = niveau supérieur
+    if (essais === 0) { serie++; if (serie % 2 === 0 && niveau < 10) { niveau++; msg += ' ' + L.monte; setTimeout(sonMonte, 450); } }
+    $('reaction').textContent = msg; sonBravo(); fete(); parle(msg); $('suite').hidden = false; majEtat();
+  }
+  function rate(g) {
+    essais++; g.classList.remove('non'); void g.getBoundingClientRect(); g.classList.add('non'); sonOups();
+    const L = T[langue]; $('reaction').textContent = L.oups; parle(L.oups); serie = 0;
+    if (essais === 2) setTimeout(montrerIndice, 900);
+    // Trois erreurs : on redescend d'un niveau pour la prochaine énigme
+    if (essais === 3 && niveau > 1) { niveau--; setTimeout(() => { $('reaction').textContent = T[langue].descend; parle(T[langue].descend); }, 2600); }
+    majEtat();
+  }
+  function montrerIndice() { const t = T[langue].ind[actuelle.type]; $('reaction').textContent = t; parle(t); }
+  function afficher() {
+    essais = 0; ordreFait = []; resolue = false; $('reaction').textContent = ''; $('suite').hidden = true;
+    suivante();
+    $('scene').innerHTML = `<svg class="dessin" viewBox="0 0 400 300">${actuelle.dessin}</svg>`;
+    textes();
+    $('scene').querySelectorAll('.choix').forEach(g => {
+      const agir = () => {
+        if (resolue) return;
+        const r = g.dataset.rep;
+        if (actuelle.ordre) {
+          if (g.classList.contains('fait')) return;
+          if (r === actuelle.ordre[ordreFait.length]) { ordreFait.push(r); g.classList.add('fait'); ton(500 + ordreFait.length * 120, .15, 'sine', .2);
+            if (ordreFait.length === actuelle.ordre.length) reussi(); }
+          else { ordreFait = []; $('scene').querySelectorAll('.fait').forEach(x => x.classList.remove('fait')); rate(g); }
+          return;
+        }
+        if (actuelle.bonne.includes(r)) { g.classList.add('oui'); reussi(); } else rate(g);
+      };
+      g.addEventListener('click', agir);
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); agir(); } });
+    });
+    setTimeout(() => parle(T[langue].q[actuelle.type]), 300);
+  }
+  $('langues').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; langue = b.dataset.l; $('reaction').textContent = ''; textes(); parle($('question').textContent); });
+  $('ecoute').addEventListener('click', () => parle($('question').textContent));
+  $('indice').addEventListener('click', montrerIndice);
+  $('suite').addEventListener('click', afficher);
+  // Pour les tests : expose l'état sans rien changer au jeu
+  window.__jeu = { etat: () => ({ niveau, serie, etoiles, type: actuelle && actuelle.type, bonne: actuelle && (actuelle.bonne || actuelle.ordre) }) };
+  afficher();
+}</script>
