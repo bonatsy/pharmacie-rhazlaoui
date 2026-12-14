@@ -57,3 +57,18 @@ Standalone page for the non-technical owner to edit prices/photos. It loads `pro
 - All UI text and code comments are in **French** — match this.
 - User-supplied strings rendered into the DOM go through `escapeHtml()` / `sanitizeUrl()` in `script.js`; keep using them when injecting product data.
 - Commit messages are in French and descriptive of the change.
+
+## Titre de session — ORDRE PERMANENT (règle de l'utilisateur)
+
+Tout titre de session doit **toujours** suivre ce format, sans exception :
+
+```
+[🔵|🟡|🔴] JJ/MM/AAAA — résumé de l'avancement
+```
+
+- **Boule de couleur obligatoire** en préfixe (🔵 / 🟡 / 🔴) — la couleur est choisie par l'utilisateur ; par défaut 🟡 (en cours).
+- **Date obligatoire** au format `JJ/MM/AAAA` (date du jour / dernière activité).
+- **Résumé** court de ce qui a été fait, comme les autres sessions de l'utilisateur.
+- **Règle « IMPORT »** : une boule **🔴** signale un titre à NE PAS modifier sans ordre explicite de l'utilisateur. Ne jamais retirer ni changer un 🔴 de soi-même.
+
+C'est une consigne permanente : appliquer à chaque fois qu'un titre de session est créé ou mis à jour.
